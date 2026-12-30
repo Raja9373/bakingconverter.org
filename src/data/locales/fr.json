@@ -10,7 +10,10 @@
     "cupsToGrams": "Tasses en Grammes",
     "ovenTemp": "Four °C/°F",
     "panConverter": "Moules",
-    "bakersPercent": "% Boulanger"
+    "bakersPercent": "% Boulanger",
+    "highAltitude": "Calculateur d’Altitude",
+    "substitutions": "Substituts de Pâtisserie",
+    "sourdough": "Levain Naturel"
   },
   "common": {
     "home": "Accueil",
@@ -72,11 +75,26 @@
     "toolsHeading": "Cinq calculateurs essentiels",
     "toolsSubheading": "Conçus pour les pâtissiers et boulangers recherchant la précision au gramme près.",
     "toolCards": {
-      "recipe": { "title": "Convertisseur de Recette", "desc": "Collez vos listes avec fractions, plages et modificateurs (tamisée, tassée)." },
-      "cups": { "title": "Tasses en Grammes", "desc": "Poids précis pour 216 ingrédients de base en pâtisserie." },
-      "oven": { "title": "Température du Four", "desc": "Convertissez °C, °F, Thermostat / Gas Mark et chaleur tournante (−20°C)." },
-      "pan": { "title": "Taille de Moule", "desc": "Facteur de mise à l'échelle exact entre moules ronds, carrés, à cake et Bundt." },
-      "bakers": { "title": "% Boulanger", "desc": "Calculateur d'hydratation ancré sur 100% de farine." }
+      "recipe": {
+        "title": "Convertisseur de Recette",
+        "desc": "Collez vos listes avec fractions, plages et modificateurs (tamisée, tassée)."
+      },
+      "cups": {
+        "title": "Tasses en Grammes",
+        "desc": "Poids précis pour 216 ingrédients de base en pâtisserie."
+      },
+      "oven": {
+        "title": "Température du Four",
+        "desc": "Convertissez °C, °F, Thermostat / Gas Mark et chaleur tournante (−20°C)."
+      },
+      "pan": {
+        "title": "Taille de Moule",
+        "desc": "Facteur de mise à l'échelle exact entre moules ronds, carrés, à cake et Bundt."
+      },
+      "bakers": {
+        "title": "% Boulanger",
+        "desc": "Calculateur d'hydratation ancré sur 100% de farine."
+      }
     },
     "whyWeighHeading": "Pourquoi peser vaut mieux que mesurer en tasses",
     "whyWeighBody": "Une tasse de farine varie entre 106 g tamisée et 150 g prélevée directement. La balance élimine cet écart de 30% pour des gâteaux toujours moelleux.",

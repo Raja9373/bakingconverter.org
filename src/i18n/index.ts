@@ -59,6 +59,9 @@ export interface ParsedRoute {
     | 'pan-converter'
     | 'pan-compare'
     | 'bakers-percentage'
+    | 'high-altitude'
+    | 'substitutions'
+    | 'sourdough-starter'
     | 'about'
     | 'contact'
     | 'methodology'
@@ -214,6 +217,15 @@ export function parsePathname(rawPathname: string): ParsedRoute {
   }
   if (first === 'bakers-percentage-calculator') {
     return { locale, hasLocalePrefix, page: 'bakers-percentage', pathWithoutLocale, canonicalPath };
+  }
+  if (first === 'high-altitude-baking-calculator') {
+    return { locale, hasLocalePrefix, page: 'high-altitude', pathWithoutLocale, canonicalPath };
+  }
+  if (first === 'baking-substitutions') {
+    return { locale, hasLocalePrefix, page: 'substitutions', pathWithoutLocale, canonicalPath };
+  }
+  if (first === 'sourdough-starter-calculator') {
+    return { locale, hasLocalePrefix, page: 'sourdough-starter', pathWithoutLocale, canonicalPath };
   }
   if (first === 'about') {
     return { locale, hasLocalePrefix, page: 'about', pathWithoutLocale, canonicalPath };

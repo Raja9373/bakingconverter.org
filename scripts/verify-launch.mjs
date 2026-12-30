@@ -106,6 +106,35 @@ pass(
   `programmaticConfig valid (${config.topVolumeIngredients.length} vol × ${config.cupQuantities.length}, ${config.topReverseIngredients.length} rev × ${config.gramQuantities.length}, ${config.ovenPairs.length} oven pairs, ${config.panComparisons.length} pan swaps)`
 );
 
+// Phase 3: Substitutions dataset validation
+const substitutions = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'src', 'data', 'substitutions.json'), 'utf8')
+);
+if (substitutions.length >= 30) {
+  pass(`substitutions.json has ${substitutions.length} entries (>= 30)`);
+} else {
+  fail(`substitutions.json has only ${substitutions.length} entries (< 30)`);
+}
+let brokenSubstitutionSlugs = 0;
+for (const entry of substitutions) {
+  if (!entry.id || !entry.ingredient || !Array.isArray(entry.options) || entry.options.length === 0) {
+    fail(`Substitution entry missing required fields: ${JSON.stringify(entry.id)}`);
+  }
+  if (entry.ingredientSlug && !ingSlugs.has(entry.ingredientSlug)) {
+    brokenSubstitutionSlugs += 1;
+    fail(`Broken substitution ingredientSlug on ${entry.id} -> ${entry.ingredientSlug}`);
+  }
+  for (const opt of entry.options || []) {
+    if (opt.slug && !ingSlugs.has(opt.slug)) {
+      brokenSubstitutionSlugs += 1;
+      fail(`Broken substitution option slug on ${entry.id} (${opt.name}) -> ${opt.slug}`);
+    }
+  }
+}
+if (brokenSubstitutionSlugs === 0) {
+  pass('All substitutions.json ingredient cross-links resolve cleanly');
+}
+
 // 3. Title/Meta length rules check against seo.ts & index.html
 const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const titleMatch = indexHtml.match(/<title>([^<]+)<\/title>/i);
@@ -185,6 +214,22 @@ if (!fs.existsSync(sitemapIndexPath)) {
     pass(`All ${LOCALES.length} locale sitemaps validated (${totalUrls} total www canonical URLs)`);
   } else {
     fail(`${badUrls} sitemap URLs did not match expected www locale prefix`);
+  }
+
+  const phase3Routes = [
+    '/high-altitude-baking-calculator',
+    '/baking-substitutions',
+    '/sourdough-starter-calculator',
+  ];
+  for (const loc of ['en', 'ar']) {
+    const xml = fs.readFileSync(path.join(PUBLIC_DIR, `sitemap-${loc}.xml`), 'utf8');
+    for (const r of phase3Routes) {
+      if (xml.includes(`${SITE_URL}/${loc}${r}`)) {
+        pass(`sitemap-${loc}.xml includes ${r}`);
+      } else {
+        fail(`sitemap-${loc}.xml missing Phase 3 route ${r}`);
+      }
+    }
   }
 }
 

@@ -1,5 +1,16 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Calculator, ChefHat, Flame, Scale, Search, Square } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  ArrowRight,
+  Calculator,
+  ChefHat,
+  Flame,
+  Mountain,
+  Scale,
+  Search,
+  Square,
+  Wheat,
+} from 'lucide-react';
 import { INGREDIENTS } from '../data';
 import { buildLocalePath } from '../i18n';
 import type { IngredientCategory, LocaleCode, LocaleDictionary } from '../types/baking';
@@ -83,6 +94,24 @@ export function HomePage({ locale, t, onNavigate }: HomePageProps) {
       icon: Calculator,
       title: t.home.toolCards.bakers.title,
       desc: t.home.toolCards.bakers.desc,
+    },
+    {
+      href: buildLocalePath(locale, '/high-altitude-baking-calculator'),
+      icon: Mountain,
+      title: t.nav.highAltitude || 'High-Altitude Calculator',
+      desc: 'Adjust oven heat, baking powder, sugar, liquid, flour, and bake time for 3,000–10,000+ ft elevation.',
+    },
+    {
+      href: buildLocalePath(locale, '/baking-substitutions'),
+      icon: ArrowLeftRight,
+      title: t.nav.substitutions || 'Baking Substitutions',
+      desc: 'Search 32 kitchen-tested swaps for eggs, buttermilk, butter, sugar, and flour with dietary filters.',
+    },
+    {
+      href: buildLocalePath(locale, '/sourdough-starter-calculator'),
+      icon: Wheat,
+      title: t.nav.sourdough || 'Sourdough Starter',
+      desc: 'Compute exact seed starter, flour, and water grams for 1:1:1 to 1:10:10 feedings and hydration targets.',
     },
   ];
 
@@ -189,7 +218,7 @@ export function HomePage({ locale, t, onNavigate }: HomePageProps) {
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {toolCards.map((card) => {
             const Icon = card.icon;
             return (

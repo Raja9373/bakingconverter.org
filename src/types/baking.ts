@@ -100,6 +100,9 @@ export interface LocaleDictionary {
     ovenTemp: string;
     panConverter: string;
     bakersPercent: string;
+    highAltitude?: string;
+    substitutions?: string;
+    sourdough?: string;
   };
   common: {
     home: string;
@@ -281,4 +284,20 @@ export interface LocaleDictionary {
 export interface FAQItem {
   question: string;
   answer: string;
+}
+
+export interface SubstitutionOption {
+  name: string;
+  slug?: string;
+  ratio: string;
+  bestFor: string;
+  impactNote: string;
+  tags: string[];
+}
+
+export interface SubstitutionEntry {
+  id: string;
+  ingredient: string;
+  ingredientSlug?: string;
+  options: SubstitutionOption[];
 }

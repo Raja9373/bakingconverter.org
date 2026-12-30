@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { buildLocalePath } from '../i18n';
 import type { FAQItem, LocaleCode, LocaleDictionary } from '../types/baking';
 import {
@@ -287,6 +288,31 @@ export function OvenTempPage({ locale, t, onNavigate }: OvenTempPageProps) {
           })}
         </div>
       </section>
+
+      <a
+        href={buildLocalePath(locale, '/high-altitude-baking-calculator')}
+        onClick={(e) => {
+          e.preventDefault();
+          onNavigate(buildLocalePath(locale, '/high-altitude-baking-calculator'));
+        }}
+        className="no-print group mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E5E0D8] bg-white px-5 py-4 transition-colors hover:border-amber-500/70"
+      >
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+            Baking Above 3,000 ft (900 m)?
+          </p>
+          <p className="mt-0.5 font-display text-base font-semibold text-slate-900 group-hover:text-amber-700 transition-colors">
+            High-Altitude Baking Adjustment Calculator
+          </p>
+          <p className="mt-0.5 text-xs text-slate-600">
+            Raise oven temperature by +15–25°F and rebalance leavening, sugar, liquids, and bake time.
+          </p>
+        </div>
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 whitespace-nowrap">
+          Adjust recipe
+          <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+        </span>
+      </a>
 
       <AdSlot slotId="1001001005" label={t.common.adLabel} className="my-10" />
       <FaqSection heading={t.common.faqHeading} faqs={OVEN_FAQS} />

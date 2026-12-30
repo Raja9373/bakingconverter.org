@@ -1,0 +1,858 @@
+[
+  {
+    "id": "eggs",
+    "ingredient": "Eggs (1 Large Egg ≈ 50 g)",
+    "ingredientSlug": "whole-eggs",
+    "dietaryTags": ["Vegan", "Egg-Free"],
+    "options": [
+      {
+        "name": "Flax Egg",
+        "slug": "flaxseeds-ground",
+        "ratio": "1 tbsp (7 g) ground flax + 3 tbsp (45 ml) warm water",
+        "bestFor": "Cookies, muffins, pancakes, banana bread",
+        "impactNote": "Adds mild nutty flavor and slightly denser, chewy crumb. Rest 5 minutes until gelled.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Chia Egg",
+        "slug": "chia-seeds",
+        "ratio": "1 tbsp (10 g) chia seeds + 3 tbsp (45 ml) water",
+        "bestFor": "Quick breads, dense cakes, oat cookies",
+        "impactNote": "Forms a firm binding gel; leaves tiny visible specks.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Unsweetened Applesauce",
+        "slug": "applesauce",
+        "ratio": "1/4 cup (60 g) per large egg",
+        "bestFor": "Moist cakes, brownies, muffins",
+        "impactNote": "Keeps bakes very tender; add 1/2 tsp extra baking powder if substituting 2+ eggs.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Aquafaba (Chickpea Brine)",
+        "slug": "aquafaba",
+        "ratio": "3 tbsp (45 g) per whole egg · 2 tbsp per egg white",
+        "bestFor": "Meringues, macarons, mousse, sponge cakes",
+        "impactNote": "Whips into glossy white peaks with almost neutral flavor.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "buttermilk",
+    "ingredient": "Buttermilk (1 Cup = 242 g)",
+    "ingredientSlug": "buttermilk",
+    "dietaryTags": ["Vegan", "Dairy-Free"],
+    "options": [
+      {
+        "name": "Whole Milk + Lemon Juice / Vinegar",
+        "slug": "milk",
+        "ratio": "1 cup (230 g) milk + 1 tbsp (15 ml) lemon juice or white vinegar",
+        "bestFor": "Pancakes, biscuits, scones, red velvet cake",
+        "impactNote": "Rest 5–10 minutes until slightly curdled. Matches acidity to activate baking soda.",
+        "tags": ["Egg-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Plant Milk + Acid (Vegan Buttermilk)",
+        "slug": "soy-milk",
+        "ratio": "1 cup (230 g) soy or oat milk + 1 tbsp (15 ml) apple cider vinegar",
+        "bestFor": "Vegan cakes, muffins, waffles",
+        "impactNote": "Soy milk curdles thickest for authentic tangy lift.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Greek Yogurt + Water",
+        "slug": "greek-yogurt",
+        "ratio": "3/4 cup (180 g) yogurt + 1/4 cup (60 g) water",
+        "bestFor": "Coffee cakes, quick breads, cornbread",
+        "impactNote": "Produces an extra plush, rich crumb with gentle tang.",
+        "tags": ["Egg-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "heavy-cream",
+    "ingredient": "Heavy Cream (1 Cup = 238 g)",
+    "ingredientSlug": "heavy-cream",
+    "dietaryTags": ["Vegan", "Dairy-Free"],
+    "options": [
+      {
+        "name": "Milk + Melted Unsalted Butter",
+        "slug": "butter",
+        "ratio": "3/4 cup (180 g) whole milk + 1/4 cup (57 g) melted butter",
+        "bestFor": "Scones, soups, sauces, quick breads",
+        "impactNote": "Matches fat content for baking; will not whip into stiff peaks.",
+        "tags": ["Egg-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Full-Fat Canned Coconut Milk",
+        "slug": "coconut-milk",
+        "ratio": "1:1 by weight (238 g)",
+        "bestFor": "Ganache, vegan mousse, whipped topping, curries",
+        "impactNote": "Chill overnight to scoop thick coconut cream for whipping; adds subtle coconut note.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "sour-cream",
+    "ingredient": "Sour Cream (1 Cup = 227 g)",
+    "ingredientSlug": "sour-cream",
+    "dietaryTags": ["Vegan", "Dairy-Free"],
+    "options": [
+      {
+        "name": "Full-Fat Greek Yogurt",
+        "slug": "greek-yogurt",
+        "ratio": "1:1 by weight (227 g)",
+        "bestFor": "Pound cakes, cheesecakes, muffins, coffee cakes",
+        "impactNote": "Virtually identical thickness and tangy activation with baking soda.",
+        "tags": ["Egg-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Crème Fraîche",
+        "slug": "creme-fraiche",
+        "ratio": "1:1 by weight (227 g)",
+        "bestFor": "Warm tarts, custards, rich scones",
+        "impactNote": "Richer butterfat content; resists curdling at higher oven heat.",
+        "tags": ["Egg-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Silken Tofu + Lemon Juice",
+        "slug": "lemon-juice",
+        "ratio": "1 cup blended silken tofu + 1 tbsp lemon juice",
+        "bestFor": "Dairy-free quick breads and frosting bases",
+        "impactNote": "Smooth creamy tang without dairy fat.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "baking-powder",
+    "ingredient": "Baking Powder (1 tsp = 4 g)",
+    "ingredientSlug": "baking-powder",
+    "dietaryTags": ["Egg-Free", "Dairy-Free", "Gluten-Free"],
+    "options": [
+      {
+        "name": "Baking Soda + Cream of Tartar",
+        "slug": "baking-soda",
+        "ratio": "1/4 tsp (1.5 g) soda + 1/2 tsp (1.5 g) cream of tartar per 1 tsp powder",
+        "bestFor": "Cakes, biscuits, pancakes, scones",
+        "impactNote": "Single-acting lift — bake immediately after mixing batter.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Baking Soda + Acidic Liquid",
+        "slug": "lemon-juice",
+        "ratio": "1/4 tsp baking soda + 1/2 tsp lemon juice or vinegar",
+        "bestFor": "Quick muffins and emergency pancake batches",
+        "impactNote": "Reacts fast; slight tang if excess acid is used.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "baking-soda",
+    "ingredient": "Baking Soda (1 tsp = 6 g)",
+    "ingredientSlug": "baking-soda",
+    "dietaryTags": ["Egg-Free", "Dairy-Free", "Gluten-Free"],
+    "options": [
+      {
+        "name": "Baking Powder",
+        "slug": "baking-powder",
+        "ratio": "3 tsp (12 g) baking powder per 1 tsp baking soda",
+        "bestFor": "Cookies, cakes, quick breads",
+        "impactNote": "Works best when omitting strongly acidic ingredients or expect slightly less browning.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Self-Rising Flour Swap",
+        "slug": "self-rising-flour",
+        "ratio": "Replace recipe flour with self-rising flour",
+        "bestFor": "Simple scones, biscuits, and drop dumplings",
+        "impactNote": "Reduce added salt slightly since self-rising flour already contains salt.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free"]
+      }
+    ]
+  },
+  {
+    "id": "butter",
+    "ingredient": "Unsalted Butter (1 Cup = 227 g)",
+    "ingredientSlug": "butter",
+    "dietaryTags": ["Vegan", "Dairy-Free"],
+    "options": [
+      {
+        "name": "Neutral Vegetable / Canola Oil",
+        "slug": "vegetable-oil",
+        "ratio": "Use 80% by weight (182 g / ~3/4 cup + 1 tbsp per cup butter)",
+        "bestFor": "Chiffon cakes, muffins, banana bread, brownies",
+        "impactNote": "Butter is ~18% water; oil yields an ultra-moist, longer-lasting soft crumb.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Desi Ghee (Clarified Butter)",
+        "slug": "ghee",
+        "ratio": "Use 85% by weight (193 g) + 2 tbsp milk or water",
+        "bestFor": "Shortbread, spiced cakes, pastries",
+        "impactNote": "Rich toasted nutty flavor with zero milk solids.",
+        "tags": ["Egg-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Refined Coconut Oil",
+        "slug": "coconut-oil",
+        "ratio": "Use 80–85% by weight (185 g) solid or melted",
+        "bestFor": "Vegan cookies, pie crusts, streusel",
+        "impactNote": "Use refined oil for neutral taste; keeps cookies thick when chilled.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Block Baking Margarine / Vegan Butter",
+        "slug": "margarine",
+        "ratio": "1:1 by weight (227 g)",
+        "bestFor": "Buttercream frosting, croissants, sugar cookies",
+        "impactNote": "Choose 78–80% fat stick blocks rather than soft tub spreads.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "brown-sugar",
+    "ingredient": "Brown Sugar (1 Cup Packed = 213 g)",
+    "ingredientSlug": "brown-sugar",
+    "dietaryTags": ["Sugar-Free"],
+    "options": [
+      {
+        "name": "Granulated Sugar + Molasses",
+        "slug": "molasses",
+        "ratio": "200 g white sugar + 1 tbsp (21 g) molasses (light) or 2 tbsp (dark)",
+        "bestFor": "Chocolate chip cookies, gingerbread, BBQ glazes",
+        "impactNote": "Rub together with a fork until evenly tinted — identical to store-bought brown sugar.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Coconut Sugar",
+        "slug": "coconut-sugar",
+        "ratio": "1:1 by weight (213 g)",
+        "bestFor": "Cookies, crumbles, banana bread",
+        "impactNote": "Unrefined warm butterscotch flavor; slightly drier spread in cookies.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Jaggery Powder (Gur)",
+        "slug": "jaggery-powder",
+        "ratio": "1:1 by weight (213 g)",
+        "bestFor": "Spiced cakes, tea loaves, oat bars",
+        "impactNote": "Rich earthy caramel depth popular in South Asian baking.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Monk Fruit / Erythritol Blend",
+        "slug": "monk-fruit-sweetener",
+        "ratio": "1:1 by weight (add 1 tsp molasses for chew if allowed)",
+        "bestFor": "Low-sugar muffins and soft cookies",
+        "impactNote": "Less browning and crispness than cane sugar.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free", "Sugar-Free"]
+      }
+    ]
+  },
+  {
+    "id": "cake-flour",
+    "ingredient": "Cake Flour (1 Cup = 114 g)",
+    "ingredientSlug": "cake-flour",
+    "dietaryTags": ["Gluten-Free"],
+    "options": [
+      {
+        "name": "All-Purpose Flour + Cornstarch",
+        "slug": "cornstarch",
+        "ratio": "106 g AP flour + 14 g (2 tbsp) cornstarch per cup",
+        "bestFor": "Vanilla layer cakes, angel food, sponge cakes",
+        "impactNote": "Whisk and sift twice together to mimic low-protein cake flour.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free"]
+      },
+      {
+        "name": "Type 405 Pastry Flour",
+        "slug": "type-405-flour",
+        "ratio": "1:1 by weight (114 g)",
+        "bestFor": "European sponges, genoise, delicate biscuits",
+        "impactNote": "Very low protein yields velvety fine crumb.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free"]
+      }
+    ]
+  },
+  {
+    "id": "all-purpose-flour",
+    "ingredient": "All-Purpose Flour (1 Cup = 120 g)",
+    "ingredientSlug": "all-purpose-flour",
+    "dietaryTags": ["Gluten-Free"],
+    "options": [
+      {
+        "name": "Oat Flour",
+        "slug": "oat-flour",
+        "ratio": "1:1 by weight (120 g)",
+        "bestFor": "Muffins, pancakes, drop cookies",
+        "impactNote": "Adds mild sweet nuttiness and softer, more fragile structure.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Almond Flour",
+        "slug": "almond-flour",
+        "ratio": "1:1 by weight in cookies/tarts (add egg for cakes)",
+        "bestFor": "Grain-free cookies, tart crusts, financiers",
+        "impactNote": "Moisture-rich, tender, lower rise without gluten.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Sorghum + Tapioca Blend (GF)",
+        "slug": "sorghum-flour",
+        "ratio": "90 g sorghum flour + 30 g tapioca starch (+ 1/4 tsp xanthan gum)",
+        "bestFor": "Gluten-free cakes, biscuits, quick breads",
+        "impactNote": "Balanced neutral flavor and flexible bounce.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "self-rising-flour",
+    "ingredient": "Self-Rising Flour (1 Cup = 113 g)",
+    "ingredientSlug": "self-rising-flour",
+    "dietaryTags": ["Vegan", "Egg-Free", "Dairy-Free"],
+    "options": [
+      {
+        "name": "All-Purpose + Baking Powder + Salt",
+        "slug": "all-purpose-flour",
+        "ratio": "1 cup (120 g) AP flour + 1 1/2 tsp baking powder + 1/4 tsp fine salt",
+        "bestFor": "Scones, quick breads, sponge cakes, pancakes",
+        "impactNote": "Whisk thoroughly 30 seconds so lift distributes evenly.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free"]
+      }
+    ]
+  },
+  {
+    "id": "cornstarch",
+    "ingredient": "Cornstarch / Cornflour (1 tbsp = 8 g)",
+    "ingredientSlug": "cornstarch",
+    "dietaryTags": ["Gluten-Free", "Vegan"],
+    "options": [
+      {
+        "name": "Tapioca Starch",
+        "slug": "tapioca-starch",
+        "ratio": "1:1 by weight (or 2 tbsp per 1 tbsp cornstarch for thick glazes)",
+        "bestFor": "Fruit pie fillings, glossy sauces, chewy cookies",
+        "impactNote": "Thicker glossy sheen; stays clear when frozen and thawed.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Arrowroot Starch",
+        "slug": "arrowroot-starch",
+        "ratio": "1:1 by weight",
+        "bestFor": "Acidic fruit sauces, lemon curd, delicate gravies",
+        "impactNote": "Crystal-clear neutral finish; thickens at lower temperature.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Potato Starch",
+        "slug": "potato-starch",
+        "ratio": "1:1 by weight",
+        "bestFor": "Last-minute sauce thickening, GF cakes",
+        "impactNote": "Do not boil vigorously or gel can thin out.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "granulated-sugar",
+    "ingredient": "Granulated White Sugar (1 Cup = 200 g)",
+    "ingredientSlug": "granulated-sugar",
+    "dietaryTags": ["Sugar-Free"],
+    "options": [
+      {
+        "name": "Caster / Superfine Sugar",
+        "slug": "caster-sugar",
+        "ratio": "1:1 by weight (200 g)",
+        "bestFor": "Meringues, pavlova, sponge cakes",
+        "impactNote": "Dissolves much faster for silky glossy aeration.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Allulose",
+        "slug": "allulose",
+        "ratio": "1 1/3 cups (255 g) per 1 cup sugar (70% sweetness)",
+        "bestFor": "Sugar-free cakes, caramel, ice cream",
+        "impactNote": "Browns and caramelizes just like sucrose — watch oven temp.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free", "Sugar-Free"]
+      },
+      {
+        "name": "Erythritol / Monk Fruit 1:1 Blend",
+        "slug": "monk-fruit-sweetener",
+        "ratio": "1:1 by volume (192 g per cup)",
+        "bestFor": "Low-carb muffins, quick breads, frostings",
+        "impactNote": "Zero glycemic impact; slightly firmer cooled cookies.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free", "Sugar-Free"]
+      }
+    ]
+  },
+  {
+    "id": "honey",
+    "ingredient": "Honey (1 Cup = 340 g)",
+    "ingredientSlug": "honey",
+    "dietaryTags": ["Vegan"],
+    "options": [
+      {
+        "name": "Pure Maple Syrup",
+        "slug": "maple-syrup",
+        "ratio": "1:1 by weight (reduce other liquid slightly)",
+        "bestFor": "Granola, muffins, quick breads, glazes",
+        "impactNote": "Thinner and lightly woody; classic vegan honey swap.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Golden Syrup",
+        "slug": "golden-syrup",
+        "ratio": "1:1 by weight (340 g)",
+        "bestFor": "Flapjacks, gingerbread, cakes",
+        "impactNote": "Matches thick honey viscosity with warm caramel taste.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Agave Nectar",
+        "slug": "agave-nectar",
+        "ratio": "Use 75% by weight (255 g) + reduce oven by 10°C",
+        "bestFor": "Vegan cookies and dressings",
+        "impactNote": "Sweeter than honey and browns faster in high heat.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "maple-syrup",
+    "ingredient": "Maple Syrup (1 Cup = 315 g)",
+    "ingredientSlug": "maple-syrup",
+    "dietaryTags": ["Vegan", "Dairy-Free"],
+    "options": [
+      {
+        "name": "Honey",
+        "slug": "honey",
+        "ratio": "1:1 by weight (add 1 tbsp water if batter is thick)",
+        "bestFor": "Quick breads, oatmeal bakes, glazes",
+        "impactNote": "Sweeter and thicker floral finish.",
+        "tags": ["Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Brown Rice Syrup",
+        "slug": "brown-rice-syrup",
+        "ratio": "1:1 by weight",
+        "bestFor": "Granola bars, crisp cookies",
+        "impactNote": "Mild butterscotch binding without fructose.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "molasses",
+    "ingredient": "Molasses (1 Cup = 340 g)",
+    "ingredientSlug": "molasses",
+    "dietaryTags": ["Vegan", "Dairy-Free", "Gluten-Free"],
+    "options": [
+      {
+        "name": "Black Treacle",
+        "slug": "black-treacle",
+        "ratio": "1:1 by weight (340 g)",
+        "bestFor": "Gingerbread, parkin, brown bread",
+        "impactNote": "Closest British match with slightly softer bitterness.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Date Syrup (Silan)",
+        "slug": "date-syrup",
+        "ratio": "1:1 by weight",
+        "bestFor": "Spice cookies, tahini cakes",
+        "impactNote": "Rich dark fruity sweetness without sulfur edge.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "powdered-sugar",
+    "ingredient": "Powdered / Icing Sugar (1 Cup = 113 g)",
+    "ingredientSlug": "powdered-sugar",
+    "dietaryTags": ["Sugar-Free", "Gluten-Free"],
+    "options": [
+      {
+        "name": "DIY Blended White Sugar + Cornstarch",
+        "slug": "granulated-sugar",
+        "ratio": "1 cup white sugar + 1 tbsp cornstarch blended 30 sec",
+        "bestFor": "Buttercream, royal icing, glazes",
+        "impactNote": "Sift before beating for lump-free frosting.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Powdered Erythritol / Allulose",
+        "slug": "erythritol",
+        "ratio": "1:1 by volume (blitz in blender until dusty)",
+        "bestFor": "Sugar-free cream cheese frosting and dusting",
+        "impactNote": "Allulose avoids recrystallization better than erythritol.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free", "Sugar-Free"]
+      }
+    ]
+  },
+  {
+    "id": "cocoa-powder",
+    "ingredient": "Cocoa Powder (1 Cup = 85 g)",
+    "ingredientSlug": "cocoa-powder",
+    "dietaryTags": ["Vegan", "Dairy-Free", "Gluten-Free"],
+    "options": [
+      {
+        "name": "Dutch-Process Cocoa Powder",
+        "slug": "dutch-cocoa-powder",
+        "ratio": "1:1 by weight (switch baking soda to baking powder if needed)",
+        "bestFor": "Fudgy brownies, dark chocolate cake",
+        "impactNote": "Darker mahogany color and smoother, less bitter taste.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Unsweetened Baking Chocolate",
+        "slug": "unsweetened-chocolate",
+        "ratio": "30 g chocolate per 18 g cocoa (reduce butter by 14 g)",
+        "bestFor": "Rich chocolate batters and ganache",
+        "impactNote": "Adds cocoa butter silkiness and fudgier bite.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "milk",
+    "ingredient": "Whole Milk (1 Cup = 244 g)",
+    "ingredientSlug": "milk",
+    "dietaryTags": ["Vegan", "Dairy-Free"],
+    "options": [
+      {
+        "name": "Oat Milk",
+        "slug": "oat-milk",
+        "ratio": "1:1 by weight (242 g)",
+        "bestFor": "Muffins, waffles, brioche, quick breads",
+        "impactNote": "Naturally creamy and browns baked crusts evenly.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Soy Milk",
+        "slug": "soy-milk",
+        "ratio": "1:1 by weight (243 g)",
+        "bestFor": "Custards, vegan cakes, buttermilk swaps",
+        "impactNote": "Higher protein provides best dairy-like structure.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Evaporated Milk + Water",
+        "slug": "evaporated-milk",
+        "ratio": "1/2 cup evaporated milk + 1/2 cup water",
+        "bestFor": "Emergency pantry baking swaps",
+        "impactNote": "Rich dairy flavor straight from a shelf-stable can.",
+        "tags": ["Egg-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "condensed-milk",
+    "ingredient": "Sweetened Condensed Milk (1 Cup = 306 g)",
+    "ingredientSlug": "condensed-milk",
+    "dietaryTags": ["Vegan", "Dairy-Free"],
+    "options": [
+      {
+        "name": "Sweetened Condensed Coconut Milk",
+        "slug": "condensed-coconut-milk",
+        "ratio": "1:1 by weight (300 g)",
+        "bestFor": "Vegan fudge, key lime pie, no-churn ice cream",
+        "impactNote": "Matches thickness and caramelized sweetness cleanly.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Simmered Milk + Sugar",
+        "slug": "milk",
+        "ratio": "Reduce 2 cups milk + 2/3 cup sugar until halved",
+        "bestFor": "Tres leches, barfi, homemade caramel",
+        "impactNote": "Takes 35–40 minutes on low simmer.",
+        "tags": ["Egg-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "cream-cheese",
+    "ingredient": "Cream Cheese (1 Cup = 227 g)",
+    "ingredientSlug": "cream-cheese",
+    "dietaryTags": ["Dairy-Free", "Vegan"],
+    "options": [
+      {
+        "name": "Mascarpone Cheese",
+        "slug": "mascarpone",
+        "ratio": "1:1 by weight (227 g)",
+        "bestFor": "Cheesecake, frosting, tiramisu",
+        "impactNote": "Milder, sweeter, and extra velvety.",
+        "tags": ["Egg-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Quark / Strained Greek Yogurt",
+        "slug": "quark",
+        "ratio": "1:1 by weight (drain overnight)",
+        "bestFor": "Lighter cheesecakes and frosted quick breads",
+        "impactNote": "Higher protein, lower fat, fresher tang.",
+        "tags": ["Egg-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "lemon-juice",
+    "ingredient": "Fresh Lemon Juice (1 tbsp = 15 g)",
+    "ingredientSlug": "lemon-juice",
+    "dietaryTags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"],
+    "options": [
+      {
+        "name": "Apple Cider or White Vinegar",
+        "slug": "apple-cider-vinegar",
+        "ratio": "1:1 for baking soda activation or DIY buttermilk",
+        "bestFor": "Soda bread, red velvet cake, pancakes",
+        "impactNote": "Neutral acid lift without citrus aroma.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Cream of Tartar (for meringues)",
+        "slug": "cream-of-tartar",
+        "ratio": "1/4 tsp cream of tartar per 1/2 tsp lemon juice",
+        "bestFor": "Stabilizing whipped egg whites",
+        "impactNote": "Creates tighter, glossier foam peaks.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "vanilla-extract",
+    "ingredient": "Vanilla Extract (1 tsp = 4.3 g)",
+    "ingredientSlug": "vanilla-extract",
+    "dietaryTags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"],
+    "options": [
+      {
+        "name": "Pure Maple Syrup",
+        "slug": "maple-syrup",
+        "ratio": "1:1 by volume",
+        "bestFor": "Cookies, whipped cream, pancakes",
+        "impactNote": "Subtle warm caramelized note without alcohol.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Cardamom Powder (Floral Lift)",
+        "slug": "cardamom-powder",
+        "ratio": "1/4 tsp cardamom per 1 tsp vanilla extract",
+        "bestFor": "Scandinavian buns, cakes, shortbread",
+        "impactNote": "Warm citrusy spice perfume.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "cream-of-tartar",
+    "ingredient": "Cream of Tartar (1 tsp = 3 g)",
+    "ingredientSlug": "cream-of-tartar",
+    "dietaryTags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"],
+    "options": [
+      {
+        "name": "Fresh Lemon Juice",
+        "slug": "lemon-juice",
+        "ratio": "2 tsp lemon juice per 1 tsp cream of tartar",
+        "bestFor": "Meringues, angel food cake, sugar syrups",
+        "impactNote": "Adds mild citrus acid to stabilize foam.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "active-dry-yeast",
+    "ingredient": "Active Dry Yeast (1 packet = 7 g)",
+    "ingredientSlug": "active-dry-yeast",
+    "dietaryTags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"],
+    "options": [
+      {
+        "name": "Instant / Rapid-Rise Yeast",
+        "slug": "instant-yeast",
+        "ratio": "Use 75% by weight (5.25 g per 7 g packet)",
+        "bestFor": "All yeasted breads, pizza, cinnamon rolls",
+        "impactNote": "Mix straight into flour; rises roughly 25% faster.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Fresh Cake Yeast",
+        "slug": "fresh-yeast",
+        "ratio": "Use 2.5–3× by weight (18–21 g per packet)",
+        "bestFor": "Brioche, panettone, artisan rolls",
+        "impactNote": "Rich fermented aroma; refrigerate and use fresh.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "vegetable-oil",
+    "ingredient": "Vegetable / Canola Oil (1 Cup = 218 g)",
+    "ingredientSlug": "vegetable-oil",
+    "dietaryTags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"],
+    "options": [
+      {
+        "name": "Unsweetened Applesauce",
+        "slug": "applesauce",
+        "ratio": "Replace up to 50% (1:1 by volume) in cakes/muffins",
+        "bestFor": "Lighter banana bread, spice cakes, muffins",
+        "impactNote": "Cuts fat while adding tender fruit moisture; slightly denser top.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Melted Unsalted Butter",
+        "slug": "butter",
+        "ratio": "1.2× weight (260 g butter per 218 g oil)",
+        "bestFor": "Richer cakes, waffles, cornbread",
+        "impactNote": "Superior dairy flavor; crumb firms slightly when chilled.",
+        "tags": ["Egg-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Light Olive Oil",
+        "slug": "olive-oil",
+        "ratio": "1:1 by weight (216 g)",
+        "bestFor": "Citrus cakes, focaccia, muffins",
+        "impactNote": "Delicate fruity aroma with moist keeping quality.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "chocolate-chips",
+    "ingredient": "Chocolate Chips (1 Cup = 170 g)",
+    "ingredientSlug": "chocolate-chips",
+    "dietaryTags": ["Dairy-Free", "Vegan"],
+    "options": [
+      {
+        "name": "Chopped Dark Chocolate Bar",
+        "slug": "dark-chocolate-chips",
+        "ratio": "1:1 by weight (170 g)",
+        "bestFor": "Gourmet cookies, brownies, babka",
+        "impactNote": "Creates thinner, glossier molten chocolate puddles.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Cacao Nibs",
+        "slug": "cacao-nibs",
+        "ratio": "Use 60–75% by weight",
+        "bestFor": "Less-sweet granola, scones, sourdough",
+        "impactNote": "Unsweetened crisp roasted cocoa crunch.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free", "Sugar-Free"]
+      }
+    ]
+  },
+  {
+    "id": "peanut-butter",
+    "ingredient": "Peanut Butter (1 Cup = 258 g)",
+    "ingredientSlug": "peanut-butter",
+    "dietaryTags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"],
+    "options": [
+      {
+        "name": "Almond Butter",
+        "slug": "almond-butter",
+        "ratio": "1:1 by weight (256 g)",
+        "bestFor": "Cookies, blondies, oat bars",
+        "impactNote": "Milder sweet nutty profile.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Tahini (Sesame Paste)",
+        "slug": "tahini",
+        "ratio": "1:1 by weight (240 g)",
+        "bestFor": "Nut-free cookies, swirl brownies",
+        "impactNote": "Nut-free savory sesame depth; add a pinch more sugar if desired.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "ghee",
+    "ingredient": "Desi Ghee (1 Cup = 205 g)",
+    "ingredientSlug": "ghee",
+    "dietaryTags": ["Dairy-Free", "Vegan"],
+    "options": [
+      {
+        "name": "Unsalted Butter",
+        "slug": "butter",
+        "ratio": "1.15× weight (236 g)",
+        "bestFor": "Shortbread, cakes, cookies",
+        "impactNote": "Contains milk solids and moisture; slightly less nutty aroma.",
+        "tags": ["Egg-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Refined Coconut Oil",
+        "slug": "coconut-oil",
+        "ratio": "1:1 by weight (218 g)",
+        "bestFor": "Vegan Indian sweets, roasted pastries",
+        "impactNote": "Completely plant-based with high smoke point.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  },
+  {
+    "id": "breadcrumbs",
+    "ingredient": "Breadcrumbs (1 Cup = 115 g)",
+    "ingredientSlug": "breadcrumbs-regular",
+    "dietaryTags": ["Gluten-Free", "Vegan"],
+    "options": [
+      {
+        "name": "Ground Rolled Oats",
+        "slug": "rolled-oats",
+        "ratio": "1:1 by weight",
+        "bestFor": "Meatloaf, binders, crisp crumbles",
+        "impactNote": "Use certified GF oats for gluten-free baking.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free"]
+      },
+      {
+        "name": "Almond Flour / Meal",
+        "slug": "almond-flour",
+        "ratio": "1:1 by weight",
+        "bestFor": "Low-carb coatings and tart crusts",
+        "impactNote": "Rich, nutty golden browning.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free", "Gluten-Free", "Sugar-Free"]
+      }
+    ]
+  },
+  {
+    "id": "whole-wheat-flour",
+    "ingredient": "Whole Wheat Flour / Atta (1 Cup = 120 g)",
+    "ingredientSlug": "whole-wheat-flour",
+    "dietaryTags": ["Gluten-Free"],
+    "options": [
+      {
+        "name": "Spelt Flour",
+        "slug": "spelt-flour",
+        "ratio": "1:1 by weight (112 g)",
+        "bestFor": "Rustic loaves, muffins, flatbreads",
+        "impactNote": "Sweeter ancient wheat with softer gluten.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free"]
+      },
+      {
+        "name": "All-Purpose + Wheat Bran",
+        "slug": "wheat-bran",
+        "ratio": "105 g AP flour + 15 g wheat bran",
+        "bestFor": "Homemade whole-grain texture",
+        "impactNote": "Adds fiber and hearty rustic flavor.",
+        "tags": ["Vegan", "Egg-Free", "Dairy-Free"]
+      }
+    ]
+  },
+  {
+    "id": "golden-syrup",
+    "ingredient": "Golden Syrup (1 Cup = 340 g)",
+    "ingredientSlug": "golden-syrup",
+    "dietaryTags": ["Vegan", "Dairy-Free", "Gluten-Free"],
+    "options": [
+      {
+        "name": "Light Corn Syrup + Honey",
+        "slug": "corn-syrup",
+        "ratio": "2/3 corn syrup + 1/3 honey (or brown sugar syrup)",
+        "bestFor": "Flapjacks, ANZAC biscuits, treacle tart",
+        "impactNote": "Balances neutral invert sweetness with warm amber flavor.",
+        "tags": ["Egg-Free", "Dairy-Free", "Gluten-Free"]
+      }
+    ]
+  }
+]

@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { buildLocalePath, LOCALES } from '../i18n';
 import type { LocaleCode, LocaleDictionary } from '../types/baking';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -27,6 +27,25 @@ export function Layout({
   children,
 }: LayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
+        setMoreOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMoreOpen(false);
+    };
+    document.addEventListener('mousedown', onDocClick);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onDocClick);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
 
   const navItems = [
     { key: 'recipe-converter', label: t.nav.recipeConverter, href: buildLocalePath(locale, '/recipe-converter') },
@@ -36,9 +55,31 @@ export function Layout({
     { key: 'bakers-percentage', label: t.nav.bakersPercent, href: buildLocalePath(locale, '/bakers-percentage-calculator') },
   ];
 
+  const moreItems = [
+    {
+      key: 'high-altitude',
+      label: t.nav.highAltitude || 'High-Altitude Calculator',
+      href: buildLocalePath(locale, '/high-altitude-baking-calculator'),
+    },
+    {
+      key: 'substitutions',
+      label: t.nav.substitutions || 'Baking Substitutions',
+      href: buildLocalePath(locale, '/baking-substitutions'),
+    },
+    {
+      key: 'sourdough-starter',
+      label: t.nav.sourdough || 'Sourdough Starter',
+      href: buildLocalePath(locale, '/sourdough-starter-calculator'),
+    },
+  ];
+
+  const allToolItems = [...navItems, ...moreItems];
+  const isMoreActive = moreItems.some((item) => currentPage === item.key);
+
   const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMobileOpen(false);
+    setMoreOpen(false);
     onNavigate(href);
   };
 
@@ -89,15 +130,18 @@ export function Layout({
             {t.brand}
           </a>
 
-          {/* Zone 2: 5 concise single-line nav links */}
+          {/* Zone 2: Concise single-line nav links + compact More Tools menu */}
           <nav
             aria-label="Primary"
-            className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600"
+            className="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600"
           >
             {navItems.map((item) => {
               const active =
                 currentPage === item.key ||
-                (item.key === 'cups-to-grams' && currentPage.startsWith('cups-to-grams'));
+                (item.key === 'cups-to-grams' &&
+                  (currentPage.startsWith('cups-to-grams') || currentPage === 'exact-convert')) ||
+                (item.key === 'oven-temp' && currentPage === 'oven-temp-pair') ||
+                (item.key === 'pan-converter' && currentPage === 'pan-compare');
               return (
                 <a
                   key={item.key}
@@ -113,6 +157,51 @@ export function Layout({
                 </a>
               );
             })}
+
+            <div className="relative" ref={moreRef}>
+              <button
+                type="button"
+                onClick={() => setMoreOpen((prev) => !prev)}
+                aria-expanded={moreOpen}
+                aria-haspopup="menu"
+                className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 cursor-pointer ${
+                  isMoreActive
+                    ? 'border-amber-600 text-slate-900 font-semibold'
+                    : 'border-transparent hover:text-slate-900 hover:border-amber-300'
+                }`}
+              >
+                <span>More</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform ${moreOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+
+              {moreOpen && (
+                <div
+                  role="menu"
+                  className="absolute end-0 mt-2 w-56 rounded-xl border border-[#E5E0D8] bg-white py-1.5 shadow-sm z-50"
+                >
+                  {moreItems.map((item) => {
+                    const active = currentPage === item.key;
+                    return (
+                      <a
+                        key={item.key}
+                        role="menuitem"
+                        href={item.href}
+                        onClick={(e) => handleLink(e, item.href)}
+                        className={`block px-4 py-2 text-sm transition-colors ${
+                          active
+                            ? 'bg-amber-50 text-amber-800 font-semibold'
+                            : 'text-slate-700 hover:bg-[#FAF9F6] hover:text-slate-900'
+                        }`}
+                      >
+                        {item.label}
+                      </a>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </nav>
 
           {/* Zone 3: Language Switcher + Mobile Toggle */}
@@ -137,10 +226,13 @@ export function Layout({
             className="lg:hidden border-t border-[#E5E0D8] bg-white px-4 py-3"
           >
             <ul className="flex flex-col gap-1">
-              {navItems.map((item) => {
+              {allToolItems.map((item) => {
                 const active =
                   currentPage === item.key ||
-                  (item.key === 'cups-to-grams' && currentPage.startsWith('cups-to-grams'));
+                  (item.key === 'cups-to-grams' &&
+                    (currentPage.startsWith('cups-to-grams') || currentPage === 'exact-convert')) ||
+                  (item.key === 'oven-temp' && currentPage === 'oven-temp-pair') ||
+                  (item.key === 'pan-converter' && currentPage === 'pan-compare');
                 return (
                   <li key={item.key}>
                     <a
@@ -188,7 +280,7 @@ export function Layout({
                 {t.common.popularTools}
               </p>
               <ul className="space-y-2 text-sm text-slate-600">
-                {navItems.map((item) => (
+                {allToolItems.map((item) => (
                   <li key={item.key}>
                     <a
                       href={item.href}

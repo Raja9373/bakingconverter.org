@@ -23,6 +23,9 @@ import {
   resolvePanComparison,
 } from './pages/PanComparePage';
 import { BAKERS_FAQS, BakersPercentagePage } from './pages/BakersPercentagePage';
+import { HIGH_ALTITUDE_FAQS, HighAltitudePage } from './pages/HighAltitudePage';
+import { SUBSTITUTIONS_FAQS, SubstitutionsPage } from './pages/SubstitutionsPage';
+import { SOURDOUGH_FAQS, SourdoughStarterPage } from './pages/SourdoughStarterPage';
 import { TrustPage } from './pages/TrustPage';
 
 const DISMISS_KEY = 'bc_locale_banner_dismissed';
@@ -266,6 +269,60 @@ export default function App() {
         faqs: BAKERS_FAQS,
         webAppName: "BakingConverter Baker's Percentage Calculator",
       });
+    } else if (route.page === 'high-altitude') {
+      applySeoMeta({
+        title: 'High-Altitude Baking Calculator: Adjust Temp & Leavening',
+        description:
+          'Adjust oven temperature, baking powder, sugar, liquid, flour, and bake time for 3,000 to 10,000+ ft elevation. Copy your high-altitude recipe instantly.',
+        canonicalPath: route.canonicalPath,
+        locale: route.locale,
+        altPathWithoutLocale: '/high-altitude-baking-calculator',
+        breadcrumbs: [
+          homeCrumb,
+          {
+            name: t.nav.highAltitude || 'High-Altitude Calculator',
+            path: buildLocalePath(route.locale, '/high-altitude-baking-calculator'),
+          },
+        ],
+        faqs: HIGH_ALTITUDE_FAQS,
+        webAppName: 'BakingConverter High-Altitude Baking Calculator',
+      });
+    } else if (route.page === 'substitutions') {
+      applySeoMeta({
+        title: 'Baking Substitutions Finder: 32 Swaps & Exact Ratios',
+        description:
+          'Find 1:1 baking substitutes for eggs, buttermilk, butter, sugar, flour, and yeast. Filter by vegan, dairy-free, egg-free, gluten-free, and sugar-free.',
+        canonicalPath: route.canonicalPath,
+        locale: route.locale,
+        altPathWithoutLocale: '/baking-substitutions',
+        breadcrumbs: [
+          homeCrumb,
+          {
+            name: t.nav.substitutions || 'Baking Substitutions',
+            path: buildLocalePath(route.locale, '/baking-substitutions'),
+          },
+        ],
+        faqs: SUBSTITUTIONS_FAQS,
+        webAppName: 'BakingConverter Ingredient Substitution Finder',
+      });
+    } else if (route.page === 'sourdough-starter') {
+      applySeoMeta({
+        title: 'Sourdough Starter Ratio Calculator: 1:1:1 to 1:10:10',
+        description:
+          'Calculate exact grams of seed starter, flour, and water for 1:1:1 to 1:10:10 feedings, 65%–100% hydration, and room-temp peak fermentation windows.',
+        canonicalPath: route.canonicalPath,
+        locale: route.locale,
+        altPathWithoutLocale: '/sourdough-starter-calculator',
+        breadcrumbs: [
+          homeCrumb,
+          {
+            name: t.nav.sourdough || 'Sourdough Starter',
+            path: buildLocalePath(route.locale, '/sourdough-starter-calculator'),
+          },
+        ],
+        faqs: SOURDOUGH_FAQS,
+        webAppName: 'BakingConverter Sourdough Starter Calculator',
+      });
     } else {
       const trustTitles: Record<string, string> = {
         about: 'About BakingConverter: Precision Baking Kitchen Tools',
@@ -359,6 +416,15 @@ export default function App() {
       )}
       {route.page === 'bakers-percentage' && (
         <BakersPercentagePage locale={route.locale} t={t} onNavigate={navigate} />
+      )}
+      {route.page === 'high-altitude' && (
+        <HighAltitudePage locale={route.locale} t={t} onNavigate={navigate} />
+      )}
+      {route.page === 'substitutions' && (
+        <SubstitutionsPage locale={route.locale} t={t} onNavigate={navigate} />
+      )}
+      {route.page === 'sourdough-starter' && (
+        <SourdoughStarterPage locale={route.locale} t={t} onNavigate={navigate} />
       )}
       {(route.page === 'about' ||
         route.page === 'contact' ||

@@ -10,7 +10,10 @@
     "cupsToGrams": "Tazze in Grammi",
     "ovenTemp": "Forno °C/°F",
     "panConverter": "Teglie",
-    "bakersPercent": "% Panettiere"
+    "bakersPercent": "% Panettiere",
+    "highAltitude": "Calcolatore Alta Quota",
+    "substitutions": "Sostituzioni in Cucina",
+    "sourdough": "Lievito Madre"
   },
   "common": {
     "home": "Home",
@@ -72,11 +75,26 @@
     "toolsHeading": "Cinque calcolatori essenziali",
     "toolsSubheading": "Pensati per dolci e pane sempre ripetibili con la bilancia.",
     "toolCards": {
-      "recipe": { "title": "Convertitore Ricette", "desc": "Riconosce frazioni, intervalli e note come setacciata o compattata." },
-      "cups": { "title": "Tazze in Grammi", "desc": "Pesi precisi per 216 ingredienti fondamentali." },
-      "oven": { "title": "Temperatura Forno", "desc": "Converti °C, °F, Gas Mark e forno ventilato (−20°C)." },
-      "pan": { "title": "Scala Teglie", "desc": "Fattore esatto tra tortiere tonde, quadrate, plumcake e Bundt." },
-      "bakers": { "title": "% del Panettiere", "desc": "Calcolatore di idratazione basato sul 100% di farina." }
+      "recipe": {
+        "title": "Convertitore Ricette",
+        "desc": "Riconosce frazioni, intervalli e note come setacciata o compattata."
+      },
+      "cups": {
+        "title": "Tazze in Grammi",
+        "desc": "Pesi precisi per 216 ingredienti fondamentali."
+      },
+      "oven": {
+        "title": "Temperatura Forno",
+        "desc": "Converti °C, °F, Gas Mark e forno ventilato (−20°C)."
+      },
+      "pan": {
+        "title": "Scala Teglie",
+        "desc": "Fattore esatto tra tortiere tonde, quadrate, plumcake e Bundt."
+      },
+      "bakers": {
+        "title": "% del Panettiere",
+        "desc": "Calcolatore di idratazione basato sul 100% di farina."
+      }
     },
     "whyWeighHeading": "Perché pesare è meglio delle tazze",
     "whyWeighBody": "Una tazza di farina varia da 106 g setacciata a 150 g compressa. La bilancia elimina questo scarto del 30%.",

@@ -10,7 +10,10 @@
     "cupsToGrams": "Cup ke Gram",
     "ovenTemp": "Suhu Oven",
     "panConverter": "Ukuran Loyang",
-    "bakersPercent": "Persen Baker"
+    "bakersPercent": "Persen Baker",
+    "highAltitude": "Kalkulator Ketinggian",
+    "substitutions": "Pengganti Bahan",
+    "sourdough": "Starter Sourdough"
   },
   "common": {
     "home": "Beranda",
@@ -72,11 +75,26 @@
     "toolsHeading": "Lima kalkulator baking penting",
     "toolsSubheading": "Membantu pembuat kue mendapatkan hasil konsisten dengan timbangan.",
     "toolCards": {
-      "recipe": { "title": "Konverter Resep Pintar", "desc": "Membaca pecahan, rentang, dan catatan seperti diayak atau dipadatkan." },
-      "cups": { "title": "Cup ke Gram", "desc": "Berat akurat untuk 216 bahan baking populer dan penggantinya." },
-      "oven": { "title": "Konverter Suhu Oven", "desc": "Ubah °C, °F, Gas Mark, dan oven kipas (−20°C)." },
-      "pan": { "title": "Kalkulator Loyang", "desc": "Hitung rasio adonan antar loyang bulat, kotak, loaf, dan tulban." },
-      "bakers": { "title": "Persentase Baker", "desc": "Kalkulator hidrasi roti berbasis 100% berat tepung." }
+      "recipe": {
+        "title": "Konverter Resep Pintar",
+        "desc": "Membaca pecahan, rentang, dan catatan seperti diayak atau dipadatkan."
+      },
+      "cups": {
+        "title": "Cup ke Gram",
+        "desc": "Berat akurat untuk 216 bahan baking populer dan penggantinya."
+      },
+      "oven": {
+        "title": "Konverter Suhu Oven",
+        "desc": "Ubah °C, °F, Gas Mark, dan oven kipas (−20°C)."
+      },
+      "pan": {
+        "title": "Kalkulator Loyang",
+        "desc": "Hitung rasio adonan antar loyang bulat, kotak, loaf, dan tulban."
+      },
+      "bakers": {
+        "title": "Persentase Baker",
+        "desc": "Kalkulator hidrasi roti berbasis 100% berat tepung."
+      }
     },
     "whyWeighHeading": "Mengapa menimbang lebih akurat dari cup",
     "whyWeighBody": "Satu cup tepung bisa seberat 106 g bila diayak hingga 150 g bila langsung disendok. Timbangan menghilangkan selisih 30% tersebut.",

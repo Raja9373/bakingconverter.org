@@ -10,7 +10,10 @@
     "cupsToGrams": "Tazas a Gramos",
     "ovenTemp": "Horno °C/°F",
     "panConverter": "Moldes",
-    "bakersPercent": "% Panadero"
+    "bakersPercent": "% Panadero",
+    "highAltitude": "Calculadora de Altura",
+    "substitutions": "Sustitutos de Repostería",
+    "sourdough": "Masa Madre"
   },
   "common": {
     "home": "Inicio",
@@ -72,11 +75,26 @@
     "toolsHeading": "Cinco calculadoras esenciales",
     "toolsSubheading": "Diseñadas para reposteros y panaderos que buscan resultados consistentes por peso.",
     "toolCards": {
-      "recipe": { "title": "Convertidor de Recetas", "desc": "Pega listas con fracciones, rangos y modificadores como tamizada o compactada." },
-      "cups": { "title": "Tazas a Gramos", "desc": "Pesos exactos para 216 ingredientes clave de pastelería y panadería." },
-      "oven": { "title": "Temperatura de Horno", "desc": "Convierte entre °C, °F, Gas Mark y horno con ventilador (−20°C)." },
-      "pan": { "title": "Escalador de Moldes", "desc": "Calcula el factor exacto entre moldes redondos, cuadrados, rectangulares y Bundt." },
-      "bakers": { "title": "Porcentaje Panadero", "desc": "Calculadora de hidratación basada en el 100% del peso de la harina." }
+      "recipe": {
+        "title": "Convertidor de Recetas",
+        "desc": "Pega listas con fracciones, rangos y modificadores como tamizada o compactada."
+      },
+      "cups": {
+        "title": "Tazas a Gramos",
+        "desc": "Pesos exactos para 216 ingredientes clave de pastelería y panadería."
+      },
+      "oven": {
+        "title": "Temperatura de Horno",
+        "desc": "Convierte entre °C, °F, Gas Mark y horno con ventilador (−20°C)."
+      },
+      "pan": {
+        "title": "Escalador de Moldes",
+        "desc": "Calcula el factor exacto entre moldes redondos, cuadrados, rectangulares y Bundt."
+      },
+      "bakers": {
+        "title": "Porcentaje Panadero",
+        "desc": "Calculadora de hidratación basada en el 100% del peso de la harina."
+      }
     },
     "whyWeighHeading": "Por qué medir en gramos supera a las tazas",
     "whyWeighBody": "Una taza de harina puede pesar desde 106 g tamizada hasta 150 g si se recoge compactada. Pesar elimina esa variación del 30% para lograr masas y bizcochos perfectos.",

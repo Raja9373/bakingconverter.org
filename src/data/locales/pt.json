@@ -10,7 +10,10 @@
     "cupsToGrams": "Xícaras em Gramas",
     "ovenTemp": "Forno °C/°F",
     "panConverter": "Formas",
-    "bakersPercent": "% Padeiro"
+    "bakersPercent": "% Padeiro",
+    "highAltitude": "Calculadora de Altitude",
+    "substitutions": "Substituições",
+    "sourdough": "Fermento Natural"
   },
   "common": {
     "home": "Início",
@@ -72,11 +75,26 @@
     "toolsHeading": "Cinco calculadoras essenciais",
     "toolsSubheading": "Para bolos, pães e doces consistentes usando balança.",
     "toolCards": {
-      "recipe": { "title": "Conversor de Receitas", "desc": "Lê frações, intervalos e termos como peneirada ou compactada." },
-      "cups": { "title": "Xícaras em Gramas", "desc": "Pesos confiáveis para 216 ingredientes de confeitaria." },
-      "oven": { "title": "Temperatura do Forno", "desc": "Converta °C, °F, Gas Mark e forno turbo (−20°C)." },
-      "pan": { "title": "Escala de Formas", "desc": "Fator exato entre formas redondas, quadradas, retangulares e Bundt." },
-      "bakers": { "title": "% de Padeiro", "desc": "Calculadora de hidratação ancorada em 100% de farinha." }
+      "recipe": {
+        "title": "Conversor de Receitas",
+        "desc": "Lê frações, intervalos e termos como peneirada ou compactada."
+      },
+      "cups": {
+        "title": "Xícaras em Gramas",
+        "desc": "Pesos confiáveis para 216 ingredientes de confeitaria."
+      },
+      "oven": {
+        "title": "Temperatura do Forno",
+        "desc": "Converta °C, °F, Gas Mark e forno turbo (−20°C)."
+      },
+      "pan": {
+        "title": "Escala de Formas",
+        "desc": "Fator exato entre formas redondas, quadradas, retangulares e Bundt."
+      },
+      "bakers": {
+        "title": "% de Padeiro",
+        "desc": "Calculadora de hidratação ancorada em 100% de farinha."
+      }
     },
     "whyWeighHeading": "Por que pesar é melhor do que usar xícaras",
     "whyWeighBody": "Uma xícara de farinha pode pesar de 106 g peneirada até 150 g compactada. A balança elimina essa variação de 30%.",

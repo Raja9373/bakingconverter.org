@@ -10,7 +10,10 @@
     "cupsToGrams": "Cups in Gramm",
     "ovenTemp": "Backofen °C/°F",
     "panConverter": "Backformen",
-    "bakersPercent": "Bäckerprozente"
+    "bakersPercent": "Bäckerprozente",
+    "highAltitude": "Höhen-Backrechner",
+    "substitutions": "Back-Ersatzstoffe",
+    "sourdough": "Sauerteig-Rechner"
   },
   "common": {
     "home": "Start",
@@ -72,11 +75,26 @@
     "toolsHeading": "Fünf unverzichtbare Backrechner",
     "toolsSubheading": "Entwickelt für zuverlässige Ergebnisse mit der Küchenwaage.",
     "toolCards": {
-      "recipe": { "title": "Rezept-Konverter", "desc": "Erkennt Brüche, Bereiche und Angaben wie gesiebt oder festgedrückt." },
-      "cups": { "title": "Cups in Gramm", "desc": "Genaue Gewichte für 216 wichtige Backzutaten." },
-      "oven": { "title": "Ofentemperatur", "desc": "°C, °F, Gas Mark und Umluft (−20°C Regel) sofort umrechnen." },
-      "pan": { "title": "Backform-Skalierer", "desc": "Flächen- und Volumenfaktor zwischen runden, eckigen und Bundt-Formen." },
-      "bakers": { "title": "Bäckerprozente", "desc": "Hydrationsrechner auf Basis von 100% Mehlgewicht." }
+      "recipe": {
+        "title": "Rezept-Konverter",
+        "desc": "Erkennt Brüche, Bereiche und Angaben wie gesiebt oder festgedrückt."
+      },
+      "cups": {
+        "title": "Cups in Gramm",
+        "desc": "Genaue Gewichte für 216 wichtige Backzutaten."
+      },
+      "oven": {
+        "title": "Ofentemperatur",
+        "desc": "°C, °F, Gas Mark und Umluft (−20°C Regel) sofort umrechnen."
+      },
+      "pan": {
+        "title": "Backform-Skalierer",
+        "desc": "Flächen- und Volumenfaktor zwischen runden, eckigen und Bundt-Formen."
+      },
+      "bakers": {
+        "title": "Bäckerprozente",
+        "desc": "Hydrationsrechner auf Basis von 100% Mehlgewicht."
+      }
     },
     "whyWeighHeading": "Warum Wiegen besser ist als Abmessen in Cups",
     "whyWeighBody": "Ein Cup Mehl kann gesiebt 106 g oder direkt geschöpft 150 g wiegen. Mit der Waage verschwindet diese Schwankung von 30%.",

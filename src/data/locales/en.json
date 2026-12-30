@@ -10,7 +10,10 @@
     "cupsToGrams": "Cups to Grams",
     "ovenTemp": "Oven Temp",
     "panConverter": "Pan Scaler",
-    "bakersPercent": "Baker's %"
+    "bakersPercent": "Baker's %",
+    "highAltitude": "High-Altitude Calculator",
+    "substitutions": "Baking Substitutions",
+    "sourdough": "Sourdough Starter"
   },
   "common": {
     "home": "Home",

@@ -10,7 +10,10 @@
     "cupsToGrams": "Bardak→Gram",
     "ovenTemp": "Fırın °C/°F",
     "panConverter": "Kalıp Ölçeği",
-    "bakersPercent": "Fırıncı %"
+    "bakersPercent": "Fırıncı %",
+    "highAltitude": "Yüksek Rakım Hesaplayıcı",
+    "substitutions": "Fırın İkameleri",
+    "sourdough": "Ekşi Maya"
   },
   "common": {
     "home": "Ana Sayfa",
@@ -72,11 +75,26 @@
     "toolsHeading": "Beş temel pastacılık hesaplayıcısı",
     "toolsSubheading": "Her seferinde aynı sonucu almak için tartıyla çalışın.",
     "toolCards": {
-      "recipe": { "title": "Akıllı Tarif Dönüştürücü", "desc": "Kesirleri, aralıkları ve elenmiş/sıkıştırılmış notlarını otomatik algılar." },
-      "cups": { "title": "Cup→Gram Merkezi", "desc": "216 temel malzeme için güvenilir gram ağırlıkları ve ikameler." },
-      "oven": { "title": "Fırın Sıcaklık Dönüştürücü", "desc": "°C, °F, Gas Mark ve fanlı fırın (−20°C) arasında anında çevirin." },
-      "pan": { "title": "Kalıp Ölçekleyici", "desc": "Yuvarlak, kare, baton ve Bundt kalıplar arası çarpanı hesaplayın." },
-      "bakers": { "title": "Fırıncı Yüzdesi", "desc": "%100 un bazlı hidrasyon ve hamur ağırlığı hesaplayıcısı." }
+      "recipe": {
+        "title": "Akıllı Tarif Dönüştürücü",
+        "desc": "Kesirleri, aralıkları ve elenmiş/sıkıştırılmış notlarını otomatik algılar."
+      },
+      "cups": {
+        "title": "Cup→Gram Merkezi",
+        "desc": "216 temel malzeme için güvenilir gram ağırlıkları ve ikameler."
+      },
+      "oven": {
+        "title": "Fırın Sıcaklık Dönüştürücü",
+        "desc": "°C, °F, Gas Mark ve fanlı fırın (−20°C) arasında anında çevirin."
+      },
+      "pan": {
+        "title": "Kalıp Ölçekleyici",
+        "desc": "Yuvarlak, kare, baton ve Bundt kalıplar arası çarpanı hesaplayın."
+      },
+      "bakers": {
+        "title": "Fırıncı Yüzdesi",
+        "desc": "%100 un bazlı hidrasyon ve hamur ağırlığı hesaplayıcısı."
+      }
     },
     "whyWeighHeading": "Neden bardak yerine tartı kullanılmalı?",
     "whyWeighBody": "1 cup un elendiğinde 106 g, doğrudan daldırıldığında 150 g olabilir. Tartı bu %30'luk farkı ortadan kaldırır.",

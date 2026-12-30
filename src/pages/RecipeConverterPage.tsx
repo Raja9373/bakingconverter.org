@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Check, ChefHat, Copy, Printer, RotateCcw } from 'lucide-react';
+import { ArrowRight, Check, ChefHat, Copy, Printer, RotateCcw } from 'lucide-react';
 import { buildLocalePath } from '../i18n';
 import type { FAQItem, LocaleCode, LocaleDictionary } from '../types/baking';
 import { formatGrams, formatOunces } from '../utils/conversions';
@@ -399,6 +399,31 @@ export function RecipeConverterPage({ locale, t, onNavigate }: RecipeConverterPa
           )}
         </div>
       </div>
+
+      <a
+        href={buildLocalePath(locale, '/baking-substitutions')}
+        onClick={(e) => {
+          e.preventDefault();
+          onNavigate(buildLocalePath(locale, '/baking-substitutions'));
+        }}
+        className="no-print group mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E5E0D8] bg-white px-5 py-4 transition-colors hover:border-amber-500/70"
+      >
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+            Missing an Ingredient?
+          </p>
+          <p className="mt-0.5 font-display text-base font-semibold text-slate-900 group-hover:text-amber-700 transition-colors">
+            Baking Ingredient Substitution Finder
+          </p>
+          <p className="mt-0.5 text-xs text-slate-600">
+            Find 1:1 swaps for eggs, buttermilk, butter, sugar, flour, and leaveners filtered by dietary need.
+          </p>
+        </div>
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 whitespace-nowrap">
+          Browse swaps
+          <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+        </span>
+      </a>
 
       <AdSlot slotId="1001001002" label={t.common.adLabel} className="my-10" />
 

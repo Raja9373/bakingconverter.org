@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Plus, Trash2 } from 'lucide-react';
+import { ArrowRight, Plus, Trash2 } from 'lucide-react';
 import { buildLocalePath } from '../i18n';
 import type { FAQItem, LocaleCode, LocaleDictionary } from '../types/baking';
 import { formatGrams, formatNumber, getDoughStyle } from '../utils/conversions';
@@ -404,6 +404,29 @@ export function BakersPercentagePage({ locale, t, onNavigate }: BakersPercentage
               </span>
             </div>
           </div>
+
+          <a
+            href={buildLocalePath(locale, '/sourdough-starter-calculator')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(buildLocalePath(locale, '/sourdough-starter-calculator'));
+            }}
+            className="no-print group block rounded-xl border border-[#E5E0D8] bg-white p-4 transition-colors hover:border-amber-500/70"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+              Levain &amp; Feeding Ratios
+            </p>
+            <p className="mt-1 font-display text-base font-semibold text-slate-900 group-hover:text-amber-700 transition-colors">
+              Sourdough Starter Calculator
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              Build the exact weight of active starter (1:1:1 to 1:10:10) and check peak fermentation timing.
+            </p>
+            <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-amber-700">
+              Open calculator
+              <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+            </span>
+          </a>
         </div>
       </section>
 
