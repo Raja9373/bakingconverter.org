@@ -146,9 +146,21 @@ export function applySeoMeta(config: SeoConfig) {
   setMetaTag('property', 'og:url', canonicalUrl);
   setMetaTag('property', 'og:locale', config.locale);
 
+  const ogImageUrl = `${SITE_URL}/og-image.png`;
+  setMetaTag('property', 'og:image', ogImageUrl);
+  setMetaTag('property', 'og:image:width', '1200');
+  setMetaTag('property', 'og:image:height', '630');
+  setMetaTag('property', 'og:image:type', 'image/png');
+  setMetaTag(
+    'property',
+    'og:image:alt',
+    'BakingConverter — Cups to Grams quick reference chart and baking calculators'
+  );
+
   setMetaTag('name', 'twitter:card', 'summary_large_image');
   setMetaTag('name', 'twitter:title', title);
   setMetaTag('name', 'twitter:description', description);
+  setMetaTag('name', 'twitter:image', ogImageUrl);
 
   setHreflangCluster(config.altPathWithoutLocale);
 
