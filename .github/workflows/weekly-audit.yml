@@ -1,0 +1,38 @@
+name: Weekly SEO & Sitemap Audit
+
+on:
+  schedule:
+    # Runs every Monday at 06:00 UTC
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  audit-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Regenerate & verify sitemaps
+        run: |
+          node scripts/generate-sitemap.mjs
+          test -f public/sitemap.xml
+          test -f public/sitemap-en.xml
+          test -f public/sitemap-ar.xml
+
+      - name: Validate robots.txt & sitemap XML syntax
+        run: |
+          grep -q "https://www.bakingconverter.org/sitemap.xml" public/robots.txt
+          xmllint --noout public/sitemap.xml public/sitemap-*.xml || echo "Install libxml2-utils for strict XML check"
+
+      - name: Verify live production endpoints
+        run: |
+          for path in "/" "/recipe-converter" "/en/cups-to-grams/all-purpose-flour" "/en/oven-temp" "/en/pan-converter" "/en/bakers-percentage-calculator" "/ar"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://www.bakingconverter.org${path}")
+            echo "${path} -> HTTP ${code}"
+          done

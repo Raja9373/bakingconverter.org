@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-cream: #FAF9F6;
+  --color-cream-dark: #F3F0EA;
+  --color-border-warm: #E5E0D8;
+  --color-accent: #D97706;
+  --color-accent-hover: #B45309;
+  --color-terracotta: #C2410C;
+}
+
+@layer base {
+  html {
+    background-color: #FAF9F6;
+    color: #0F172A;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  /* Ensure Western digits 0-9 across all locales including Arabic RTL */
+  input, output, table, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, a, input, select, textarea {
+    &:focus-visible {
+      outline: 2px solid #D97706;
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Smooth print styles for clean recipe cards */
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11pt !important;
+  }
+
+  header,
+  footer,
+  nav,
+  .no-print,
+  .ad-slot,
+  [data-ad-slot="true"] {
+    display: none !important;
+  }
+
+  .print-card {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  a {
+    color: #0f172a !important;
+    text-decoration: none !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Kitchen Mode typography boost */
+.kitchen-mode {
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+.kitchen-mode .kitchen-row {
+  padding-top: 0.95rem;
+  padding-bottom: 0.95rem;
+}

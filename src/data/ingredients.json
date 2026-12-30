@@ -1,0 +1,681 @@
+[
+  {
+    "slug": "all-purpose-flour",
+    "name": "All-Purpose Flour",
+    "category": "flours",
+    "gramsPerCup": 120,
+    "standardMethod": "Spoon and level",
+    "modifiers": { "standard": 1.0, "spooned": 1.0, "sifted": 0.88, "scooped": 1.25, "packed": 1.32, "lightly packed": 1.15 },
+    "aliases": ["ap flour", "plain flour", "maida", "type 550", "t55 flour", "farina 00", "harina comun", "white flour", "all purpose flour"],
+    "scoopVsSiftNote": "Spoon and level yields 120g per cup. Sifting before measuring aerates flour down to ~106g per cup. Dipping and scooping directly from the bag compresses flour to 145–155g per cup — up to 25% extra flour that causes dry, dense bakes.",
+    "densityNotes": "Standardized at 120g/cup (US cup, 236.6 ml) following King Arthur Baking and NIST kitchen-weight methodology.",
+    "substitutes": [
+      { "slug": "bread-flour", "name": "Bread Flour", "ratio": "1:1 by weight", "note": "Slightly chewier crumb due to higher protein (12–13%)." },
+      { "slug": "cake-flour", "name": "Cake Flour", "ratio": "1 cup + 2 tbsp cake flour per 1 cup AP", "note": "Creates a softer, finer crumb for tender cakes." },
+      { "slug": "whole-wheat-flour", "name": "Whole Wheat Flour", "ratio": "Replace up to 50% by weight", "note": "Add 1–2 tbsp extra liquid per cup replaced." }
+    ],
+    "trending": true
+  },
+  {
+    "slug": "bread-flour",
+    "name": "Bread Flour",
+    "category": "flours",
+    "gramsPerCup": 127,
+    "standardMethod": "Spoon and level",
+    "modifiers": { "standard": 1.0, "spooned": 1.0, "sifted": 0.90, "scooped": 1.22, "packed": 1.30 },
+    "aliases": ["strong flour", "strong white flour", "high protein flour", "type 812", "t65 flour", "hard wheat flour", "manitoba flour"],
+    "scoopVsSiftNote": "Because bread flour is slightly coarser and higher in protein (12–14%), spooned and leveled cups weigh ~127g. Scooping straight from the bag packs in up to 155g per cup.",
+    "densityNotes": "Higher gluten-forming protein content absorbs more water than all-purpose flour.",
+    "substitutes": [
+      { "slug": "all-purpose-flour", "name": "All-Purpose Flour", "ratio": "1:1 by weight", "note": "Works in most loaves with slightly softer crust and crumb." },
+      { "slug": "whole-wheat-flour", "name": "Whole Wheat Flour", "ratio": "Up to 30% swap", "note": "Adds nutty flavor and fiber while keeping structure." }
+    ],
+    "trending": true
+  },
+  {
+    "slug": "cake-flour",
+    "name": "Cake Flour",
+    "category": "flours",
+    "gramsPerCup": 114,
+    "standardMethod": "Sifted or spooned lightly",
+    "modifiers": { "standard": 1.0, "spooned": 1.0, "sifted": 0.88, "scooped": 1.18 },
+    "aliases": ["soft flour", "pastry cake flour", "low protein flour", "type 405", "t45 flour", "softasilk"],
+    "scoopVsSiftNote": "Cake flour is milled ultra-fine and very airy at 114g per cup spooned, or ~100g sifted. Always aerate before measuring to preserve delicate sponge structure.",
+    "densityNotes": "Contains 6–8% protein, typically chlorinated to weaken starch bonds and hold high sugar-to-liquid ratios.",
+    "substitutes": [
+      { "slug": "all-purpose-flour", "name": "All-Purpose Flour + Cornstarch", "ratio": "106g AP + 14g cornstarch per cup", "note": "Whisk and sift twice to mimic low-protein cake flour." }
+    ]
+  },
+  {
+    "slug": "whole-wheat-flour",
+    "name": "Whole Wheat Flour",
+    "category": "flours",
+    "gramsPerCup": 120,
+    "standardMethod": "Spoon and level",
+    "modifiers": { "standard": 1.0, "spooned": 1.0, "sifted": 0.92, "scooped": 1.24, "packed": 1.32 },
+    "aliases": ["wholemeal flour", "atta", "chakki atta", "wheat flour", "graham flour", "type 1050", "t110 flour", "harina integral"],
+    "scoopVsSiftNote": "Bran particles keep spooned whole wheat flour light at 120g/cup, though heavy scooping pushes it close to 150g/cup. Do not sift out the bran — whisk to aerate instead.",
+    "densityNotes": "Contains the full germ, bran, and endosperm, increasing moisture absorption by 5–10%.",
+    "substitutes": [
+      { "slug": "all-purpose-flour", "name": "All-Purpose Flour", "ratio": "1:1 by weight", "note": "Reduce liquids by 1–2 tbsp per cup if switching fully to white flour." }
+    ]
+  },
+  {
+    "slug": "almond-flour",
+    "name": "Almond Flour",
+    "category": "flours",
+    "gramsPerCup": 96,
+    "standardMethod": "Spoon and level",
+    "modifiers": { "standard": 1.0, "spooned": 1.0, "sifted": 0.90, "scooped": 1.15, "packed": 1.25 },
+    "aliases": ["ground almonds", "blanched almond flour", "almond meal", "farine d amande", "mandelmehl"],
+    "scoopVsSiftNote": "Blanched almond flour averages 96g/cup spooned and leveled. Packing it into a measuring cup (common in macaron and tart recipes) raises weight to ~120g/cup.",
+    "densityNotes": "Coarser almond meal (with skins) weighs nearly the same but holds slightly less moisture.",
+    "substitutes": [
+      { "slug": "oat-flour", "name": "Oat Flour", "ratio": "1:1 by weight", "note": "Nut-free swap; texture will be less rich and slightly drier." }
+    ],
+    "trending": true
+  },
+  {
+    "slug": "coconut-flour",
+    "name": "Coconut Flour",
+    "category": "flours",
+    "gramsPerCup": 112,
+    "standardMethod": "Spoon and level",
+    "modifiers": { "standard": 1.0, "spooned": 1.0, "sifted": 0.89, "scooped": 1.22, "packed": 1.30 },
+    "aliases": ["dried coconut flour", "farine de coco", "kokosmehl"],
+    "scoopVsSiftNote": "Ultra-absorbent and clumpy; whisk well before spooning into a cup for 112g. Sifting breaks clumps and drops weight to ~100g.",
+    "densityNotes": "Not a 1:1 substitute for grain flours — absorbs roughly 4x its weight in liquid.",
+    "substitutes": [
+      { "slug": "almond-flour", "name": "Almond Flour", "ratio": "4x volume / adjust eggs", "note": "Requires far less liquid and fewer eggs than coconut flour." }
+    ]
+  },
+  {
+    "slug": "oat-flour",
+    "name": "Oat Flour",
+    "category": "flours",
+    "gramsPerCup": 92,
+    "standardMethod": "Spoon and level",
+    "modifiers": { "standard": 1.0, "spooned": 1.0, "sifted": 0.90, "scooped": 1.18, "packed": 1.25 },
+    "aliases": ["ground oats", "hafermehl", "farine d avoine"],
+    "scoopVsSiftNote": "Light and fluffy at 92g per cup when spooned. Homemade blended oats are slightly fluffier (~85g/cup) than commercially milled oat flour.",
+    "densityNotes": "Gluten-free whole grain flour that adds subtle sweetness and tender moisture.",
+    "substitutes": [
+      { "slug": "all-purpose-flour", "name": "All-Purpose Flour", "ratio": "1:1 by weight", "note": "Results in a firmer, taller bake." }
+    ]
+  },
+  {
+    "slug": "pastry-flour",
+    "name": "Pastry Flour",
+    "category": "flours",
+    "gramsPerCup": 106,
+    "standardMethod": "Spoon and level",
+    "modifiers": { "standard": 1.0, "spooned": 1.0, "sifted": 0.89, "scooped": 1.20 },
+    "aliases": ["soft wheat flour", "pie flour", "t45 pastry"],
+    "scoopVsSiftNote": "Midway between cake and all-purpose flour at 106g/cup. Sifting keeps crusts exceptionally flaky.",
+    "densityNotes": "Around 8–9% protein — ideal for biscuits, pie dough, muffins, and scones.",
+    "substitutes": [
+      { "slug": "all-purpose-flour", "name": "All-Purpose + Cake Flour", "ratio": "50/50 blend by weight", "note": "Matches pastry flour's tender protein level." }
+    ]
+  },
+  {
+    "slug": "rye-flour",
+    "name": "Rye Flour",
+    "category": "flours",
+    "gramsPerCup": 102,
+    "standardMethod": "Spoon and level",
+    "modifiers": { "standard": 1.0, "spooned": 1.0, "sifted": 0.90, "scooped": 1.20 },
+    "aliases": ["dark rye flour", "light rye flour", "roggenmehl", "type 997", "type 1150"],
+    "scoopVsSiftNote": "Light and powdery rye flour measures 102g per cup spooned, though dark wholegrain rye can reach 110g/cup when settled.",
+    "densityNotes": "Rich in pentosans that hold water and create a sticky dough with earthy aroma.",
+    "substitutes": [
+      { "slug": "whole-wheat-flour", "name": "Whole Wheat Flour", "ratio": "1:1 by weight", "note": "Less tangy and easier to shape." }
+    ]
+  },
+  {
+    "slug": "cornstarch",
+    "name": "Cornstarch",
+    "category": "flours",
+    "gramsPerCup": 128,
+    "standardMethod": "Spoon and level",
+    "modifiers": { "standard": 1.0, "spooned": 1.0, "sifted": 0.90, "scooped": 1.18, "packed": 1.25 },
+    "aliases": ["cornflour", "maizena", "corn starch", "speisestarke", "maizena flour"],
+    "scoopVsSiftNote": "Fine starch packs tightly in measuring cups (~128g/cup, 8g/tbsp). Note that in the UK, Australia, and India, 'cornflour' refers to cornstarch.",
+    "densityNotes": "Pure starch used as a thickener for custards, pie fillings, and tenderizing shortbread.",
+    "substitutes": [
+      { "slug": "all-purpose-flour", "name": "All-Purpose Flour", "ratio": "2 tbsp flour per 1 tbsp cornstarch", "note": "Produces a slightly opaque, matte gel." }
+    ]
+  },
+  {
+    "slug": "chickpea-flour",
+    "name": "Chickpea Flour (Besan)",
+    "category": "flours",
+    "gramsPerCup": 92,
+    "standardMethod": "Spoon and level",
+    "modifiers": { "standard": 1.0, "spooned": 1.0, "sifted": 0.88, "scooped": 1.22, "packed": 1.28 },
+    "aliases": ["besan", "gram flour", "garbanzo flour", "farine de pois chiche", "kichererbsenmehl"],
+    "scoopVsSiftNote": "Besan clumps easily when stored; sift before measuring for ~81g/cup, or spoon loosely for ~92g/cup.",
+    "densityNotes": "Savory gluten-free legume flour popular in Indian baking, socca, and flatbreads.",
+    "substitutes": [
+      { "slug": "all-purpose-flour", "name": "All-Purpose Flour", "ratio": "1:1 by weight", "note": "Different nutty flavor profile; loses gluten-free status." }
+    ]
+  },
+  {
+    "slug": "semolina",
+    "name": "Semolina Flour (Sooji)",
+    "category": "flours",
+    "gramsPerCup": 167,
+    "standardMethod": "Level cup",
+    "modifiers": { "standard": 1.0, "scooped": 1.05, "sifted": 0.96, "packed": 1.08 },
+    "aliases": ["sooji", "suji", "rava", "durum semolina", "semola", "hartweizengriess"],
+    "scoopVsSiftNote": "Granular like sand, semolina flows consistently and barely compresses — roughly 167g/cup regardless of scooping method.",
+    "densityNotes": "Coarse durum wheat middlings used in pasta, basbousa, halwa, and hearth bread crusts.",
+    "substitutes": [
+      { "slug": "all-purpose-flour", "name": "All-Purpose Flour", "ratio": "1:1 by weight", "note": "Finer crumb without signature gritty crunch." }
+    ]
+  },
+  {
+    "slug": "self-rising-flour",
+    "name": "Self-Rising Flour",
+    "category": "flours",
+    "gramsPerCup": 113,
+    "standardMethod": "Spoon and level",
+    "modifiers": { "standard": 1.0, "spooned": 1.0, "sifted": 0.89, "scooped": 1.22 },
+    "aliases": ["self raising flour", "sr flour", "farine fermentante"],
+    "scoopVsSiftNote": "Aerated with baking powder and salt; measures slightly lighter than AP flour at 113g/cup spooned.",
+    "densityNotes": "Standard blend: 1 cup AP flour + 1 1/2 tsp baking powder + 1/4 tsp fine salt.",
+    "substitutes": [
+      { "slug": "all-purpose-flour", "name": "All-Purpose + Baking Powder + Salt", "ratio": "120g AP + 6g baking powder + 1.5g salt", "note": "Whisk thoroughly before combining." }
+    ]
+  },
+  {
+    "slug": "granulated-sugar",
+    "name": "Granulated Sugar",
+    "category": "sugars",
+    "gramsPerCup": 200,
+    "standardMethod": "Level cup",
+    "modifiers": { "standard": 1.0, "scooped": 1.03, "sifted": 0.96, "packed": 1.06 },
+    "aliases": ["white sugar", "table sugar", "regular sugar", "refined sugar", "sucrose", "azucar blanca", "sucre cristallise", "kristallzucker"],
+    "scoopVsSiftNote": "Crystalline white sugar measures very consistently at 198–200g per cup. Unlike flour, scooping versus spooning changes weight by only ~3%.",
+    "densityNotes": "Benchmark baking sugar density used across US and international pastry formulas.",
+    "substitutes": [
+      { "slug": "caster-sugar", "name": "Caster Sugar", "ratio": "1:1 by weight", "note": "Dissolves faster in meringues and sponge batters." },
+      { "slug": "brown-sugar", "name": "Light Brown Sugar", "ratio": "1:1 by weight", "note": "Adds caramel notes and slightly chewier texture." }
+    ],
+    "trending": true
+  },
+  {
+    "slug": "brown-sugar",
+    "name": "Brown Sugar",
+    "category": "sugars",
+    "gramsPerCup": 213,
+    "standardMethod": "Packed",
+    "modifiers": { "standard": 1.0, "packed": 1.0, "firmly packed": 1.08, "lightly packed": 0.92, "unpacked": 0.72, "spooned": 0.75, "scooped": 0.85 },
+    "aliases": ["light brown sugar", "dark brown sugar", "soft brown sugar", "muscovado sugar", "azucar moreno", "cassonade", "brauner zucker", "jaggery powder"],
+    "scoopVsSiftNote": "Standard baking recipes assume 1 cup brown sugar is packed (~213g). Firmly packed reaches 225–230g, while loosely spooned brown sugar weighs only ~155g — a huge variance best solved with a scale.",
+    "densityNotes": "White sugar coated in 3.5% (light) or 6.5% (dark) cane molasses for moisture and chew.",
+    "substitutes": [
+      { "slug": "granulated-sugar", "name": "White Sugar + Molasses", "ratio": "200g white sugar + 15g molasses", "note": "Mix with a fork until uniform for instant light brown sugar." }
+    ],
+    "trending": true
+  },
+  {
+    "slug": "powdered-sugar",
+    "name": "Powdered Sugar",
+    "category": "sugars",
+    "gramsPerCup": 113,
+    "standardMethod": "Unsifted, spooned",
+    "modifiers": { "standard": 1.0, "spooned": 1.0, "sifted": 0.88, "scooped": 1.15, "packed": 1.25 },
+    "aliases": ["icing sugar", "confectioners sugar", "confectioner's sugar", "10x sugar", "sucre glace", "puderzucker", "azucar glass"],
+    "scoopVsSiftNote": "Unsifted spooned powdered sugar weighs ~113g/cup; sifted drops to ~100g/cup. Watch whether a recipe reads '1 cup powdered sugar, sifted' (weigh first, then sift) or '1 cup sifted powdered sugar' (sift first, then measure).",
+    "densityNotes": "Pulverized sucrose blended with ~3% cornstarch to prevent clumping in storage.",
+    "substitutes": [
+      { "slug": "granulated-sugar", "name": "DIY Blended White Sugar", "ratio": "1:1 by weight", "note": "Blend 1 cup white sugar with 1 tbsp cornstarch until powdery." }
+    ],
+    "trending": true
+  },
+  {
+    "slug": "caster-sugar",
+    "name": "Caster Sugar",
+    "category": "sugars",
+    "gramsPerCup": 200,
+    "standardMethod": "Level cup",
+    "modifiers": { "standard": 1.0, "scooped": 1.02, "sifted": 0.97, "packed": 1.05 },
+    "aliases": ["superfine sugar", "baker's sugar", "berry sugar", "castor sugar", "sucre fin"],
+    "scoopVsSiftNote": "Ultra-fine crystals settle evenly at ~200g/cup, matching standard granulated sugar by weight while measuring slightly tighter than coarse raw sugar.",
+    "densityNotes": "Ideal for Swiss/French meringues, pavlova, chiffon cakes, and cold drinks.",
+    "substitutes": [
+      { "slug": "granulated-sugar", "name": "Granulated Sugar", "ratio": "1:1 by weight", "note": "Pulse granulated sugar 10 seconds in a food processor for finer crystals." }
+    ]
+  },
+  {
+    "slug": "turbinado-sugar",
+    "name": "Turbinado / Raw Sugar",
+    "category": "sugars",
+    "gramsPerCup": 216,
+    "standardMethod": "Level cup",
+    "modifiers": { "standard": 1.0, "scooped": 1.02, "packed": 1.06 },
+    "aliases": ["raw sugar", "demerara sugar", "sugar in the raw", "coarse sugar", "rohzucker"],
+    "scoopVsSiftNote": "Large amber crystals pack densely at ~216g/cup due to trace molasses weight.",
+    "densityNotes": "Best used for sparkling muffin tops, pie crusts, and crisp cookie edges.",
+    "substitutes": [
+      { "slug": "brown-sugar", "name": "Brown Sugar", "ratio": "1:1 by weight", "note": "Dissolves more readily inside batters, though less crunchy as a topping." }
+    ]
+  },
+  {
+    "slug": "coconut-sugar",
+    "name": "Coconut Sugar",
+    "category": "sugars",
+    "gramsPerCup": 192,
+    "standardMethod": "Level cup",
+    "modifiers": { "standard": 1.0, "packed": 1.08, "spooned": 0.95 },
+    "aliases": ["coconut palm sugar", "palm sugar", "gula kelapa", "kokosblutenzucker"],
+    "scoopVsSiftNote": "Slightly drier than brown sugar, averaging 192g per level cup. Gently packing brings it closer to 207g.",
+    "densityNotes": "Unrefined caramelized coconut blossom sap with mild butterscotch aroma.",
+    "substitutes": [
+      { "slug": "brown-sugar", "name": "Light Brown Sugar", "ratio": "1:1 by weight", "note": "Very similar sweetness and baking color." }
+    ]
+  },
+  {
+    "slug": "butter",
+    "name": "Unsalted Butter",
+    "category": "fats",
+    "gramsPerCup": 227,
+    "standardMethod": "2 US sticks / solid cup",
+    "modifiers": { "standard": 1.0, "melted": 0.96, "softened": 1.0, "packed": 1.02, "whipped": 0.67, "cold": 1.0 },
+    "aliases": ["salted butter", "stick butter", "sweet cream butter", "beurre", "mantequilla", "makkhan", "tereyagi", "mentega"],
+    "scoopVsSiftNote": "1 US cup butter equals 2 standard sticks (8 oz / 227g). 1 tablespoon weighs 14.2g. Note that whipped butter holds air and weighs roughly one-third less (~152g/cup).",
+    "densityNotes": "Standard American butter has ~80% butterfat; European-style cultured butter averages 82–84% butterfat.",
+    "substitutes": [
+      { "slug": "vegetable-oil", "name": "Neutral Oil", "ratio": "Use 80% of butter weight", "note": "Oil is 100% fat while butter is ~18% water; yields moister cakes." },
+      { "slug": "ghee", "name": "Ghee / Clarified Butter", "ratio": "Use 85% by weight + splash liquid", "note": "Richer nutty aroma without milk solids." }
+    ],
+    "trending": true
+  },
+  {
+    "slug": "ghee",
+    "name": "Ghee (Clarified Butter)",
+    "category": "fats",
+    "gramsPerCup": 205,
+    "standardMethod": "Liquid/semi-solid cup",
+    "modifiers": { "standard": 1.0, "melted": 0.98, "softened": 1.0, "solid": 1.02 },
+    "aliases": ["desi ghee", "clarified butter", "shudh ghee", "samneh", "butterschmalz", "beurre clarifie"],
+    "scoopVsSiftNote": "Pure butterfat without water or milk solids weighs ~205g/cup (slightly lighter than whole butter at 227g/cup).",
+    "densityNotes": "High smoke point (250°C / 485°F) with toasted nutty flavor prized in Indian sweets and pastries.",
+    "substitutes": [
+      { "slug": "butter", "name": "Unsalted Butter", "ratio": "1:1.15 by weight (more butter)", "note": "Accounts for butter's moisture content." }
+    ],
+    "trending": true
+  },
+  {
+    "slug": "vegetable-oil",
+    "name": "Vegetable / Neutral Oil",
+    "category": "fats",
+    "gramsPerCup": 218,
+    "standardMethod": "Liquid measure",
+    "modifiers": { "standard": 1.0, "melted": 1.0 },
+    "aliases": ["canola oil", "sunflower oil", "baking oil", "neutral oil", "grapeseed oil", "aceite vegetal", "huile vegetale"],
+    "scoopVsSiftNote": "All common neutral seed oils have a density of ~0.92 g/ml, giving 218g per US cup and ~13.6g per tablespoon.",
+    "densityNotes": "Oil stays liquid at room temperature, keeping sponge cakes and muffins soft for days.",
+    "substitutes": [
+      { "slug": "olive-oil", "name": "Light Olive Oil", "ratio": "1:1 by weight", "note": "Slightly fruitier flavor; great in citrus and almond cakes." },
+      { "slug": "butter", "name": "Melted Butter", "ratio": "Use 1.2x weight of oil", "note": "Richer flavor with firmer cooled crumb." }
+    ]
+  },
+  {
+    "slug": "olive-oil",
+    "name": "Olive Oil",
+    "category": "fats",
+    "gramsPerCup": 216,
+    "standardMethod": "Liquid measure",
+    "modifiers": { "standard": 1.0 },
+    "aliases": ["extra virgin olive oil", "evoo", "aceite de oliva", "huile d olive", "olivenol"],
+    "scoopVsSiftNote": "Olive oil weighs ~216g per US cup (13.5g per tablespoon).",
+    "densityNotes": "Adds peppery floral depth to focaccia, olive oil cakes, and savory tarts.",
+    "substitutes": [
+      { "slug": "vegetable-oil", "name": "Canola or Sunflower Oil", "ratio": "1:1 by weight", "note": "Neutral flavor profile." }
+    ]
+  },
+  {
+    "slug": "coconut-oil",
+    "name": "Coconut Oil",
+    "category": "fats",
+    "gramsPerCup": 218,
+    "standardMethod": "Melted liquid cup",
+    "modifiers": { "standard": 1.0, "melted": 1.0, "solid": 1.03, "packed": 1.04 },
+    "aliases": ["refined coconut oil", "virgin coconut oil", "kokosol", "huile de coco"],
+    "scoopVsSiftNote": "Melted coconut oil weighs 218g/cup; solid room-temp oil packs slightly denser at ~224g/cup.",
+    "densityNotes": "Solidifies below 24°C (76°F) — mix with room-temperature eggs and milk to prevent seizing.",
+    "substitutes": [
+      { "slug": "butter", "name": "Unsalted Butter", "ratio": "1:1.15 by weight", "note": "Classic dairy richness." }
+    ]
+  },
+  {
+    "slug": "shortening",
+    "name": "Vegetable Shortening",
+    "category": "fats",
+    "gramsPerCup": 184,
+    "standardMethod": "Packed",
+    "modifiers": { "standard": 1.0, "packed": 1.0, "melted": 0.96, "softened": 1.0 },
+    "aliases": ["crisco", "solid shortening", "bakingshortening", "dalda", "vanaspati"],
+    "scoopVsSiftNote": "Whipped with nitrogen during manufacturing, solid shortening weighs only 184g/cup — significantly lighter than butter.",
+    "densityNotes": "100% fat with high melting point; yields ultra-flaky pie crusts and tall frostings.",
+    "substitutes": [
+      { "slug": "butter", "name": "Cold Unsalted Butter", "ratio": "1:1 by weight", "note": "Better flavor, though cookies spread slightly wider." }
+    ]
+  },
+  {
+    "slug": "water",
+    "name": "Water",
+    "category": "dairy",
+    "gramsPerCup": 237,
+    "standardMethod": "Liquid measure",
+    "modifiers": { "standard": 1.0, "warm": 1.0, "cold": 1.0, "boiling": 0.96 },
+    "aliases": ["warm water", "cold water", "ice water", "lukewarm water", "agua", "eau", "wasser", "pani"],
+    "scoopVsSiftNote": "1 US cup equals 236.6 ml and weighs 237g (metric cup is 250 ml / 250g).",
+    "densityNotes": "Reference density of 1.0 g/ml at room temperature. Exact hydration anchor in baker's percentages.",
+    "substitutes": [
+      { "slug": "milk", "name": "Whole Milk", "ratio": "1:1 by weight", "note": "Enriches bread crust browning and crumb tenderness." }
+    ]
+  },
+  {
+    "slug": "milk",
+    "name": "Whole Milk",
+    "category": "dairy",
+    "gramsPerCup": 244,
+    "standardMethod": "Liquid measure",
+    "modifiers": { "standard": 1.0, "warm": 1.0, "cold": 1.0 },
+    "aliases": ["whole milk", "full cream milk", "2% milk", "skim milk", "leche", "lait", "milch", "doodh", "susu"],
+    "scoopVsSiftNote": "Milk is ~3% denser than water due to milk solids and lactose, weighing 244g per US cup (~15.2g/tbsp).",
+    "densityNotes": "Provides lactose for Maillard browning, fat for tenderness, and protein for structure.",
+    "substitutes": [
+      { "slug": "buttermilk", "name": "Buttermilk", "ratio": "1:1 by weight", "note": "Tangier crumb; add pinch of baking soda if needed." },
+      { "slug": "water", "name": "Water + Butter", "ratio": "225g water + 18g butter", "note": "Emergency dairy-free enrichment." }
+    ],
+    "trending": true
+  },
+  {
+    "slug": "heavy-cream",
+    "name": "Heavy Cream",
+    "category": "dairy",
+    "gramsPerCup": 238,
+    "standardMethod": "Liquid measure",
+    "modifiers": { "standard": 1.0, "whipped": 0.50 },
+    "aliases": ["double cream", "whipping cream", "heavy whipping cream", "creme fraiche liquid", "sahne", "crema para batir"],
+    "scoopVsSiftNote": "Liquid heavy cream weighs ~238g/cup (milkfat is lighter than water). Once whipped to stiff peaks, volume doubles (~119g/cup).",
+    "densityNotes": "36–40% butterfat (UK double cream is ~48%). Essential for ganache, scones, and mousse.",
+    "substitutes": [
+      { "slug": "milk", "name": "Milk + Melted Butter", "ratio": "180g whole milk + 60g melted butter", "note": "Great for baking and sauces (will not whip)." }
+    ]
+  },
+  {
+    "slug": "buttermilk",
+    "name": "Buttermilk",
+    "category": "dairy",
+    "gramsPerCup": 242,
+    "standardMethod": "Liquid measure",
+    "modifiers": { "standard": 1.0 },
+    "aliases": ["cultured buttermilk", "chaas", "buttermilch", "babeurre", "suero de leche"],
+    "scoopVsSiftNote": "Slightly thicker than milk, cultured buttermilk weighs 242g per US cup.",
+    "densityNotes": "Acidity reacts with baking soda for tender lift in pancakes, biscuits, and red velvet cake.",
+    "substitutes": [
+      { "slug": "milk", "name": "Milk + Lemon Juice/Vinegar", "ratio": "230g milk + 15g lemon juice", "note": "Rest 5–10 minutes until lightly curdled." }
+    ]
+  },
+  {
+    "slug": "sour-cream",
+    "name": "Sour Cream",
+    "category": "dairy",
+    "gramsPerCup": 227,
+    "standardMethod": "Spooned into cup",
+    "modifiers": { "standard": 1.0, "packed": 1.05 },
+    "aliases": ["creme fraiche", "schmand", "crema agria", "smetana"],
+    "scoopVsSiftNote": "Full-fat sour cream averages 227g per US cup (8 oz).",
+    "densityNotes": "Adds plush moisture and subtle tang to pound cakes, coffee cakes, and cheesecakes.",
+    "substitutes": [
+      { "slug": "greek-yogurt", "name": "Full-Fat Greek Yogurt", "ratio": "1:1 by weight", "note": "Nearly identical acidity and thickness." }
+    ]
+  },
+  {
+    "slug": "greek-yogurt",
+    "name": "Greek Yogurt",
+    "category": "dairy",
+    "gramsPerCup": 245,
+    "standardMethod": "Spooned into cup",
+    "modifiers": { "standard": 1.0, "packed": 1.04 },
+    "aliases": ["plain yogurt", "curd", "dahi", "hung curd", "strained yogurt", "yogourt"],
+    "scoopVsSiftNote": "Strained thick yogurt weighs 245g/cup when spooned smoothly without air pockets.",
+    "densityNotes": "High-protein acidifier that replaces sour cream or buttermilk reliably in quick breads.",
+    "substitutes": [
+      { "slug": "sour-cream", "name": "Sour Cream", "ratio": "1:1 by weight", "note": "Richer mouthfeel with higher fat." }
+    ]
+  },
+  {
+    "slug": "cream-cheese",
+    "name": "Cream Cheese",
+    "category": "dairy",
+    "gramsPerCup": 227,
+    "standardMethod": "Block / packed",
+    "modifiers": { "standard": 1.0, "softened": 1.0, "whipped": 0.72, "packed": 1.02 },
+    "aliases": ["philadelphia", "soft cheese", "queso crema", "frischkase"],
+    "scoopVsSiftNote": "One standard US foil block is exactly 8 oz / 227g (1 cup). Whipped tubs are aerated to ~163g/cup.",
+    "densityNotes": "Bring to room temperature before creaming to avoid lumps in frosting or cheesecake.",
+    "substitutes": [
+      { "slug": "sour-cream", "name": "Mascarpone or Thick Quark", "ratio": "1:1 by weight", "note": "Mascarpone is milder and slightly richer." }
+    ]
+  },
+  {
+    "slug": "condensed-milk",
+    "name": "Sweetened Condensed Milk",
+    "category": "dairy",
+    "gramsPerCup": 306,
+    "standardMethod": "Liquid measure",
+    "modifiers": { "standard": 1.0 },
+    "aliases": ["milkmaid", "leche condensada", "lait concentre sucre", "kondensmilch"],
+    "scoopVsSiftNote": "Dense with dissolved sugar, sweetened condensed milk weighs 306g/cup (~19g/tbsp). A standard 14 oz can holds ~397g.",
+    "densityNotes": "Do not confuse with unsweetened evaporated milk (~252g/cup).",
+    "substitutes": [
+      { "slug": "heavy-cream", "name": "Simmered Milk + Sugar", "ratio": "Reduce 2 cups milk + 2/3 cup sugar", "note": "Simmer gently 35–40 minutes until thick." }
+    ]
+  },
+  {
+    "slug": "cocoa-powder",
+    "name": "Cocoa Powder",
+    "category": "chocolate",
+    "gramsPerCup": 85,
+    "standardMethod": "Spoon and level",
+    "modifiers": { "standard": 1.0, "spooned": 1.0, "sifted": 0.88, "scooped": 1.20, "packed": 1.28 },
+    "aliases": ["unsweetened cocoa", "dutch process cocoa", "dutch cocoa", "natural cocoa", "cacao powder", "cacao", "kakao"],
+    "scoopVsSiftNote": "Feather-light cocoa powder weighs 85g/cup spooned, or ~75g sifted. Scooping compacts it above 100g, making brownies bitter and chalky.",
+    "densityNotes": "Dutch-process cocoa is alkalized (neutral pH) while natural cocoa is acidic and reacts with baking soda.",
+    "substitutes": [
+      { "slug": "chocolate-chips", "name": "Unsweetened Chocolate", "ratio": "30g chocolate per 18g cocoa + reduce butter 14g", "note": "Melted baking chocolate adds cocoa butter richness." }
+    ],
+    "trending": true
+  },
+  {
+    "slug": "chocolate-chips",
+    "name": "Chocolate Chips",
+    "category": "chocolate",
+    "gramsPerCup": 170,
+    "standardMethod": "Level cup",
+    "modifiers": { "standard": 1.0, "chopped": 0.94, "melted": 1.35, "packed": 1.08, "heaping": 1.15 },
+    "aliases": ["semi-sweet chocolate chips", "dark chocolate chips", "milk chocolate chips", "choco chips", "chocolate chunks", "pepites de chocolat"],
+    "scoopVsSiftNote": "Air gaps between teardrop chips give 170g/cup (6 oz). Mini chips settle tighter (~185g/cup), while melted chocolate fills the cup at ~230g.",
+    "densityNotes": "Contains stabilizers to hold shape in cookies; bar chocolate melts smoother for ganache.",
+    "substitutes": [
+      { "slug": "cocoa-powder", "name": "Chopped Chocolate Bar", "ratio": "1:1 by weight", "note": "Creates wider, melty chocolate puddles in cookies." }
+    ],
+    "trending": true
+  },
+  {
+    "slug": "honey",
+    "name": "Honey",
+    "category": "syrups",
+    "gramsPerCup": 340,
+    "standardMethod": "Liquid measure",
+    "modifiers": { "standard": 1.0, "packed": 1.0, "melted": 1.0 },
+    "aliases": ["raw honey", "wildflower honey", "miel", "honig", "shahad", "madu"],
+    "scoopVsSiftNote": "Honey is 1.43x denser than water — 1 full US cup weighs 340g (12 oz), and 1 tablespoon weighs 21g. Lightly oil the cup before measuring or weigh directly.",
+    "densityNotes": "Hygroscopic sweetener that locks moisture into bread, cakes, and granola.",
+    "substitutes": [
+      { "slug": "maple-syrup", "name": "Maple Syrup", "ratio": "1:1 by weight", "note": "Thinner and slightly less sweet; reduce other liquids slightly." },
+      { "slug": "corn-syrup", "name": "Golden / Corn Syrup", "ratio": "1:1 by weight", "note": "Neutral flavor with similar moisture retention." }
+    ],
+    "trending": true
+  },
+  {
+    "slug": "maple-syrup",
+    "name": "Maple Syrup",
+    "category": "syrups",
+    "gramsPerCup": 315,
+    "standardMethod": "Liquid measure",
+    "modifiers": { "standard": 1.0 },
+    "aliases": ["pure maple syrup", "sirop d erable", "ahornsirup", "jarabe de arce"],
+    "scoopVsSiftNote": "Pure Grade A maple syrup weighs 315g per US cup (~19.7g per tablespoon).",
+    "densityNotes": "Thinner than honey with ~33% water content; lower oven temp slightly to prevent over-browning.",
+    "substitutes": [
+      { "slug": "honey", "name": "Honey", "ratio": "1:1 by weight", "note": "Sweeter and thicker than maple syrup." }
+    ]
+  },
+  {
+    "slug": "molasses",
+    "name": "Molasses / Treacle",
+    "category": "syrups",
+    "gramsPerCup": 340,
+    "standardMethod": "Liquid measure",
+    "modifiers": { "standard": 1.0 },
+    "aliases": ["black treacle", "dark molasses", "blackstrap molasses", "golden syrup", "melaza"],
+    "scoopVsSiftNote": "Rich, viscous molasses weighs 340g per US cup (21g per tablespoon), identical to honey.",
+    "densityNotes": "Acidic dark syrup essential for gingerbread, baked beans, and dark brown sugar.",
+    "substitutes": [
+      { "slug": "honey", "name": "Honey + Brown Sugar", "ratio": "1:1 by weight", "note": "Milder flavor without bittersweet depth." }
+    ]
+  },
+  {
+    "slug": "corn-syrup",
+    "name": "Corn Syrup",
+    "category": "syrups",
+    "gramsPerCup": 328,
+    "standardMethod": "Liquid measure",
+    "modifiers": { "standard": 1.0 },
+    "aliases": ["light corn syrup", "glucose syrup", "dark corn syrup", "karo syrup", "jarabe de maiz"],
+    "scoopVsSiftNote": "Light corn syrup weighs 328g/cup (~20.5g/tbsp).",
+    "densityNotes": "Invert sugar that prevents sugar crystallization in caramel, pecan pie, and mirror glaze.",
+    "substitutes": [
+      { "slug": "honey", "name": "Golden Syrup or Honey", "ratio": "1:1 by weight", "note": "Golden syrup offers the closest neutral taste." }
+    ]
+  },
+  {
+    "slug": "baking-powder",
+    "name": "Baking Powder",
+    "category": "leaveners",
+    "gramsPerCup": 192,
+    "standardMethod": "Level teaspoon (4g)",
+    "modifiers": { "standard": 1.0, "scooped": 1.05, "heaping": 1.35 },
+    "aliases": ["double acting baking powder", "levure chimique", "backpulver", "polvo de hornear"],
+    "scoopVsSiftNote": "Typically measured by teaspoon: 1 tsp = 4g, 1 tbsp = 12g (equivalent to 192g/cup). Always level precisely to avoid metallic aftertaste.",
+    "densityNotes": "Complete chemical leavener combining acid salt, baking soda, and cornstarch buffer.",
+    "substitutes": [
+      { "slug": "baking-soda", "name": "Baking Soda + Cream of Tartar", "ratio": "1/4 tsp soda + 1/2 tsp cream of tartar per 1 tsp powder", "note": "Mix fresh right before baking." }
+    ]
+  },
+  {
+    "slug": "baking-soda",
+    "name": "Baking Soda",
+    "category": "leaveners",
+    "gramsPerCup": 288,
+    "standardMethod": "Level teaspoon (6g)",
+    "modifiers": { "standard": 1.0, "heaping": 1.35 },
+    "aliases": ["bicarbonate of soda", "bicarb soda", "sodium bicarbonate", "meetha soda", "natron", "bicarbonato"],
+    "scoopVsSiftNote": "Denser than baking powder: 1 level tsp weighs 6g (1 tbsp = 18g, equivalent to 288g/cup).",
+    "densityNotes": "Requires an acidic partner (buttermilk, yogurt, brown sugar, molasses, natural cocoa) to create lift.",
+    "substitutes": [
+      { "slug": "baking-powder", "name": "Baking Powder", "ratio": "3x volume of baking powder", "note": "Use only if recipe has no strong excess acid to neutralize." }
+    ]
+  },
+  {
+    "slug": "salt",
+    "name": "Fine Table Salt",
+    "category": "leaveners",
+    "gramsPerCup": 288,
+    "standardMethod": "Level teaspoon (6g)",
+    "modifiers": { "standard": 1.0, "coarse": 0.55, "kosher": 0.65, "flaky": 0.40 },
+    "aliases": ["table salt", "fine sea salt", "sea salt", "kosher salt", "sal", "sel", "salz", "namak"],
+    "scoopVsSiftNote": "1 tsp fine table salt = 6g. By volume, Diamond Crystal kosher salt weighs ~3g/tsp and Morton kosher weighs ~4.8g/tsp — always weigh salt in bread.",
+    "densityNotes": "Controls yeast fermentation rate, tightens gluten bonds, and balances sweetness.",
+    "substitutes": [
+      { "slug": "salt", "name": "Kosher Salt", "ratio": "1:1 by weight (adjust volume)", "note": "By weight, all culinary salts season identically." }
+    ]
+  },
+  {
+    "slug": "rolled-oats",
+    "name": "Rolled Oats",
+    "category": "grains",
+    "gramsPerCup": 90,
+    "standardMethod": "Spoon and level",
+    "modifiers": { "standard": 1.0, "packed": 1.15, "scooped": 1.08, "chopped": 1.06 },
+    "aliases": ["old fashioned oats", "oatmeal", "quick oats", "porridge oats", "haferflocken", "avena", "flocons d avoine"],
+    "scoopVsSiftNote": "Old-fashioned rolled oats average 89–90g/cup. Quick oats nest tighter at ~95g/cup, while steel-cut oats weigh ~160g/cup.",
+    "densityNotes": "Whole steamed and flattened oat groats that retain shape in cookies and crisp toppings.",
+    "substitutes": [
+      { "slug": "oat-flour", "name": "Quick Oats", "ratio": "1:1 by weight", "note": "Softens faster with a slightly less chewy bite." }
+    ],
+    "trending": true
+  },
+  {
+    "slug": "walnuts",
+    "name": "Walnuts (Chopped)",
+    "category": "nuts",
+    "gramsPerCup": 113,
+    "standardMethod": "Level cup, chopped",
+    "modifiers": { "standard": 1.0, "chopped": 1.0, "whole": 0.88, "halves": 0.88, "packed": 1.14, "ground": 0.82 },
+    "aliases": ["chopped walnuts", "walnut halves", "pecans", "nueces", "noix", "walnusse", "akhrot"],
+    "scoopVsSiftNote": "Chopped walnuts average 113g (4 oz) per cup; whole halves hold larger air gaps at ~100g/cup.",
+    "densityNotes": "Toast lightly at 175°C (350°F) for 7 minutes before folding into banana bread or brownies.",
+    "substitutes": [
+      { "slug": "almonds", "name": "Pecans or Almonds", "ratio": "1:1 by weight", "note": "Pecans offer a sweeter, buttery crunch." }
+    ]
+  },
+  {
+    "slug": "almonds",
+    "name": "Almonds (Sliced / Chopped)",
+    "category": "nuts",
+    "gramsPerCup": 113,
+    "standardMethod": "Level cup",
+    "modifiers": { "standard": 1.0, "sliced": 0.81, "slivered": 0.96, "chopped": 1.0, "whole": 1.26, "packed": 1.12 },
+    "aliases": ["sliced almonds", "flaked almonds", "whole almonds", "slivered almonds", "almendras", "amandes", "badam"],
+    "scoopVsSiftNote": "Whole raw almonds pack heavily (~142g/cup), chopped almonds sit at ~113g/cup, and feathery sliced/flaked almonds weigh only ~92g/cup.",
+    "densityNotes": "Always check whether a recipe specifies whole, slivered, or sliced almonds.",
+    "substitutes": [
+      { "slug": "walnuts", "name": "Walnuts or Hazelnuts", "ratio": "1:1 by weight", "note": "Roast lightly to boost nutty flavor." }
+    ]
+  },
+  {
+    "slug": "peanut-butter",
+    "name": "Peanut Butter",
+    "category": "nuts",
+    "gramsPerCup": 258,
+    "standardMethod": "Packed cup",
+    "modifiers": { "standard": 1.0, "packed": 1.0, "melted": 0.98 },
+    "aliases": ["creamy peanut butter", "crunchy peanut butter", "almond butter", "nut butter", "beurre de cacahuete", "erdnussbutter"],
+    "scoopVsSiftNote": "Smooth creamy peanut butter weighs ~258g per US cup (16g per tablespoon). Natural stirred peanut butter is slightly looser at ~250g/cup.",
+    "densityNotes": "Acts as both fat and flavor base in cookies, blondies, and frostings.",
+    "substitutes": [
+      { "slug": "almonds", "name": "Almond or SunButter", "ratio": "1:1 by weight", "note": "Use seed butter for nut-free recipes." }
+    ]
+  },
+  {
+    "slug": "raisins",
+    "name": "Raisins / Dried Fruit",
+    "category": "nuts",
+    "gramsPerCup": 149,
+    "standardMethod": "Loosely packed",
+    "modifiers": { "standard": 1.0, "packed": 1.11, "firmly packed": 1.15, "chopped": 1.05 },
+    "aliases": ["sultanas", "currants", "dried cranberries", "craisins", "kishmish", "pasas", "rosinen"],
+    "scoopVsSiftNote": "Loosely filled raisins weigh 149g/cup; pressing them down brings it to 165g/cup.",
+    "densityNotes": "Soak in warm water or rum for 10 minutes before baking to prevent burning and keep cakes moist.",
+    "substitutes": [
+      { "slug": "chocolate-chips", "name": "Chopped Dates or Cranberries", "ratio": "1:1 by weight", "note": "Similar sweetness and chewy bite." }
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "name": "BakingConverter — Precision Baking Conversion Toolkit",
+  "description": "Free static baking converter for cups to grams, smart recipe parsing, oven temperatures, pan-size scaling, and baker's percentage across 12 languages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
