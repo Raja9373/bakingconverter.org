@@ -14,6 +14,7 @@ import {
   Wheat,
 } from 'lucide-react';
 import { INGREDIENTS } from '../data';
+import { POPULAR_SEARCHES } from '../data/popularSearches';
 import { buildLocalePath } from '../i18n';
 import type { IngredientCategory, LocaleCode, LocaleDictionary } from '../types/baking';
 import { formatGrams } from '../utils/conversions';
@@ -294,6 +295,34 @@ export function HomePage({ locale, t, onNavigate }: HomePageProps) {
               </span>
             </a>
           ))}
+        </div>
+      </section>
+
+      {/* Popular Searches High-CTR Long-Tail Links */}
+      <section className="mt-10 border-t border-[#E5E0D8] pt-10">
+        <div className="mb-4">
+          <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
+            Popular Searches
+          </h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Jump straight to the most searched cup-to-gram, oven heat, and cake pan conversions.
+          </p>
+        </div>
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {POPULAR_SEARCHES.map((item) => {
+            const href = buildLocalePath(locale, item.path);
+            return (
+              <a
+                key={item.path}
+                href={href}
+                onClick={(e) => handleLink(e, href)}
+                className="flex items-center justify-between rounded-lg border border-[#E5E0D8] bg-white px-4 py-3 text-sm font-medium text-slate-800 transition-colors hover:border-amber-500/70 hover:text-amber-800"
+              >
+                <span className="truncate pe-2">{item.label}</span>
+                <ArrowRight className="h-3.5 w-3.5 text-amber-600 shrink-0 rtl:rotate-180" />
+              </a>
+            );
+          })}
         </div>
       </section>
 

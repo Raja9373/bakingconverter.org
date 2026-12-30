@@ -105,3 +105,11 @@
   padding-top: 0.95rem;
   padding-bottom: 0.95rem;
 }
+
+/* Compact ad-free ?embed=true widget mode */
+.embed-mode .ad-slot,
+.embed-mode [data-ad-slot="true"],
+.embed-mode .embed-hide {
+  display: none !important;
+}
+

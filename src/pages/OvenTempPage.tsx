@@ -15,6 +15,7 @@ import { PROGRAMMATIC_CONFIG } from '../data';
 import { buildOvenPairHeading } from './OvenTempPairPage';
 import { AdSlot } from '../components/AdSlot';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { EmbedWidgetToggle } from '../components/EmbedWidgetToggle';
 import { FaqSection, QuickAnswerBox } from '../components/SeoContentBlock';
 
 const GAS_MARKS = ['1/4', '1/2', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
@@ -313,6 +314,13 @@ export function OvenTempPage({ locale, t, onNavigate }: OvenTempPageProps) {
           <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
         </span>
       </a>
+
+      <EmbedWidgetToggle
+        locale={locale}
+        pathWithoutLocale="/oven-temp"
+        toolTitle="Oven Temperature Converter"
+        height={500}
+      />
 
       <AdSlot slotId="1001001005" label={t.common.adLabel} className="my-10" />
       <FaqSection heading={t.common.faqHeading} faqs={OVEN_FAQS} />

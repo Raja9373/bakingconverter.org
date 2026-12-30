@@ -36,6 +36,9 @@ export default function App() {
   const [pathname, setPathname] = useState<string>(() =>
     typeof window !== 'undefined' ? window.location.pathname : '/'
   );
+  const [search, setSearch] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.search : ''
+  );
 
   const [bannerDismissed, setBannerDismissed] = useState<boolean>(() => {
     try {
@@ -46,10 +49,15 @@ export default function App() {
   });
 
   useEffect(() => {
-    const onPopState = () => setPathname(window.location.pathname);
+    const onPopState = () => {
+      setPathname(window.location.pathname);
+      setSearch(window.location.search);
+    };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  const isEmbed = useMemo(() => new URLSearchParams(search).get('embed') === 'true', [search]);
 
   const route = useMemo(() => parsePathname(pathname), [pathname]);
   const t = LOCALES[route.locale];
@@ -67,8 +75,9 @@ export default function App() {
     if (current !== nextPath) {
       window.history.pushState({}, '', nextPath);
     }
-    const purePath = nextPath.split('?')[0] || '/';
-    setPathname(purePath);
+    const [purePath, nextQuery] = nextPath.split('?');
+    setPathname(purePath || '/');
+    setSearch(nextQuery ? `?${nextQuery}` : '');
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
@@ -412,7 +421,8 @@ export default function App() {
       t={t}
       currentPage={route.page}
       pathWithoutLocale={route.pathWithoutLocale}
-      suggestionLocale={suggestionLocale}
+      suggestionLocale={isEmbed ? null : suggestionLocale}
+      isEmbed={isEmbed}
       onDismissSuggestion={handleDismissBanner}
       onNavigate={navigate}
       onSelectLocale={handleSelectLocale}

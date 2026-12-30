@@ -16,7 +16,7 @@ interface BreadcrumbsProps {
 export function Breadcrumbs({ items, dir, onNavigate }: BreadcrumbsProps) {
   const Sep = dir === 'rtl' ? ChevronLeft : ChevronRight;
   return (
-    <nav aria-label="Breadcrumb" className="no-print mb-5 text-xs text-slate-500">
+    <nav aria-label="Breadcrumb" className="no-print embed-hide mb-5 text-xs text-slate-500">
       <ol className="flex flex-wrap items-center gap-1.5">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;

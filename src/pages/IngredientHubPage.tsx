@@ -6,6 +6,7 @@ import type { FAQItem, IngredientCategory, LocaleCode, LocaleDictionary } from '
 import { formatGrams, formatOunces, GRAMS_PER_OZ } from '../utils/conversions';
 import { AdSlot } from '../components/AdSlot';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { EmbedWidgetToggle } from '../components/EmbedWidgetToggle';
 import { FaqSection, QuickAnswerBox } from '../components/SeoContentBlock';
 
 export const HUB_FAQS: FAQItem[] = [
@@ -158,6 +159,13 @@ export function IngredientHubPage({ locale, t, onNavigate }: IngredientHubPagePr
           ))}
         </div>
       )}
+
+      <EmbedWidgetToggle
+        locale={locale}
+        pathWithoutLocale="/cups-to-grams"
+        toolTitle="Cups to Grams Converter"
+        height={580}
+      />
 
       <AdSlot slotId="1001001003" label={t.common.adLabel} className="my-10" />
       <FaqSection heading={t.common.faqHeading} faqs={HUB_FAQS} />

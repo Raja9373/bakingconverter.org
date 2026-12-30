@@ -6,6 +6,7 @@ import type { BakingPan, FAQItem, LocaleCode, LocaleDictionary } from '../types/
 import { calculatePanScale, formatGrams, formatNumber } from '../utils/conversions';
 import { AdSlot } from '../components/AdSlot';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { EmbedWidgetToggle } from '../components/EmbedWidgetToggle';
 import { FaqSection, QuickAnswerBox } from '../components/SeoContentBlock';
 
 export const PAN_FAQS: FAQItem[] = [
@@ -376,6 +377,13 @@ export function PanConverterPage({ locale, t, onNavigate }: PanConverterPageProp
           <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
         </span>
       </a>
+
+      <EmbedWidgetToggle
+        locale={locale}
+        pathWithoutLocale="/pan-converter"
+        toolTitle="Cake Pan Size Converter"
+        height={560}
+      />
 
       <AdSlot slotId="1001001006" label={t.common.adLabel} className="my-10" />
       <FaqSection heading={t.common.faqHeading} faqs={PAN_FAQS} />

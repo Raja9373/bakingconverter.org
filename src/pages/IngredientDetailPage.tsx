@@ -14,6 +14,7 @@ import {
 } from '../utils/conversions';
 import { AdSlot } from '../components/AdSlot';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { EmbedWidgetToggle } from '../components/EmbedWidgetToggle';
 import { FaqSection, QuickAnswerBox } from '../components/SeoContentBlock';
 
 const TABLE_FRACTIONS: Array<{ label: string; cups: number }> = [
@@ -420,6 +421,13 @@ export function IngredientDetailPage({ slug, locale, t, onNavigate }: Ingredient
           </div>
         </section>
       )}
+
+      <EmbedWidgetToggle
+        locale={locale}
+        pathWithoutLocale={`/cups-to-grams/${ingredient.slug}`}
+        toolTitle={`${ingredient.name} Cups to Grams`}
+        height={560}
+      />
 
       <FaqSection heading={t.common.faqHeading} faqs={faqs} />
     </div>

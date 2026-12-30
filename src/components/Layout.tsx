@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { buildLocalePath, LOCALES } from '../i18n';
+import { POPULAR_SEARCHES } from '../data/popularSearches';
+import { SITE_URL } from '../utils/seo';
 import type { LocaleCode, LocaleDictionary } from '../types/baking';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
@@ -10,6 +12,7 @@ interface LayoutProps {
   currentPage: string;
   pathWithoutLocale: string;
   suggestionLocale: LocaleCode | null;
+  isEmbed?: boolean;
   onDismissSuggestion: () => void;
   onNavigate: (path: string) => void;
   onSelectLocale: (code: LocaleCode) => void;
@@ -20,7 +23,9 @@ export function Layout({
   locale,
   t,
   currentPage,
+  pathWithoutLocale,
   suggestionLocale,
+  isEmbed = false,
   onDismissSuggestion,
   onNavigate,
   onSelectLocale,
@@ -94,6 +99,27 @@ export function Layout({
   };
 
   const suggestedDict = suggestionLocale ? LOCALES[suggestionLocale] : null;
+
+  if (isEmbed) {
+    const cleanSuffix = pathWithoutLocale === '/' ? '' : pathWithoutLocale;
+    const fullUrl = `${SITE_URL}/${locale}${cleanSuffix}`;
+    return (
+      <div className="embed-mode min-h-screen flex flex-col bg-[#FAF9F6] text-slate-900">
+        <main className="flex-1 mx-auto w-full max-w-3xl px-4 py-4">{children}</main>
+        <div className="border-t border-[#E5E0D8] bg-white px-4 py-2.5 text-center text-xs text-slate-500">
+          Powered by{' '}
+          <a
+            href={fullUrl}
+            target="_blank"
+            rel="noopener"
+            className="font-semibold text-amber-700 hover:underline"
+          >
+            BakingConverter.org
+          </a>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-slate-900">
@@ -358,7 +384,28 @@ export function Layout({
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E0D8] pt-6 text-xs text-slate-500">
+          <div className="mt-8 border-t border-[#E5E0D8] pt-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+              Popular Searches
+            </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-600">
+              {POPULAR_SEARCHES.map((item) => {
+                const href = buildLocalePath(locale, item.path);
+                return (
+                  <a
+                    key={item.path}
+                    href={href}
+                    onClick={(e) => handleLink(e, href)}
+                    className="hover:text-amber-700 hover:underline transition-colors whitespace-nowrap"
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E0D8] pt-6 text-xs text-slate-500">
             <span>© {new Date().getFullYear()} bakingconverter.org</span>
             <span>US Cup = 236.6 ml · 1 oz = 28.35 g · 12 Locales</span>
           </div>

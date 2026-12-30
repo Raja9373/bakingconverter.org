@@ -30,32 +30,38 @@ jobs:
       - name: Run launch SEO & link integrity verification
         run: node scripts/verify-launch.mjs
 
-      - name: Ping IndexNow with priority URLs (zero API key)
+      - name: Ping IndexNow with prioritized 246-URL batch (zero API key)
         continue-on-error: true
         run: |
+          PAYLOAD=$(node -e '
+            const fs = require("node:fs");
+            const cfg = JSON.parse(fs.readFileSync("src/data/programmaticConfig.json", "utf8"));
+            const locales = ["en", "es", "fr", "de", "hi", "ar"];
+            const tools = [
+              "",
+              "/recipe-converter",
+              "/cups-to-grams",
+              "/oven-temp",
+              "/pan-converter",
+              "/bakers-percentage-calculator",
+              "/high-altitude-baking-calculator",
+              "/baking-substitutions",
+              "/sourdough-starter-calculator",
+              "/egg-size-converter",
+              "/pan-volume-calculator"
+            ];
+            const topIngredients = cfg.topVolumeIngredients.slice(0, 30).map((s) => `/cups-to-grams/${s}`);
+            const routes = [...tools, ...topIngredients];
+            const urlList = locales.flatMap((loc) =>
+              routes.map((r) => `https://www.bakingconverter.org/${loc}${r}`)
+            );
+            process.stdout.write(JSON.stringify({
+              host: "www.bakingconverter.org",
+              key: "bakingconverter-indexnow",
+              keyLocation: "https://www.bakingconverter.org/bakingconverter-indexnow.txt",
+              urlList
+            }));
+          ')
           curl -sS -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json; charset=utf-8" \
-            -d '{
-              "host": "www.bakingconverter.org",
-              "key": "bakingconverter-indexnow",
-              "keyLocation": "https://www.bakingconverter.org/bakingconverter-indexnow.txt",
-              "urlList": [
-                "https://www.bakingconverter.org/en",
-                "https://www.bakingconverter.org/en/recipe-converter",
-                "https://www.bakingconverter.org/en/cups-to-grams",
-                "https://www.bakingconverter.org/en/oven-temp",
-                "https://www.bakingconverter.org/en/oven-temp/350f-to-c",
-                "https://www.bakingconverter.org/en/oven-temp/180c-to-f",
-                "https://www.bakingconverter.org/en/pan-converter",
-                "https://www.bakingconverter.org/en/pan-converter/8-inch-round-to-9-inch-round",
-                "https://www.bakingconverter.org/en/bakers-percentage-calculator",
-                "https://www.bakingconverter.org/en/high-altitude-baking-calculator",
-                "https://www.bakingconverter.org/en/baking-substitutions",
-                "https://www.bakingconverter.org/en/sourdough-starter-calculator",
-                "https://www.bakingconverter.org/en/egg-size-converter",
-                "https://www.bakingconverter.org/en/pan-volume-calculator",
-                "https://www.bakingconverter.org/en/convert/1-cup-all-purpose-flour-in-grams",
-                "https://www.bakingconverter.org/en/convert/100-grams-all-purpose-flour-in-cups",
-                "https://www.bakingconverter.org/ar"
-              ]
-            }' || echo "IndexNow ping completed with non-fatal notice"
+            -d "$PAYLOAD" || echo "IndexNow ping completed with non-fatal notice"

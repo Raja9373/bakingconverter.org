@@ -52,7 +52,8 @@ if (fs.existsSync(indexNowPath) && fs.readFileSync(indexNowPath, 'utf8').trim() 
 }
 
 const workflowPath = path.join(ROOT, '.github', 'workflows', 'weekly-audit.yml');
-if (fs.existsSync(workflowPath) && fs.readFileSync(workflowPath, 'utf8').includes('"key": "bakingconverter-indexnow"')) {
+const workflowContent = fs.existsSync(workflowPath) ? fs.readFileSync(workflowPath, 'utf8') : '';
+if (/key["']?\s*:\s*["']bakingconverter-indexnow["']/.test(workflowContent)) {
   pass('weekly-audit.yml IndexNow key matches bakingconverter-indexnow.txt');
 } else {
   fail('weekly-audit.yml IndexNow key missing or mismatched');
@@ -262,6 +263,74 @@ if (!fs.existsSync(sitemapIndexPath)) {
       }
     }
   }
+  // Phase 6: Popular Searches sitemap integrity
+  const popularSrc = fs.readFileSync(path.join(ROOT, 'src', 'data', 'popularSearches.ts'), 'utf8');
+  const popularPaths = [...popularSrc.matchAll(/path:\s*'([^']+)'/g)].map((m) => m[1]);
+  const enSitemap = fs.readFileSync(path.join(PUBLIC_DIR, 'sitemap-en.xml'), 'utf8');
+  let missingPopular = 0;
+  for (const p of popularPaths) {
+    if (!enSitemap.includes(`<loc>${SITE_URL}/en${p}</loc>`)) {
+      missingPopular += 1;
+      fail(`Popular search path missing from sitemap-en.xml: /en${p}`);
+    }
+  }
+  if (popularPaths.length >= 10 && missingPopular === 0) {
+    pass(`All ${popularPaths.length} Popular Searches targets exist in sitemap-en.xml`);
+  }
+}
+
+// 5. Phase 6: Zero accidental noindex, embed canonical safety, iframe headers
+function walkFiles(dir) {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) results.push(...walkFiles(full));
+    else if (/\.(ts|tsx|js|jsx|html)$/.test(entry.name)) results.push(full);
+  }
+  return results;
+}
+
+const filesToScan = [path.join(ROOT, 'index.html'), ...walkFiles(path.join(ROOT, 'src'))];
+let noindexHits = 0;
+for (const file of filesToScan) {
+  const content = fs.readFileSync(file, 'utf8');
+  if (/content\s*=\s*["'][^"']*noindex/i.test(content)) {
+    noindexHits += 1;
+    fail(`Accidental noindex directive found in ${path.relative(ROOT, file)}`);
+  }
+}
+if (noindexHits === 0) {
+  pass(`No accidental noindex meta directives found across index.html and src/ (${filesToScan.length} files scanned)`);
+}
+
+const seoTs = fs.readFileSync(path.join(ROOT, 'src', 'utils', 'seo.ts'), 'utf8');
+const i18nTs = fs.readFileSync(path.join(ROOT, 'src', 'i18n', 'index.ts'), 'utf8');
+const appTsx = fs.readFileSync(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+const seoUsesPathOnly =
+  /const canonicalUrl\s*=\s*`\$\{SITE_URL\}\$\{config\.canonicalPath/.test(seoTs) &&
+  !seoTs.includes('window.location.search') &&
+  !seoTs.includes('embed=true');
+const appUsesNonEmbedCanonical =
+  appTsx.includes('canonicalPath: route.canonicalPath') &&
+  !appTsx.includes('canonicalPath: `${route.canonicalPath}?');
+const parseIgnoresSearch = !i18nTs.includes('location.search');
+if (seoUsesPathOnly && appUsesNonEmbedCanonical && parseIgnoresSearch) {
+  pass('Canonical URLs strip query params so ?embed=true always canonicalizes to non-embed URL');
+} else {
+  fail('Could not verify ?embed=true canonicalizes cleanly to non-embed URL');
+}
+
+const allHeaderValues = (vercelJson.headers || []).flatMap((h) => h.headers || []);
+const blockingXFrame = allHeaderValues.find(
+  (h) => h.key.toLowerCase() === 'x-frame-options' && /^(deny|sameorigin)$/i.test(h.value)
+);
+const allowsFrameAncestors = allHeaderValues.some(
+  (h) => h.key.toLowerCase() === 'content-security-policy' && /frame-ancestors\s+\*/i.test(h.value)
+);
+if (!blockingXFrame && allowsFrameAncestors) {
+  pass('vercel.json allows third-party iframe embedding (Content-Security-Policy: frame-ancestors *)');
+} else {
+  fail('vercel.json blocks third-party iframe embedding or missing frame-ancestors *');
 }
 
 console.log(`\nVerification finished: ${errors} errors, ${warnings} warnings.`);
