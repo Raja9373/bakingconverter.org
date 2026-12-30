@@ -162,7 +162,7 @@ export function parsePathname(rawPathname: string): ParsedRoute {
       hasLocalePrefix,
       page: 'recipe-converter',
       pathWithoutLocale,
-      canonicalPath: hasLocalePrefix ? `/${locale}/recipe-converter` : '/recipe-converter',
+      canonicalPath: `/${locale}/recipe-converter`,
     };
   }
   if (first === 'convert' && rest[1]) {

@@ -28,7 +28,15 @@
       "destination": "/robots.txt"
     },
     {
-      "source": "/((?!assets/|favicon|robots\\.txt|sitemap).*)",
+      "source": "/ads.txt",
+      "destination": "/ads.txt"
+    },
+    {
+      "source": "/bakingconverter-indexnow.txt",
+      "destination": "/bakingconverter-indexnow.txt"
+    },
+    {
+      "source": "/((?!assets/|favicon|robots\\.txt|ads\\.txt|bakingconverter-indexnow\\.txt|sitemap).*)",
       "destination": "/index.html"
     }
   ],

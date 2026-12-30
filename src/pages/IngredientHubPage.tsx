@@ -76,7 +76,7 @@ export function IngredientHubPage({ locale, t, onNavigate }: IngredientHubPagePr
 
       <QuickAnswerBox
         label={t.common.quickAnswer}
-        text="Browse kitchen-tested gram and ounce weights for 216 essential baking ingredients including flours, sugars, butter, ghee, oils, dairy, cocoa, nuts, and syrups. Click any ingredient to open its live mini-converter, quarter-to-full-cup table, spoon-versus-scoop technique notes, and ratio-matched substitutes."
+        text="Browse kitchen-tested US cup to gram and ounce weights for 216 global baking ingredients including flours, sugars, butter, desi ghee, oils, dairy, cocoa, nuts, spices, and syrups. Open any ingredient for its live mini-converter, quarter-to-full-cup table, spoon-versus-scoop notes, regional aliases, and ratio-matched substitutes."
       />
 
       {/* Search & Category Segmented Filters */}

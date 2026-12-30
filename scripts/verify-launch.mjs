@@ -51,6 +51,35 @@ if (fs.existsSync(indexNowPath) && fs.readFileSync(indexNowPath, 'utf8').trim() 
   fail('public/bakingconverter-indexnow.txt missing or key mismatch');
 }
 
+const workflowPath = path.join(ROOT, '.github', 'workflows', 'weekly-audit.yml');
+if (fs.existsSync(workflowPath) && fs.readFileSync(workflowPath, 'utf8').includes('"key": "bakingconverter-indexnow"')) {
+  pass('weekly-audit.yml IndexNow key matches bakingconverter-indexnow.txt');
+} else {
+  fail('weekly-audit.yml IndexNow key missing or mismatched');
+}
+
+const vercelJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+const catchAll = (vercelJson.rewrites || []).find((r) => r.destination === '/index.html');
+if (catchAll && catchAll.source.includes('ads') && catchAll.source.includes('bakingconverter-indexnow')) {
+  pass('vercel.json excludes ads.txt and bakingconverter-indexnow.txt from SPA catch-all');
+} else {
+  fail('vercel.json SPA catch-all does not exclude ads.txt / bakingconverter-indexnow.txt');
+}
+
+const pkgJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+if (pkgJson.devDependencies?.esbuild === '^0.28.0') {
+  pass('package.json keeps esbuild at ^0.28.0');
+} else {
+  fail(`package.json esbuild unexpected version: ${pkgJson.devDependencies?.esbuild}`);
+}
+
+const robotsContent = fs.readFileSync(robotsPath, 'utf8');
+if (!/Disallow:\s*\/(assets|js|css|\*\.js|\*\.css)/i.test(robotsContent)) {
+  pass('public/robots.txt allows CSS/JS asset crawling');
+} else {
+  fail('public/robots.txt blocks CSS/JS assets');
+}
+
 // 2. Data integrity checks (ingredients, pans, programmatic config)
 const ingredients = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'ingredients.json'), 'utf8'));
 const pans = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'pans.json'), 'utf8'));

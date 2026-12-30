@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { PROGRAMMATIC_CONFIG, type OvenPairConfig } from '../data';
 import { buildLocalePath } from '../i18n';
@@ -28,7 +28,7 @@ export function buildOvenPairQuickAnswer(pair: OvenPairConfig): string {
   if (pair.fromScale === 'C') {
     return `${pair.fromValue}°C in a conventional oven equals ${pair.f}°F, ${pair.fanC}°C (${fanF}°F) in a fan/convection oven, and UK Gas Mark ${pair.gas}. Use this setting for ${pair.label.toLowerCase()}. Reduce temperature by 20°C when switching to fan mode.`;
   }
-  return `UK Gas Mark ${pair.fromValue} equals ${pair.c}°C in a conventional electric oven, ${pair.fanC}°C in a fan/convection oven, and ${pair.f}°F on US oven dials. It represents a ${pair.label.toLowerCase()}.`;
+  return `UK Gas Mark ${pair.fromValue} equals ${pair.c}°C in a conventional electric oven, ${pair.fanC}°C (${fanF}°F) in a fan-assisted or convection oven, and ${pair.f}°F on US oven dials. This heat level suits ${pair.label.toLowerCase()}. Always preheat thoroughly before placing cakes or pastry trays on the center rack.`;
 }
 
 export function buildOvenPairFaqs(pair: OvenPairConfig): FAQItem[] {
@@ -64,6 +64,9 @@ export function OvenTempPairPage({ pairSlug, locale, t, onNavigate }: OvenTempPa
   );
 
   const [celsius, setCelsius] = useState<string>(String(pair.c));
+  useEffect(() => {
+    setCelsius(String(pair.c));
+  }, [pair.c]);
   const cVal = Number.parseFloat(celsius) || pair.c;
   const fVal = Math.round(celsiusToFahrenheit(cVal));
   const fanCVal = Math.round(celsiusToFanCelsius(cVal));

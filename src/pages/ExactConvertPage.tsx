@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Copy } from 'lucide-react';
 import { findIngredient, INGREDIENTS, PROGRAMMATIC_CONFIG } from '../data';
 import { buildLocalePath } from '../i18n';
@@ -102,6 +102,9 @@ export function ExactConvertPage({ params, locale, t, onNavigate }: ExactConvert
 
   const modifierKeys = useMemo(() => Object.keys(ingredient.modifiers), [ingredient]);
   const [amount, setAmount] = useState<string>(String(params.mode === 'cups-to-grams' ? Number(params.qtyValue.toFixed(4)) : params.qtyValue));
+  useEffect(() => {
+    setAmount(String(params.mode === 'cups-to-grams' ? Number(params.qtyValue.toFixed(4)) : params.qtyValue));
+  }, [params.mode, params.qtyValue, params.ingredientSlug]);
   const [modifier, setModifier] = useState<string>('standard');
   const [copied, setCopied] = useState<boolean>(false);
 

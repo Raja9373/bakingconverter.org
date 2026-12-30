@@ -31,16 +31,28 @@ export interface SeoConfig {
 /** Ensures meta title sits cleanly within 50–62 characters */
 export function normalizeSeoTitle(raw: string): string {
   let clean = raw.replace(/\s+/g, ' ').trim();
-  const suffix = ' | BakingConverter';
   if (clean.length > 62) {
     clean = clean.slice(0, 61).replace(/\s+\S*$/, '').trim();
   }
-  if (clean.length < 50 && !clean.includes('BakingConverter') && clean.length + suffix.length <= 62) {
-    clean += suffix;
+  const pads = [
+    ' | BakingConverter',
+    ' – Free Calculator',
+    ' | Baking Guide',
+    ' – Grams & Oz',
+    ' | Baking',
+    ' Chart',
+    ' Tool',
+  ];
+  for (const pad of pads) {
+    if (clean.length >= 50) break;
+    if (pad.includes('BakingConverter') && clean.includes('BakingConverter')) continue;
+    if (clean.length + pad.length <= 62) {
+      clean += pad;
+    }
   }
   if (clean.length < 50) {
-    const pad = ' – Free Calculator';
-    if (clean.length + pad.length <= 62) clean += pad;
+    const extra = ' | Scale Guide';
+    if (clean.length + extra.length <= 62) clean += extra;
   }
   return clean;
 }

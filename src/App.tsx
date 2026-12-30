@@ -381,6 +381,13 @@ export default function App() {
         terms:
           'Review the terms of service and culinary accuracy notice for using BakingConverter static calculators, tables, and printable recipe weight cards.',
       };
+      const trustNames: Record<string, string> = {
+        about: t.trustPages.aboutTitle,
+        contact: t.trustPages.contactTitle,
+        methodology: t.trustPages.methodologyTitle,
+        privacy: t.trustPages.privacyTitle,
+        terms: t.trustPages.termsTitle,
+      };
       applySeoMeta({
         title: trustTitles[route.page] || 'BakingConverter Kitchen Utilities',
         description: trustDesc[route.page] || 'Static baking conversion utilities.',
@@ -389,7 +396,10 @@ export default function App() {
         altPathWithoutLocale: route.pathWithoutLocale,
         breadcrumbs: [
           homeCrumb,
-          { name: route.page, path: buildLocalePath(route.locale, route.pathWithoutLocale) },
+          {
+            name: trustNames[route.page] || route.page,
+            path: buildLocalePath(route.locale, route.pathWithoutLocale),
+          },
         ],
         webAppName: 'BakingConverter',
       });
