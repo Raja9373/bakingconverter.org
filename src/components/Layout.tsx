@@ -106,7 +106,7 @@ export function Layout({
     return (
       <div className="embed-mode min-h-screen flex flex-col bg-[#FAF9F6] text-slate-900">
         <main className="flex-1 mx-auto w-full max-w-3xl px-4 py-4">{children}</main>
-        <div className="border-t border-[#E5E0D8] bg-white px-4 py-2.5 text-center text-xs text-slate-500">
+        <div className="embed-attribution no-print border-t border-[#E5E0D8] bg-white px-4 py-2.5 text-center text-xs text-slate-500">
           Powered by{' '}
           <a
             href={fullUrl}

@@ -21,7 +21,7 @@ export function EmbedWidgetToggle({
 
   const canonicalUrl = `${SITE_URL}/${locale}${pathWithoutLocale}`;
   const embedUrl = `${canonicalUrl}?embed=true`;
-  const snippet = `<iframe src="${embedUrl}" title="${toolTitle} — BakingConverter.org" width="100%" height="${height}" loading="lazy" style="border:1px solid #E5E0D8;border-radius:12px;max-width:720px;width:100%;"></iframe>\n<p style="font-size:12px;color:#64748B;margin:6px 0 0;">Powered by <a href="${canonicalUrl}" target="_blank" rel="noopener">BakingConverter.org</a></p>`;
+  const snippet = `<iframe src="${embedUrl}" title="${toolTitle} — BakingConverter.org" width="100%" height="${height}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="border:1px solid #E5E0D8;border-radius:12px;width:100%;max-width:720px;min-height:420px;display:block;"></iframe>\n<p style="font-size:12px;color:#64748B;margin:6px 0 0;">Powered by <a href="${canonicalUrl}" target="_blank" rel="noopener">BakingConverter.org</a></p>`;
 
   const handleCopy = async () => {
     try {

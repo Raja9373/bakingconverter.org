@@ -18,11 +18,14 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install dependencies (resilient without strict lockfile sync)
+        run: npm install --no-audit --no-fund
 
       - name: Regenerate 12-locale split sitemaps
         run: node scripts/generate-sitemap.mjs
+
+      - name: Run TypeScript typecheck
+        run: npx tsc --noEmit
 
       - name: Build production bundle
         run: npm run build
@@ -62,6 +65,15 @@ jobs:
               urlList
             }));
           ')
-          curl -sS -X POST "https://api.indexnow.org/indexnow" \
+          STATUS=$(curl -sS --max-time 20 -o /tmp/indexnow_response.txt -w "%{http_code}" \
+            -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json; charset=utf-8" \
-            -d "$PAYLOAD" || echo "IndexNow ping completed with non-fatal notice"
+            -d "$PAYLOAD" || echo "000")
+          if [ "$STATUS" = "200" ] || [ "$STATUS" = "202" ]; then
+            echo "IndexNow accepted batch cleanly (HTTP $STATUS)."
+          elif [ "$STATUS" = "429" ]; then
+            echo "::warning::IndexNow briefly rate-limited (HTTP 429); skipping without failing build."
+          else
+            echo "::warning::IndexNow returned HTTP $STATUS; continuing without failing build."
+            cat /tmp/indexnow_response.txt 2>/dev/null || true
+          fi

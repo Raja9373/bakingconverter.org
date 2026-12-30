@@ -57,9 +57,15 @@
   header,
   footer,
   nav,
+  [role="banner"],
+  [role="contentinfo"],
   .no-print,
   .ad-slot,
-  [data-ad-slot="true"] {
+  .adsbygoogle,
+  .google-auto-placed,
+  [data-ad-slot="true"],
+  [data-ad-client],
+  .embed-attribution {
     display: none !important;
   }
 

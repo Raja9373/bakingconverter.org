@@ -333,5 +333,34 @@ if (!blockingXFrame && allowsFrameAncestors) {
   fail('vercel.json blocks third-party iframe embedding or missing frame-ancestors *');
 }
 
+// 6. Phase 7: GitHub Actions resilience, @media print coverage & clean embed snippet
+const hasNoNpmCache = !/cache:\s*['"]?npm['"]?/i.test(workflowContent);
+const usesResilientInstall = workflowContent.includes('npm install --no-audit --no-fund') && !/\bnpm ci\b/.test(workflowContent);
+const guardsIndexNowStatus = workflowContent.includes('%{http_code}') && workflowContent.includes('202');
+if (hasNoNpmCache && usesResilientInstall && guardsIndexNowStatus) {
+  pass('weekly-audit.yml is resilient (no cache:npm, uses npm install --no-audit --no-fund, guards IndexNow HTTP 200/202)');
+} else {
+  fail('weekly-audit.yml missing Phase 7 resilience guards');
+}
+
+const indexCss = fs.readFileSync(path.join(ROOT, 'src', 'index.css'), 'utf8');
+const printBlockMatch = indexCss.match(/@media print\s*\{[\s\S]*?\n\}/);
+const printBlock = printBlockMatch ? printBlockMatch[0] : '';
+const hidesAllPrintNoise = ['header', 'footer', 'nav', '.no-print', '.ad-slot', '.adsbygoogle', '[data-ad-slot="true"]'].every(
+  (sel) => printBlock.includes(sel)
+);
+if (hidesAllPrintNoise) {
+  pass('@media print hides header, footer, nav, .no-print, .ad-slot, and AdSense containers');
+} else {
+  fail('@media print missing required hide selectors');
+}
+
+const embedToggleSrc = fs.readFileSync(path.join(ROOT, 'src', 'components', 'EmbedWidgetToggle.tsx'), 'utf8');
+if (embedToggleSrc.includes('?embed=true') && embedToggleSrc.includes('min-height:420px') && embedToggleSrc.includes('no-print')) {
+  pass('EmbedWidgetToggle emits clean sized ?embed=true iframe snippet and hides when printing');
+} else {
+  fail('EmbedWidgetToggle missing expected iframe sizing or no-print class');
+}
+
 console.log(`\nVerification finished: ${errors} errors, ${warnings} warnings.`);
 if (errors > 0) process.exit(1);
