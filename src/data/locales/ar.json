@@ -13,7 +13,9 @@
     "bakersPercent": "نسبة الخباز",
     "highAltitude": "حاسبة الخبز في المرتفعات",
     "substitutions": "بدائل الخبز",
-    "sourdough": "بادئ العجين المخمر"
+    "sourdough": "بادئ العجين المخمر",
+    "eggConverter": "محول حجم البيض",
+    "panVolume": "حاسبة حجم القالب"
   },
   "common": {
     "home": "الرئيسية",

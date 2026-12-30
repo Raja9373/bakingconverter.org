@@ -13,7 +13,9 @@
     "bakersPercent": "베이커스%",
     "highAltitude": "고지대 베이킹 계산기",
     "substitutions": "베이킹 대체재",
-    "sourdough": "사워도우 스타터"
+    "sourdough": "사워도우 스타터",
+    "eggConverter": "달걀 크기 변환기",
+    "panVolume": "틀 용량 계산기"
   },
   "common": {
     "home": "홈",

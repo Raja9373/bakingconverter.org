@@ -216,18 +216,20 @@ if (!fs.existsSync(sitemapIndexPath)) {
     fail(`${badUrls} sitemap URLs did not match expected www locale prefix`);
   }
 
-  const phase3Routes = [
+  const phase3And4Routes = [
     '/high-altitude-baking-calculator',
     '/baking-substitutions',
     '/sourdough-starter-calculator',
+    '/egg-size-converter',
+    '/pan-volume-calculator',
   ];
   for (const loc of ['en', 'ar']) {
     const xml = fs.readFileSync(path.join(PUBLIC_DIR, `sitemap-${loc}.xml`), 'utf8');
-    for (const r of phase3Routes) {
+    for (const r of phase3And4Routes) {
       if (xml.includes(`${SITE_URL}/${loc}${r}`)) {
         pass(`sitemap-${loc}.xml includes ${r}`);
       } else {
-        fail(`sitemap-${loc}.xml missing Phase 3 route ${r}`);
+        fail(`sitemap-${loc}.xml missing Phase 3/4 route ${r}`);
       }
     }
   }

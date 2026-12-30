@@ -13,7 +13,9 @@
     "bakersPercent": "% Panadero",
     "highAltitude": "Calculadora de Altura",
     "substitutions": "Sustitutos de Repostería",
-    "sourdough": "Masa Madre"
+    "sourdough": "Masa Madre",
+    "eggConverter": "Tamaño de Huevos",
+    "panVolume": "Volumen de Moldes"
   },
   "common": {
     "home": "Inicio",

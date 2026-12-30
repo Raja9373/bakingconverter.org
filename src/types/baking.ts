@@ -103,6 +103,8 @@ export interface LocaleDictionary {
     highAltitude?: string;
     substitutions?: string;
     sourdough?: string;
+    eggConverter?: string;
+    panVolume?: string;
   };
   common: {
     home: string;

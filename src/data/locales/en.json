@@ -13,7 +13,9 @@
     "bakersPercent": "Baker's %",
     "highAltitude": "High-Altitude Calculator",
     "substitutions": "Baking Substitutions",
-    "sourdough": "Sourdough Starter"
+    "sourdough": "Sourdough Starter",
+    "eggConverter": "Egg Size Converter",
+    "panVolume": "Pan Volume Calculator"
   },
   "common": {
     "home": "Home",

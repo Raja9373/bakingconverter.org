@@ -26,6 +26,8 @@ import { BAKERS_FAQS, BakersPercentagePage } from './pages/BakersPercentagePage'
 import { HIGH_ALTITUDE_FAQS, HighAltitudePage } from './pages/HighAltitudePage';
 import { SUBSTITUTIONS_FAQS, SubstitutionsPage } from './pages/SubstitutionsPage';
 import { SOURDOUGH_FAQS, SourdoughStarterPage } from './pages/SourdoughStarterPage';
+import { EGG_SIZE_FAQS, EggSizeConverterPage } from './pages/EggSizeConverterPage';
+import { PAN_VOLUME_FAQS, PanVolumeCalculatorPage } from './pages/PanVolumeCalculatorPage';
 import { TrustPage } from './pages/TrustPage';
 
 const DISMISS_KEY = 'bc_locale_banner_dismissed';
@@ -323,6 +325,42 @@ export default function App() {
         faqs: SOURDOUGH_FAQS,
         webAppName: 'BakingConverter Sourdough Starter Calculator',
       });
+    } else if (route.page === 'egg-size') {
+      applySeoMeta({
+        title: 'Egg Size Converter: Small to Jumbo Weights (Grams & Oz)',
+        description:
+          'Convert baking recipes between Small, Medium, Large, Extra Large, and Jumbo eggs with white and yolk weights plus US, UK, and EU egg grading charts.',
+        canonicalPath: route.canonicalPath,
+        locale: route.locale,
+        altPathWithoutLocale: '/egg-size-converter',
+        breadcrumbs: [
+          homeCrumb,
+          {
+            name: t.nav.eggConverter || 'Egg Size Converter',
+            path: buildLocalePath(route.locale, '/egg-size-converter'),
+          },
+        ],
+        faqs: EGG_SIZE_FAQS,
+        webAppName: 'BakingConverter Egg Size Converter',
+      });
+    } else if (route.page === 'pan-volume') {
+      applySeoMeta({
+        title: 'Pan Volume Calculator: Loaf, Bundt & Cake Tin Capacity',
+        description:
+          'Calculate exact baking pan volume in cups, milliliters, and quarts for loaf, round, springform, and Bundt tins with 2/3 fill guidance and pan matches.',
+        canonicalPath: route.canonicalPath,
+        locale: route.locale,
+        altPathWithoutLocale: '/pan-volume-calculator',
+        breadcrumbs: [
+          homeCrumb,
+          {
+            name: t.nav.panVolume || 'Pan Volume Calculator',
+            path: buildLocalePath(route.locale, '/pan-volume-calculator'),
+          },
+        ],
+        faqs: PAN_VOLUME_FAQS,
+        webAppName: 'BakingConverter Pan Volume Calculator',
+      });
     } else {
       const trustTitles: Record<string, string> = {
         about: 'About BakingConverter: Precision Baking Kitchen Tools',
@@ -425,6 +463,12 @@ export default function App() {
       )}
       {route.page === 'sourdough-starter' && (
         <SourdoughStarterPage locale={route.locale} t={t} onNavigate={navigate} />
+      )}
+      {route.page === 'egg-size' && (
+        <EggSizeConverterPage locale={route.locale} t={t} onNavigate={navigate} />
+      )}
+      {route.page === 'pan-volume' && (
+        <PanVolumeCalculatorPage locale={route.locale} t={t} onNavigate={navigate} />
       )}
       {(route.page === 'about' ||
         route.page === 'contact' ||

@@ -13,7 +13,9 @@
     "bakersPercent": "बेकर्स %",
     "highAltitude": "ऊंचाई बेकिंग कैलकुलेटर",
     "substitutions": "बेकिंग विकल्प",
-    "sourdough": "सावरडो स्टार्टर"
+    "sourdough": "सावरडो स्टार्टर",
+    "eggConverter": "अंडे का आकार कनवर्टर",
+    "panVolume": "पैन वॉल्यूम कैलकुलेटर"
   },
   "common": {
     "home": "होम",

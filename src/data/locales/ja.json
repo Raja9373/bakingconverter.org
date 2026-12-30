@@ -13,7 +13,9 @@
     "bakersPercent": "ベーカーズ%",
     "highAltitude": "高地ベイク計算機",
     "substitutions": "製菓の代用一覧",
-    "sourdough": "サワードウ計算機"
+    "sourdough": "サワードウ計算機",
+    "eggConverter": "卵サイズ換算",
+    "panVolume": "型容量計算機"
   },
   "common": {
     "home": "ホーム",

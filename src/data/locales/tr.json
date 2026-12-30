@@ -13,7 +13,9 @@
     "bakersPercent": "Fırıncı %",
     "highAltitude": "Yüksek Rakım Hesaplayıcı",
     "substitutions": "Fırın İkameleri",
-    "sourdough": "Ekşi Maya"
+    "sourdough": "Ekşi Maya",
+    "eggConverter": "Yumurta Boyutu Dönüştürücü",
+    "panVolume": "Kalıp Hacmi Hesaplayıcı"
   },
   "common": {
     "home": "Ana Sayfa",

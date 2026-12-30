@@ -13,7 +13,9 @@
     "bakersPercent": "% Padeiro",
     "highAltitude": "Calculadora de Altitude",
     "substitutions": "Substituições",
-    "sourdough": "Fermento Natural"
+    "sourdough": "Fermento Natural",
+    "eggConverter": "Tamanho de Ovos",
+    "panVolume": "Volume de Formas"
   },
   "common": {
     "home": "Início",

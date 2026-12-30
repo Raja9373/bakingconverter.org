@@ -71,6 +71,16 @@ export function Layout({
       label: t.nav.sourdough || 'Sourdough Starter',
       href: buildLocalePath(locale, '/sourdough-starter-calculator'),
     },
+    {
+      key: 'egg-size',
+      label: t.nav.eggConverter || 'Egg Size Converter',
+      href: buildLocalePath(locale, '/egg-size-converter'),
+    },
+    {
+      key: 'pan-volume',
+      label: t.nav.panVolume || 'Pan Volume Calculator',
+      href: buildLocalePath(locale, '/pan-volume-calculator'),
+    },
   ];
 
   const allToolItems = [...navItems, ...moreItems];

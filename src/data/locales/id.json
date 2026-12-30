@@ -13,7 +13,9 @@
     "bakersPercent": "Persen Baker",
     "highAltitude": "Kalkulator Ketinggian",
     "substitutions": "Pengganti Bahan",
-    "sourdough": "Starter Sourdough"
+    "sourdough": "Starter Sourdough",
+    "eggConverter": "Konverter Ukuran Telur",
+    "panVolume": "Kalkulator Volume Loyang"
   },
   "common": {
     "home": "Beranda",

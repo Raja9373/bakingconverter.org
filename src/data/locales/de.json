@@ -13,7 +13,9 @@
     "bakersPercent": "Bäckerprozente",
     "highAltitude": "Höhen-Backrechner",
     "substitutions": "Back-Ersatzstoffe",
-    "sourdough": "Sauerteig-Rechner"
+    "sourdough": "Sauerteig-Rechner",
+    "eggConverter": "Eiergrößen-Umrechner",
+    "panVolume": "Backform-Volumen"
   },
   "common": {
     "home": "Start",

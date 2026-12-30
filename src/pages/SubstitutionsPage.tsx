@@ -188,6 +188,31 @@ export function SubstitutionsPage({ locale, t, onNavigate }: SubstitutionsPagePr
         </div>
       )}
 
+      <a
+        href={buildLocalePath(locale, '/egg-size-converter')}
+        onClick={(e) => {
+          e.preventDefault();
+          onNavigate(buildLocalePath(locale, '/egg-size-converter'));
+        }}
+        className="no-print group mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E5E0D8] bg-white px-5 py-4 transition-colors hover:border-amber-500/70"
+      >
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+            Have the Wrong Size Eggs?
+          </p>
+          <p className="mt-0.5 font-display text-base font-semibold text-slate-900 group-hover:text-amber-700 transition-colors">
+            Egg Size Converter &amp; Weight Chart
+          </p>
+          <p className="mt-0.5 text-xs text-slate-600">
+            Swap Small, Medium, Large, Extra Large, and Jumbo eggs by exact whole, white, and yolk weight.
+          </p>
+        </div>
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 whitespace-nowrap">
+          Convert egg sizes
+          <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+        </span>
+      </a>
+
       <AdSlot slotId="1001003002" label={t.common.adLabel} className="my-10" />
       <FaqSection heading={t.common.faqHeading} faqs={SUBSTITUTIONS_FAQS} />
     </div>

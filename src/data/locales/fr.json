@@ -13,7 +13,9 @@
     "bakersPercent": "% Boulanger",
     "highAltitude": "Calculateur d’Altitude",
     "substitutions": "Substituts de Pâtisserie",
-    "sourdough": "Levain Naturel"
+    "sourdough": "Levain Naturel",
+    "eggConverter": "Taille des Œufs",
+    "panVolume": "Volume de Moules"
   },
   "common": {
     "home": "Accueil",

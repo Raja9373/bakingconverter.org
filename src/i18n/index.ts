@@ -62,6 +62,8 @@ export interface ParsedRoute {
     | 'high-altitude'
     | 'substitutions'
     | 'sourdough-starter'
+    | 'egg-size'
+    | 'pan-volume'
     | 'about'
     | 'contact'
     | 'methodology'
@@ -226,6 +228,12 @@ export function parsePathname(rawPathname: string): ParsedRoute {
   }
   if (first === 'sourdough-starter-calculator') {
     return { locale, hasLocalePrefix, page: 'sourdough-starter', pathWithoutLocale, canonicalPath };
+  }
+  if (first === 'egg-size-converter') {
+    return { locale, hasLocalePrefix, page: 'egg-size', pathWithoutLocale, canonicalPath };
+  }
+  if (first === 'pan-volume-calculator') {
+    return { locale, hasLocalePrefix, page: 'pan-volume', pathWithoutLocale, canonicalPath };
   }
   if (first === 'about') {
     return { locale, hasLocalePrefix, page: 'about', pathWithoutLocale, canonicalPath };

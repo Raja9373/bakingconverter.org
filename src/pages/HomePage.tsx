@@ -2,8 +2,10 @@ import { useMemo, useState } from 'react';
 import {
   ArrowLeftRight,
   ArrowRight,
+  Box,
   Calculator,
   ChefHat,
+  Egg,
   Flame,
   Mountain,
   Scale,
@@ -113,6 +115,18 @@ export function HomePage({ locale, t, onNavigate }: HomePageProps) {
       title: t.nav.sourdough || 'Sourdough Starter',
       desc: 'Compute exact seed starter, flour, and water grams for 1:1:1 to 1:10:10 feedings and hydration targets.',
     },
+    {
+      href: buildLocalePath(locale, '/egg-size-converter'),
+      icon: Egg,
+      title: t.nav.eggConverter || 'Egg Size Converter',
+      desc: 'Convert Small to Jumbo eggs with whole, white, and yolk weights plus US, UK, and EU grades.',
+    },
+    {
+      href: buildLocalePath(locale, '/pan-volume-calculator'),
+      icon: Box,
+      title: t.nav.panVolume || 'Pan Volume Calculator',
+      desc: 'Measure loaf, springform, and Bundt tin volume in cups, ml, and quarts with 2/3 fill guidance.',
+    },
   ];
 
   const handleLink = (e: React.MouseEvent, path: string) => {
@@ -218,7 +232,7 @@ export function HomePage({ locale, t, onNavigate }: HomePageProps) {
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {toolCards.map((card) => {
             const Icon = card.icon;
             return (

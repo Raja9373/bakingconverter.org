@@ -13,7 +13,9 @@
     "bakersPercent": "% Panettiere",
     "highAltitude": "Calcolatore Alta Quota",
     "substitutions": "Sostituzioni in Cucina",
-    "sourdough": "Lievito Madre"
+    "sourdough": "Lievito Madre",
+    "eggConverter": "Peso delle Uova",
+    "panVolume": "Volume Stampi"
   },
   "common": {
     "home": "Home",

@@ -27,6 +27,8 @@ const STATIC_ROUTES = [
   { suffix: '/high-altitude-baking-calculator', priority: '0.85', changefreq: 'monthly' },
   { suffix: '/baking-substitutions', priority: '0.9', changefreq: 'monthly' },
   { suffix: '/sourdough-starter-calculator', priority: '0.85', changefreq: 'monthly' },
+  { suffix: '/egg-size-converter', priority: '0.85', changefreq: 'monthly' },
+  { suffix: '/pan-volume-calculator', priority: '0.85', changefreq: 'monthly' },
   { suffix: '/about', priority: '0.4', changefreq: 'yearly' },
   { suffix: '/methodology', priority: '0.5', changefreq: 'yearly' },
   { suffix: '/contact', priority: '0.4', changefreq: 'yearly' },

@@ -173,6 +173,44 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakingconverter.org/en/sourdough-starter-calculator" />
   </url>
   <url>
+    <loc>https://www.bakingconverter.org/ko/egg-size-converter</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakingconverter.org/en/egg-size-converter" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.bakingconverter.org/es/egg-size-converter" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.bakingconverter.org/fr/egg-size-converter" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bakingconverter.org/de/egg-size-converter" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.bakingconverter.org/pt/egg-size-converter" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.bakingconverter.org/it/egg-size-converter" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.bakingconverter.org/hi/egg-size-converter" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bakingconverter.org/ja/egg-size-converter" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bakingconverter.org/ko/egg-size-converter" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.bakingconverter.org/ar/egg-size-converter" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.bakingconverter.org/id/egg-size-converter" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.bakingconverter.org/tr/egg-size-converter" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakingconverter.org/en/egg-size-converter" />
+  </url>
+  <url>
+    <loc>https://www.bakingconverter.org/ko/pan-volume-calculator</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bakingconverter.org/en/pan-volume-calculator" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.bakingconverter.org/es/pan-volume-calculator" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.bakingconverter.org/fr/pan-volume-calculator" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.bakingconverter.org/de/pan-volume-calculator" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.bakingconverter.org/pt/pan-volume-calculator" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.bakingconverter.org/it/pan-volume-calculator" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.bakingconverter.org/hi/pan-volume-calculator" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.bakingconverter.org/ja/pan-volume-calculator" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.bakingconverter.org/ko/pan-volume-calculator" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.bakingconverter.org/ar/pan-volume-calculator" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.bakingconverter.org/id/pan-volume-calculator" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.bakingconverter.org/tr/pan-volume-calculator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bakingconverter.org/en/pan-volume-calculator" />
+  </url>
+  <url>
     <loc>https://www.bakingconverter.org/ko/about</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
