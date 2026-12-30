@@ -191,6 +191,27 @@ export function PanComparePage({ compareSlug, locale, t, onNavigate }: PanCompar
         </div>
       </section>
 
+      <a
+        href={buildLocalePath(locale, '/pan-volume-calculator')}
+        onClick={(e) => {
+          e.preventDefault();
+          onNavigate(buildLocalePath(locale, '/pan-volume-calculator'));
+        }}
+        className="no-print embed-hide group mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5E0D8] bg-white px-5 py-4 transition-colors hover:border-amber-500/70"
+      >
+        <div>
+          <p className="font-display text-base font-semibold text-slate-900 group-hover:text-amber-700 transition-colors">
+            Using an Unlabeled Loaf, Springform, or Bundt Pan?
+          </p>
+          <p className="mt-0.5 text-xs text-slate-600">
+            Calculate exact cup/ml volume and safe 2/3 batter fill with the Pan Volume Calculator.
+          </p>
+        </div>
+        <span className="text-xs font-semibold text-amber-700 whitespace-nowrap">
+          Measure pan volume →
+        </span>
+      </a>
+
       <AdSlot slotId="1001002003" label={t.common.adLabel} className="my-10" />
       <FaqSection heading={t.common.faqHeading} faqs={faqs} />
     </div>

@@ -422,6 +422,42 @@ export function IngredientDetailPage({ slug, locale, t, onNavigate }: Ingredient
         </section>
       )}
 
+      {/* Contextual Related Baking Tools */}
+      <section className="no-print embed-hide mt-8 grid gap-3 sm:grid-cols-3">
+        {[
+          {
+            href: buildLocalePath(locale, '/recipe-converter'),
+            title: t.nav.recipeConverter,
+            desc: 'Paste a full recipe to convert every ingredient to grams at once.',
+          },
+          {
+            href: buildLocalePath(locale, '/baking-substitutions'),
+            title: t.nav.substitutions || 'Baking Substitutions',
+            desc: 'Browse 32 tested swaps for eggs, butter, dairy, sugar, and flour.',
+          },
+          {
+            href: buildLocalePath(locale, '/bakers-percentage-calculator'),
+            title: t.nav.bakersPercent,
+            desc: 'Scale bread hydration and sourdough dough anchored to 100% flour.',
+          },
+        ].map((tool) => (
+          <a
+            key={tool.href}
+            href={tool.href}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(tool.href);
+            }}
+            className="group rounded-xl border border-[#E5E0D8] bg-white p-4 transition-colors hover:border-amber-500/70"
+          >
+            <p className="font-display text-sm font-semibold text-slate-900 group-hover:text-amber-700 transition-colors">
+              {tool.title}
+            </p>
+            <p className="mt-1 text-xs text-slate-600">{tool.desc}</p>
+          </a>
+        ))}
+      </section>
+
       <EmbedWidgetToggle
         locale={locale}
         pathWithoutLocale={`/cups-to-grams/${ingredient.slug}`}

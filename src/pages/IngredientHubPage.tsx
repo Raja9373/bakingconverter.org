@@ -34,13 +34,16 @@ interface IngredientHubPageProps {
 }
 
 export function IngredientHubPage({ locale, t, onNavigate }: IngredientHubPageProps) {
-  const initialCat = useMemo(() => {
-    if (typeof window === 'undefined') return 'all';
+  const { initialCat, initialQ } = useMemo(() => {
+    if (typeof window === 'undefined') return { initialCat: 'all', initialQ: '' };
     const params = new URLSearchParams(window.location.search);
-    return params.get('category') || 'all';
+    return {
+      initialCat: params.get('category') || 'all',
+      initialQ: params.get('q') || '',
+    };
   }, []);
 
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQ);
   const [category, setCategory] = useState<string>(initialCat);
 
   const categories = Object.keys(t.categories) as IngredientCategory[];

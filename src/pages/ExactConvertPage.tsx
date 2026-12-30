@@ -397,6 +397,41 @@ export function ExactConvertPage({ params, locale, t, onNavigate }: ExactConvert
         </section>
       )}
 
+      <div className="no-print embed-hide mt-6 grid gap-3 sm:grid-cols-2">
+        <a
+          href={buildLocalePath(locale, '/recipe-converter')}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate(buildLocalePath(locale, '/recipe-converter'));
+          }}
+          className="group flex items-center justify-between rounded-xl border border-[#E5E0D8] bg-white px-4 py-3.5 transition-colors hover:border-amber-500/70"
+        >
+          <div>
+            <p className="font-display text-sm font-semibold text-slate-900 group-hover:text-amber-700 transition-colors">
+              {t.nav.recipeConverter}
+            </p>
+            <p className="text-xs text-slate-600">Convert an entire recipe list to grams in one paste.</p>
+          </div>
+          <ArrowRight className="h-4 w-4 text-amber-600 shrink-0 rtl:rotate-180" />
+        </a>
+        <a
+          href={buildLocalePath(locale, '/baking-substitutions')}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate(buildLocalePath(locale, '/baking-substitutions'));
+          }}
+          className="group flex items-center justify-between rounded-xl border border-[#E5E0D8] bg-white px-4 py-3.5 transition-colors hover:border-amber-500/70"
+        >
+          <div>
+            <p className="font-display text-sm font-semibold text-slate-900 group-hover:text-amber-700 transition-colors">
+              {t.nav.substitutions || 'Baking Substitutions'}
+            </p>
+            <p className="text-xs text-slate-600">Explore 32 dairy, egg, gluten, and sugar swaps.</p>
+          </div>
+          <ArrowRight className="h-4 w-4 text-amber-600 shrink-0 rtl:rotate-180" />
+        </a>
+      </div>
+
       <AdSlot slotId="1001002001" label={t.common.adLabel} className="my-10" />
       <FaqSection heading={t.common.faqHeading} faqs={faqs} />
     </div>

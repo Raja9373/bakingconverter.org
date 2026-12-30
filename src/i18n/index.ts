@@ -10,7 +10,7 @@ import ko from '../data/locales/ko.json';
 import ar from '../data/locales/ar.json';
 import id from '../data/locales/id.json';
 import tr from '../data/locales/tr.json';
-import { PROGRAMMATIC_CONFIG } from '../data';
+import { findIngredient, PROGRAMMATIC_CONFIG } from '../data';
 import type { LocaleCode, LocaleDictionary } from '../types/baking';
 import type { ExactConvertParams } from '../pages/ExactConvertPage';
 
@@ -68,7 +68,8 @@ export interface ParsedRoute {
     | 'contact'
     | 'methodology'
     | 'privacy'
-    | 'terms';
+    | 'terms'
+    | 'not-found';
   ingredientSlug?: string;
   exactConvert?: ExactConvertParams;
   ovenPairSlug?: string;
@@ -167,7 +168,7 @@ export function parsePathname(rawPathname: string): ParsedRoute {
   }
   if (first === 'convert' && rest[1]) {
     const parsed = parseExactConvertSlug(rest[1]);
-    if (parsed) {
+    if (parsed && findIngredient(parsed.ingredientSlug)) {
       return {
         locale,
         hasLocalePrefix,
@@ -177,14 +178,30 @@ export function parsePathname(rawPathname: string): ParsedRoute {
         canonicalPath,
       };
     }
+    return {
+      locale,
+      hasLocalePrefix,
+      page: 'not-found',
+      pathWithoutLocale,
+      canonicalPath,
+    };
   }
   if (first === 'cups-to-grams') {
     if (rest[1]) {
+      if (findIngredient(rest[1])) {
+        return {
+          locale,
+          hasLocalePrefix,
+          page: 'cups-to-grams-detail',
+          ingredientSlug: rest[1],
+          pathWithoutLocale,
+          canonicalPath,
+        };
+      }
       return {
         locale,
         hasLocalePrefix,
-        page: 'cups-to-grams-detail',
-        ingredientSlug: rest[1],
+        page: 'not-found',
         pathWithoutLocale,
         canonicalPath,
       };
@@ -193,11 +210,20 @@ export function parsePathname(rawPathname: string): ParsedRoute {
   }
   if (first === 'oven-temp') {
     if (rest[1]) {
+      if (PROGRAMMATIC_CONFIG.ovenPairs.some((p) => p.slug === rest[1])) {
+        return {
+          locale,
+          hasLocalePrefix,
+          page: 'oven-temp-pair',
+          ovenPairSlug: rest[1],
+          pathWithoutLocale,
+          canonicalPath,
+        };
+      }
       return {
         locale,
         hasLocalePrefix,
-        page: 'oven-temp-pair',
-        ovenPairSlug: rest[1],
+        page: 'not-found',
         pathWithoutLocale,
         canonicalPath,
       };
@@ -206,11 +232,20 @@ export function parsePathname(rawPathname: string): ParsedRoute {
   }
   if (first === 'pan-converter') {
     if (rest[1]) {
+      if (PROGRAMMATIC_CONFIG.panComparisons.some((p) => p.slug === rest[1])) {
+        return {
+          locale,
+          hasLocalePrefix,
+          page: 'pan-compare',
+          panCompareSlug: rest[1],
+          pathWithoutLocale,
+          canonicalPath,
+        };
+      }
       return {
         locale,
         hasLocalePrefix,
-        page: 'pan-compare',
-        panCompareSlug: rest[1],
+        page: 'not-found',
         pathWithoutLocale,
         canonicalPath,
       };
@@ -266,9 +301,9 @@ export function parsePathname(rawPathname: string): ParsedRoute {
   return {
     locale,
     hasLocalePrefix,
-    page: 'home',
-    pathWithoutLocale: '/',
-    canonicalPath: hasLocalePrefix ? `/${locale}` : '/',
+    page: 'not-found',
+    pathWithoutLocale,
+    canonicalPath,
   };
 }
 

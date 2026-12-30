@@ -3,6 +3,7 @@ import { findIngredient, INGREDIENTS, PROGRAMMATIC_CONFIG } from './data';
 import { buildLocalePath, detectBrowserLocale, LOCALES, parsePathname } from './i18n';
 import type { LocaleCode } from './types/baking';
 import { applySeoMeta } from './utils/seo';
+import { trackPageView } from './utils/analytics';
 import { formatFraction, formatGrams, formatNumber, formatOunces } from './utils/conversions';
 import { Layout } from './components/Layout';
 import { HOME_FAQS, HomePage } from './pages/HomePage';
@@ -29,6 +30,7 @@ import { SOURDOUGH_FAQS, SourdoughStarterPage } from './pages/SourdoughStarterPa
 import { EGG_SIZE_FAQS, EggSizeConverterPage } from './pages/EggSizeConverterPage';
 import { PAN_VOLUME_FAQS, PanVolumeCalculatorPage } from './pages/PanVolumeCalculatorPage';
 import { TrustPage } from './pages/TrustPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 const DISMISS_KEY = 'bc_locale_banner_dismissed';
 
@@ -111,11 +113,30 @@ export default function App() {
   useEffect(() => {
     const homeCrumb = { name: t.common.home, path: buildLocalePath(route.locale, '/') };
 
+    if (route.page === 'not-found') {
+      applySeoMeta({
+        title: 'Page Not Found (404) | BakingConverter',
+        description:
+          'The requested baking conversion page could not be found. Browse 10 free baking calculators and 216 ingredient weight charts at BakingConverter.',
+        canonicalPath: route.canonicalPath,
+        locale: route.locale,
+        altPathWithoutLocale: '/',
+        breadcrumbs: [homeCrumb],
+        noIndex: true,
+      });
+      return;
+    }
+
+    const isEn = route.locale === 'en';
+
     if (route.page === 'home') {
       applySeoMeta({
-        title: 'Baking Converter: Cups to Grams & Recipe Scaler Tool',
-        description:
-          "Convert baking recipes from cups to grams, scale batch sizes, adjust oven temperatures, resize cake pans, and compute baker's percentages accurately.",
+        title: isEn
+          ? 'Baking Converter: Cups to Grams & Recipe Scaler Tool'
+          : `${t.brand}: ${t.home.heroTitle}`,
+        description: isEn
+          ? "Convert baking recipes from cups to grams, scale batch sizes, adjust oven temperatures, resize cake pans, and compute baker's percentages accurately."
+          : t.home.heroSubtitle,
         canonicalPath: route.canonicalPath,
         locale: route.locale,
         altPathWithoutLocale: '/',
@@ -125,9 +146,12 @@ export default function App() {
       });
     } else if (route.page === 'recipe-converter') {
       applySeoMeta({
-        title: 'Paste-a-Recipe Converter: Cups to Grams & Batch Scaler',
-        description:
-          'Paste any baking recipe to convert cups, fractions, and regional terms like maida or desi ghee into grams and ounces with 0.5x to 3x batch scaling.',
+        title: isEn
+          ? 'Paste-a-Recipe Converter: Cups to Grams & Batch Scaler'
+          : `${t.recipeConverter.title} | ${t.brand}`,
+        description: isEn
+          ? 'Paste any baking recipe to convert cups, fractions, and regional terms like maida or desi ghee into grams and ounces with 0.5x to 3x batch scaling.'
+          : t.recipeConverter.subtitle,
         canonicalPath: route.canonicalPath,
         locale: route.locale,
         altPathWithoutLocale: '/recipe-converter',
@@ -140,8 +164,12 @@ export default function App() {
       });
     } else if (route.page === 'cups-to-grams-hub') {
       applySeoMeta({
-        title: `Cups to Grams Hub: ${INGREDIENTS.length} Global Baking Ingredients`,
-        description: `Look up accurate US cups to grams and ounces for ${INGREDIENTS.length} global baking ingredients including flours, sugars, ghee, cocoa, syrups, and substitutes.`,
+        title: isEn
+          ? `Cups to Grams Hub: ${INGREDIENTS.length} Global Baking Ingredients`
+          : `${t.ingredientPage.hubTitle} | ${t.brand}`,
+        description: isEn
+          ? `Look up accurate US cups to grams and ounces for ${INGREDIENTS.length} global baking ingredients including flours, sugars, ghee, cocoa, syrups, and substitutes.`
+          : t.ingredientPage.hubSubtitle,
         canonicalPath: route.canonicalPath,
         locale: route.locale,
         altPathWithoutLocale: '/cups-to-grams',
@@ -199,9 +227,12 @@ export default function App() {
       });
     } else if (route.page === 'oven-temp') {
       applySeoMeta({
-        title: 'Oven Temperature Converter: °C, °F, Gas Mark & Fan',
-        description:
-          'Convert oven temperatures between Celsius, Fahrenheit, UK Gas Mark, and convection fan settings (−20°C rule) with a complete 120°C to 260°C baking chart.',
+        title: isEn
+          ? 'Oven Temperature Converter: °C, °F, Gas Mark & Fan'
+          : `${t.ovenPage.title} | ${t.brand}`,
+        description: isEn
+          ? 'Convert oven temperatures between Celsius, Fahrenheit, UK Gas Mark, and convection fan settings (−20°C rule) with a complete 120°C to 260°C baking chart.'
+          : t.ovenPage.subtitle,
         canonicalPath: route.canonicalPath,
         locale: route.locale,
         altPathWithoutLocale: '/oven-temp',
@@ -232,9 +263,12 @@ export default function App() {
       });
     } else if (route.page === 'pan-converter') {
       applySeoMeta({
-        title: 'Cake Pan Size Converter & Batter Scaler Calculator',
-        description:
-          'Calculate exact batter scaling factors by area or volume between round, square, rectangular, loaf, pie, muffin, and Bundt baking pans with bake times.',
+        title: isEn
+          ? 'Cake Pan Size Converter & Batter Scaler Calculator'
+          : `${t.panPage.title} | ${t.brand}`,
+        description: isEn
+          ? 'Calculate exact batter scaling factors by area or volume between round, square, rectangular, loaf, pie, muffin, and Bundt baking pans with bake times.'
+          : t.panPage.subtitle,
         canonicalPath: route.canonicalPath,
         locale: route.locale,
         altPathWithoutLocale: '/pan-converter',
@@ -264,9 +298,12 @@ export default function App() {
       });
     } else if (route.page === 'bakers-percentage') {
       applySeoMeta({
-        title: "Baker's Percentage & Hydration Calculator (Flour 100%)",
-        description:
-          "Scale sourdough, bread, and pizza formulas with 100% flour baker's percentages. Calculate hydration %, salt, yeast, starter, and total dough weight.",
+        title: isEn
+          ? "Baker's Percentage & Hydration Calculator (Flour 100%)"
+          : `${t.bakersPage.title} | ${t.brand}`,
+        description: isEn
+          ? "Scale sourdough, bread, and pizza formulas with 100% flour baker's percentages. Calculate hydration %, salt, yeast, starter, and total dough weight."
+          : t.bakersPage.subtitle,
         canonicalPath: route.canonicalPath,
         locale: route.locale,
         altPathWithoutLocale: '/bakers-percentage-calculator',
@@ -397,8 +434,17 @@ export default function App() {
         privacy: t.trustPages.privacyTitle,
         terms: t.trustPages.termsTitle,
       };
+      const trustSchemaTypes: Record<string, 'AboutPage' | 'ContactPage' | 'TechArticle' | 'WebPage'> = {
+        about: 'AboutPage',
+        contact: 'ContactPage',
+        methodology: 'TechArticle',
+        privacy: 'WebPage',
+        terms: 'WebPage',
+      };
       applySeoMeta({
-        title: trustTitles[route.page] || 'BakingConverter Kitchen Utilities',
+        title: isEn
+          ? trustTitles[route.page] || 'BakingConverter Kitchen Utilities'
+          : `${trustNames[route.page] || route.page} | ${t.brand}`,
         description: trustDesc[route.page] || 'Static baking conversion utilities.',
         canonicalPath: route.canonicalPath,
         locale: route.locale,
@@ -410,9 +456,12 @@ export default function App() {
             path: buildLocalePath(route.locale, route.pathWithoutLocale),
           },
         ],
+        pageSchemaType: trustSchemaTypes[route.page] || 'WebPage',
         webAppName: 'BakingConverter',
       });
     }
+
+    trackPageView(route.canonicalPath, document.title);
   }, [route, t]);
 
   return (
@@ -496,6 +545,9 @@ export default function App() {
         route.page === 'privacy' ||
         route.page === 'terms') && (
         <TrustPage kind={route.page} locale={route.locale} t={t} onNavigate={navigate} />
+      )}
+      {route.page === 'not-found' && (
+        <NotFoundPage locale={route.locale} t={t} onNavigate={navigate} />
       )}
     </Layout>
   );

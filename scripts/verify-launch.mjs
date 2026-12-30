@@ -362,5 +362,38 @@ if (embedToggleSrc.includes('?embed=true') && embedToggleSrc.includes('min-heigh
   fail('EmbedWidgetToggle missing expected iframe sizing or no-print class');
 }
 
+// 7. Master SEO architecture checks (schema, soft-404, SearchAction, E-E-A-T freshness)
+const hasFullSchema = ['Organization', 'WebSite', 'SearchAction', 'BreadcrumbList', 'WebApplication', 'TechArticle', 'FAQPage'].every(
+  (t) => seoTs.includes(`'${t}'`)
+);
+if (hasFullSchema) {
+  pass('seo.ts emits Organization, WebSite (SearchAction), BreadcrumbList, WebApplication, TechArticle, and FAQPage schemas');
+} else {
+  fail('seo.ts missing one or more required Schema.org types');
+}
+
+const hasNotFoundGuard =
+  i18nTs.includes("page: 'not-found'") &&
+  appTsx.includes('noIndex: true') &&
+  fs.existsSync(path.join(ROOT, 'src', 'pages', 'NotFoundPage.tsx'));
+if (hasNotFoundGuard) {
+  pass('Unknown URLs and invalid slugs route to NotFoundPage with noindex, follow (prevents soft 404s)');
+} else {
+  fail('Soft-404 guard (NotFoundPage + noIndex) missing');
+}
+
+const hubSrc = fs.readFileSync(path.join(ROOT, 'src', 'pages', 'IngredientHubPage.tsx'), 'utf8');
+const trustSrc = fs.readFileSync(path.join(ROOT, 'src', 'pages', 'TrustPage.tsx'), 'utf8');
+if (hubSrc.includes("params.get('q')")) {
+  pass('IngredientHubPage honors ?q= query param matching WebSite SearchAction target');
+} else {
+  fail('IngredientHubPage does not read ?q= for SearchAction');
+}
+if (trustSrc.includes('Last verified:') && trustSrc.includes('NIST Handbook 44')) {
+  pass('TrustPage includes Last verified date, independence statement, and NIST/USDA standards references');
+} else {
+  fail('TrustPage missing E-E-A-T verification date or source references');
+}
+
 console.log(`\nVerification finished: ${errors} errors, ${warnings} warnings.`);
 if (errors > 0) process.exit(1);

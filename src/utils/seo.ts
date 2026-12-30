@@ -17,6 +17,23 @@ export const SUPPORTED_LOCALES: LocaleCode[] = [
   'tr',
 ];
 
+const OG_LOCALE_MAP: Record<LocaleCode, string> = {
+  en: 'en_US',
+  es: 'es_ES',
+  fr: 'fr_FR',
+  de: 'de_DE',
+  pt: 'pt_BR',
+  it: 'it_IT',
+  hi: 'hi_IN',
+  ja: 'ja_JP',
+  ko: 'ko_KR',
+  ar: 'ar_SA',
+  id: 'id_ID',
+  tr: 'tr_TR',
+};
+
+export const CONTENT_LAST_VERIFIED = '2026-12-30';
+
 export interface SeoConfig {
   title: string;
   description: string;
@@ -26,6 +43,9 @@ export interface SeoConfig {
   breadcrumbs: Array<{ name: string; path: string }>;
   faqs?: FAQItem[];
   webAppName?: string;
+  pageSchemaType?: 'WebApplication' | 'AboutPage' | 'ContactPage' | 'TechArticle' | 'WebPage';
+  dateModified?: string;
+  noIndex?: boolean;
 }
 
 /** Ensures meta title sits cleanly within 50–62 characters */
@@ -130,54 +150,97 @@ function setJsonLd(schemas: object[]) {
   }
 }
 
+function setOgLocaleAlternates(currentLocale: LocaleCode) {
+  document.head.querySelectorAll('meta[data-og-locale-alt="true"]').forEach((n) => n.remove());
+  const fragment = document.createDocumentFragment();
+  for (const loc of SUPPORTED_LOCALES) {
+    if (loc === currentLocale) continue;
+    const meta = document.createElement('meta');
+    meta.setAttribute('property', 'og:locale:alternate');
+    meta.setAttribute('content', OG_LOCALE_MAP[loc]);
+    meta.setAttribute('data-og-locale-alt', 'true');
+    fragment.appendChild(meta);
+  }
+  document.head.appendChild(fragment);
+}
+
 export function applySeoMeta(config: SeoConfig) {
   const title = normalizeSeoTitle(config.title);
   const description = normalizeSeoDescription(config.description);
   const canonicalUrl = `${SITE_URL}${config.canonicalPath === '/' ? '/' : config.canonicalPath}`;
+  const ogImageUrl = `${SITE_URL}/og-image.png`;
+  const ogImageAlt = 'BakingConverter — Cups to Grams quick reference chart and baking calculators';
+  const dateModified = config.dateModified || CONTENT_LAST_VERIFIED;
 
   document.title = title;
   setMetaTag('name', 'description', description);
+  setMetaTag('name', 'robots', config.noIndex ? 'noindex, follow' : 'index, follow');
   setCanonical(canonicalUrl);
 
-  setMetaTag('property', 'og:type', 'website');
+  setMetaTag('property', 'og:type', config.pageSchemaType === 'TechArticle' ? 'article' : 'website');
   setMetaTag('property', 'og:site_name', 'BakingConverter');
   setMetaTag('property', 'og:title', title);
   setMetaTag('property', 'og:description', description);
   setMetaTag('property', 'og:url', canonicalUrl);
-  setMetaTag('property', 'og:locale', config.locale);
+  setMetaTag('property', 'og:locale', OG_LOCALE_MAP[config.locale]);
+  setOgLocaleAlternates(config.locale);
 
-  const ogImageUrl = `${SITE_URL}/og-image.png`;
   setMetaTag('property', 'og:image', ogImageUrl);
   setMetaTag('property', 'og:image:width', '1200');
   setMetaTag('property', 'og:image:height', '630');
   setMetaTag('property', 'og:image:type', 'image/png');
-  setMetaTag(
-    'property',
-    'og:image:alt',
-    'BakingConverter — Cups to Grams quick reference chart and baking calculators'
-  );
+  setMetaTag('property', 'og:image:alt', ogImageAlt);
 
   setMetaTag('name', 'twitter:card', 'summary_large_image');
   setMetaTag('name', 'twitter:title', title);
   setMetaTag('name', 'twitter:description', description);
   setMetaTag('name', 'twitter:image', ogImageUrl);
+  setMetaTag('name', 'twitter:image:alt', ogImageAlt);
+
+  if (config.noIndex) {
+    document.head.querySelectorAll('link[data-hreflang="true"]').forEach((n) => n.remove());
+    setJsonLd([]);
+    return;
+  }
 
   setHreflangCluster(config.altPathWithoutLocale);
+
+  const orgId = `${SITE_URL}/#organization`;
+  const websiteId = `${SITE_URL}/#website`;
+  const pageType = config.pageSchemaType || 'WebApplication';
 
   const schemas: object[] = [
     {
       '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: config.webAppName || 'BakingConverter',
-      url: canonicalUrl,
+      '@type': 'Organization',
+      '@id': orgId,
+      name: 'BakingConverter',
+      url: SITE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: ogImageUrl,
+        width: 1200,
+        height: 630,
+      },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'editorial corrections',
+        email: 'hello@bakingconverter.org',
+        availableLanguage: SUPPORTED_LOCALES,
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': websiteId,
+      name: 'BakingConverter',
+      url: SITE_URL,
       inLanguage: config.locale,
-      applicationCategory: 'UtilitiesApplication',
-      operatingSystem: 'All',
-      description,
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
+      publisher: { '@id': orgId },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${SITE_URL}/${config.locale}/cups-to-grams?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
       },
     },
     {
@@ -191,6 +254,52 @@ export function applySeoMeta(config: SeoConfig) {
       })),
     },
   ];
+
+  if (pageType === 'WebApplication') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: config.webAppName || 'BakingConverter',
+      url: canonicalUrl,
+      inLanguage: config.locale,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'All',
+      isAccessibleForFree: true,
+      dateModified,
+      description,
+      publisher: { '@id': orgId },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    });
+  } else if (pageType === 'TechArticle') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: title,
+      url: canonicalUrl,
+      inLanguage: config.locale,
+      dateModified,
+      description,
+      author: { '@id': orgId },
+      publisher: { '@id': orgId },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+    });
+  } else {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': pageType,
+      name: title,
+      url: canonicalUrl,
+      inLanguage: config.locale,
+      dateModified,
+      description,
+      isPartOf: { '@id': websiteId },
+      about: { '@id': orgId },
+    });
+  }
 
   if (config.faqs && config.faqs.length > 0) {
     schemas.push({

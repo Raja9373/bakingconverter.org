@@ -231,6 +231,27 @@ export function OvenTempPairPage({ pairSlug, locale, t, onNavigate }: OvenTempPa
         </div>
       </section>
 
+      <a
+        href={buildLocalePath(locale, '/high-altitude-baking-calculator')}
+        onClick={(e) => {
+          e.preventDefault();
+          onNavigate(buildLocalePath(locale, '/high-altitude-baking-calculator'));
+        }}
+        className="no-print embed-hide group mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5E0D8] bg-white px-5 py-4 transition-colors hover:border-amber-500/70"
+      >
+        <div>
+          <p className="font-display text-base font-semibold text-slate-900 group-hover:text-amber-700 transition-colors">
+            Baking Above 3,000 ft (900 m)? Adjust Oven Heat &amp; Leavening
+          </p>
+          <p className="mt-0.5 text-xs text-slate-600">
+            Use the High-Altitude Baking Calculator to rebalance temp, sugar, liquid, and bake time.
+          </p>
+        </div>
+        <span className="text-xs font-semibold text-amber-700 whitespace-nowrap">
+          Open calculator →
+        </span>
+      </a>
+
       <AdSlot slotId="1001002002" label={t.common.adLabel} className="my-10" />
       <FaqSection heading={t.common.faqHeading} faqs={faqs} />
     </div>
