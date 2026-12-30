@@ -31,8 +31,10 @@ export interface IngredientSubstitute {
 }
 
 export interface Ingredient {
+  id?: string;
   slug: string;
   name: string;
+  displayName?: string;
   category: IngredientCategory;
   gramsPerCup: number;
   standardMethod: string;

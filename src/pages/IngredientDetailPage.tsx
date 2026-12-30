@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Copy } from 'lucide-react';
-import { INGREDIENTS } from '../data';
+import { INGREDIENTS, PROGRAMMATIC_CONFIG } from '../data';
 import { buildLocalePath } from '../i18n';
 import type { FAQItem, Ingredient, LocaleCode, LocaleDictionary } from '../types/baking';
 import {
   convertIngredientMeasure,
+  formatFraction,
   formatGrams,
   formatNumber,
   formatOunces,
@@ -325,6 +326,55 @@ export function IngredientDetailPage({ slug, locale, t, onNavigate }: Ingredient
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Common Measurements Quick-Link Grid */}
+      <section className="no-print mt-8 rounded-xl border border-[#E5E0D8] bg-white p-5">
+        <h2 className="font-display text-lg font-semibold text-slate-900 mb-3">
+          Common Measurements
+        </h2>
+        <div className="grid gap-2 grid-cols-2 sm:grid-cols-4 lg:grid-cols-7">
+          {PROGRAMMATIC_CONFIG.cupQuantities.map((q) => {
+            const href = buildLocalePath(locale, `/convert/${q.slug}-cup-${ingredient.slug}-in-grams`);
+            return (
+              <a
+                key={`cup-${q.slug}`}
+                href={href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(href);
+                }}
+                className="rounded-lg border border-[#E5E0D8] bg-[#FAF9F6] px-3 py-2 text-center text-xs transition-colors hover:border-amber-500 hover:bg-amber-50/50"
+              >
+                <div className="font-mono font-semibold text-slate-900 tabular-nums">
+                  {q.label} {q.value === 1 ? 'cup' : 'cups'}
+                </div>
+                <div className="font-mono text-[11px] text-amber-800 tabular-nums mt-0.5">
+                  {formatGrams(q.value * ingredient.gramsPerCup)}
+                </div>
+              </a>
+            );
+          })}
+          {[50, 100, 150, 200, 250, 500].map((g) => {
+            const href = buildLocalePath(locale, `/convert/${g}-grams-${ingredient.slug}-in-cups`);
+            return (
+              <a
+                key={`g-${g}`}
+                href={href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(href);
+                }}
+                className="rounded-lg border border-[#E5E0D8] bg-[#FAF9F6] px-3 py-2 text-center text-xs transition-colors hover:border-amber-500 hover:bg-amber-50/50"
+              >
+                <div className="font-mono font-semibold text-slate-900 tabular-nums">{g} g</div>
+                <div className="font-mono text-[11px] text-slate-600 tabular-nums mt-0.5">
+                  {formatFraction(g / ingredient.gramsPerCup)} cup
+                </div>
+              </a>
+            );
+          })}
         </div>
       </section>
 

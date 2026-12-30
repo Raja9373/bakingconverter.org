@@ -36,7 +36,7 @@
     "switchTo": "切替",
     "dismiss": "閉じる",
     "adLabel": "広告",
-    "ingredientsCount": "47食材",
+    "ingredientsCount": "216食材",
     "trendingTitle": "人気の変換",
     "trendingSubtitle": "よく検索されるカップからグラムへの換算表。",
     "viewAllIngredients": "すべての食材を見る",
@@ -64,7 +64,7 @@
   "home": {
     "heroEyebrow": "精密ベイク計算ツール",
     "heroTitle": "すべてのカップ・型・温度を正確なグラムに。",
-    "heroSubtitle": "レシピを丸ごと貼り付けて一括換算。47食材の密度表、オーブン温度変換、型の倍率計算に対応。",
+    "heroSubtitle": "レシピを丸ごと貼り付けて一括換算。216食材の密度表、オーブン温度変換、型の倍率計算に対応。",
     "primaryCta": "レシピを貼り付ける",
     "secondaryCta": "カップ→グラム表",
     "quickLookupPlaceholder": "食材を検索 (例: flour, butter, sugar, cocoa)...",
@@ -73,7 +73,7 @@
     "toolsSubheading": "毎回ブレない仕上がりを求めるパン・お菓子作りのために。",
     "toolCards": {
       "recipe": { "title": "スマートレシピ変換", "desc": "分数・範囲・ふるい済み・押し詰め等の条件を自動認識して換算。" },
-      "cups": { "title": "カップ→グラム事典", "desc": "主要47食材の正確な計量データと代用ガイド。" },
+      "cups": { "title": "カップ→グラム事典", "desc": "主要216食材の正確な計量データと代用ガイド。" },
       "oven": { "title": "オーブン温度変換", "desc": "°C、°F、ガス目盛り、コンベクション(−20°C)を双方向変換。" },
       "pan": { "title": "型サイズ換算", "desc": "丸型・角型・パウンド型・バント型の面積/体積比を計算。" },
       "bakers": { "title": "ベーカーズ%計算", "desc": "粉100%基準の加水率・生地重量リアルタイム計算機。" }
@@ -114,7 +114,7 @@
   },
   "ingredientPage": {
     "hubTitle": "カップ→グラム 食材一覧",
-    "hubSubtitle": "47食材の密度、計量方法、別名、代用品まとめ。",
+    "hubSubtitle": "216食材の密度、計量方法、別名、代用品まとめ。",
     "searchPlaceholder": "食材名・別名で検索...",
     "converterHeading": "ミニ換算ツール",
     "amountLabel": "数量",

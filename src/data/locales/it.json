@@ -36,7 +36,7 @@
     "switchTo": "Cambia",
     "dismiss": "Chiudi",
     "adLabel": "Pubblicità",
-    "ingredientsCount": "47 Ingredienti",
+    "ingredientsCount": "216 Ingredienti",
     "trendingTitle": "Conversioni Popolari",
     "trendingSubtitle": "Tabelle tazze-grammi più richieste.",
     "viewAllIngredients": "Tutti gli ingredienti",
@@ -64,7 +64,7 @@
   "home": {
     "heroEyebrow": "Strumenti di Precisione",
     "heroTitle": "Converti ogni tazza, teglia e temperatura in grammi esatti.",
-    "heroSubtitle": "Incolla un'intera ricetta per ottenere i pesi, consulta 47 densità, converti forno statico e ventilato e adatta le teglie.",
+    "heroSubtitle": "Incolla un'intera ricetta per ottenere i pesi, consulta 216 densità, converti forno statico e ventilato e adatta le teglie.",
     "primaryCta": "Incolla Ricetta",
     "secondaryCta": "Tazze in Grammi",
     "quickLookupPlaceholder": "Cerca ingrediente (farina, burro, zucchero, cacao)...",
@@ -73,7 +73,7 @@
     "toolsSubheading": "Pensati per dolci e pane sempre ripetibili con la bilancia.",
     "toolCards": {
       "recipe": { "title": "Convertitore Ricette", "desc": "Riconosce frazioni, intervalli e note come setacciata o compattata." },
-      "cups": { "title": "Tazze in Grammi", "desc": "Pesi precisi per 47 ingredienti fondamentali." },
+      "cups": { "title": "Tazze in Grammi", "desc": "Pesi precisi per 216 ingredienti fondamentali." },
       "oven": { "title": "Temperatura Forno", "desc": "Converti °C, °F, Gas Mark e forno ventilato (−20°C)." },
       "pan": { "title": "Scala Teglie", "desc": "Fattore esatto tra tortiere tonde, quadrate, plumcake e Bundt." },
       "bakers": { "title": "% del Panettiere", "desc": "Calcolatore di idratazione basato sul 100% di farina." }
@@ -114,7 +114,7 @@
   },
   "ingredientPage": {
     "hubTitle": "Guida Tazze in Grammi",
-    "hubSubtitle": "Pesi verificati, metodi di misura, alias e sostituti per 47 ingredienti.",
+    "hubSubtitle": "Pesi verificati, metodi di misura, alias e sostituti per 216 ingredienti.",
     "searchPlaceholder": "Filtra per nome o alias...",
     "converterHeading": "Convertitore Interattivo",
     "amountLabel": "Quantità",

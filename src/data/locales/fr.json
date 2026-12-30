@@ -36,7 +36,7 @@
     "switchTo": "Passer",
     "dismiss": "Fermer",
     "adLabel": "Publicité",
-    "ingredientsCount": "47 Ingrédients",
+    "ingredientsCount": "216 Ingrédients",
     "trendingTitle": "Conversions Populaires",
     "trendingSubtitle": "Tableaux tasses vers grammes et outils les plus consultés.",
     "viewAllIngredients": "Voir tous les ingrédients",
@@ -64,7 +64,7 @@
   "home": {
     "heroEyebrow": "Boîte à Outils Pâtisserie",
     "heroTitle": "Convertissez chaque tasse, moule et température en grammes fiables.",
-    "heroSubtitle": "Collez une recette complète pour convertir et multiplier les poids, consultez 47 densités d'ingrédients, adaptez le four et les moules.",
+    "heroSubtitle": "Collez une recette complète pour convertir et multiplier les poids, consultez 216 densités d'ingrédients, adaptez le four et les moules.",
     "primaryCta": "Coller une Recette",
     "secondaryCta": "Tasses en Grammes",
     "quickLookupPlaceholder": "Rechercher un ingrédient (farine, beurre, sucre, cacao)...",
@@ -73,7 +73,7 @@
     "toolsSubheading": "Conçus pour les pâtissiers et boulangers recherchant la précision au gramme près.",
     "toolCards": {
       "recipe": { "title": "Convertisseur de Recette", "desc": "Collez vos listes avec fractions, plages et modificateurs (tamisée, tassée)." },
-      "cups": { "title": "Tasses en Grammes", "desc": "Poids précis pour 47 ingrédients de base en pâtisserie." },
+      "cups": { "title": "Tasses en Grammes", "desc": "Poids précis pour 216 ingrédients de base en pâtisserie." },
       "oven": { "title": "Température du Four", "desc": "Convertissez °C, °F, Thermostat / Gas Mark et chaleur tournante (−20°C)." },
       "pan": { "title": "Taille de Moule", "desc": "Facteur de mise à l'échelle exact entre moules ronds, carrés, à cake et Bundt." },
       "bakers": { "title": "% Boulanger", "desc": "Calculateur d'hydratation ancré sur 100% de farine." }
@@ -114,7 +114,7 @@
   },
   "ingredientPage": {
     "hubTitle": "Guide Tasses en Grammes",
-    "hubSubtitle": "Densités vérifiées, méthodes de mesure, alias et substituts pour 47 ingrédients.",
+    "hubSubtitle": "Densités vérifiées, méthodes de mesure, alias et substituts pour 216 ingrédients.",
     "searchPlaceholder": "Filtrer par nom ou alias...",
     "converterHeading": "Convertisseur Interactif",
     "amountLabel": "Quantité",

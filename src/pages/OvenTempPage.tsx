@@ -10,6 +10,8 @@ import {
   gasMarkToCelsius,
   OVEN_REFERENCE_CHART,
 } from '../utils/conversions';
+import { PROGRAMMATIC_CONFIG } from '../data';
+import { buildOvenPairHeading } from './OvenTempPairPage';
 import { AdSlot } from '../components/AdSlot';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { FaqSection, QuickAnswerBox } from '../components/SeoContentBlock';
@@ -255,6 +257,34 @@ export function OvenTempPage({ locale, t, onNavigate }: OvenTempPageProps) {
               })}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      {/* Popular Oven Conversions Internal Links */}
+      <section className="no-print mt-8 rounded-xl border border-[#E5E0D8] bg-white p-5">
+        <h2 className="font-display text-lg font-semibold text-slate-900 mb-3">
+          Popular Oven Conversions
+        </h2>
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {PROGRAMMATIC_CONFIG.ovenPairs.map((pair) => {
+            const href = buildLocalePath(locale, `/oven-temp/${pair.slug}`);
+            return (
+              <a
+                key={pair.slug}
+                href={href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(href);
+                }}
+                className="rounded-lg border border-[#E5E0D8] bg-[#FAF9F6] px-3.5 py-2.5 text-sm transition-colors hover:border-amber-500 hover:bg-amber-50/40"
+              >
+                <div className="font-semibold text-slate-900">{buildOvenPairHeading(pair)}</div>
+                <div className="mt-0.5 font-mono text-[11px] text-amber-800 tabular-nums">
+                  {pair.c}°C · {pair.f}°F · Gas {pair.gas}
+                </div>
+              </a>
+            );
+          })}
         </div>
       </section>
 

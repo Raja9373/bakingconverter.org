@@ -36,7 +36,7 @@
     "switchTo": "Trocar",
     "dismiss": "Fechar",
     "adLabel": "Publicidade",
-    "ingredientsCount": "47 Ingredientes",
+    "ingredientsCount": "216 Ingredientes",
     "trendingTitle": "Conversões em Alta",
     "trendingSubtitle": "Tabelas de xícaras para gramas mais procuradas.",
     "viewAllIngredients": "Ver todos os ingredientes",
@@ -64,7 +64,7 @@
   "home": {
     "heroEyebrow": "Kit de Precisão",
     "heroTitle": "Converta cada xícara, forma e temperatura em gramas exatos.",
-    "heroSubtitle": "Cole uma receita inteira para converter pesos, consulte 47 densidades, ajuste o forno e redimensione formas.",
+    "heroSubtitle": "Cole uma receita inteira para converter pesos, consulte 216 densidades, ajuste o forno e redimensione formas.",
     "primaryCta": "Colar Receita",
     "secondaryCta": "Xícaras em Gramas",
     "quickLookupPlaceholder": "Buscar ingrediente (farinha, açúcar, manteiga, cacau)...",
@@ -73,7 +73,7 @@
     "toolsSubheading": "Para bolos, pães e doces consistentes usando balança.",
     "toolCards": {
       "recipe": { "title": "Conversor de Receitas", "desc": "Lê frações, intervalos e termos como peneirada ou compactada." },
-      "cups": { "title": "Xícaras em Gramas", "desc": "Pesos confiáveis para 47 ingredientes de confeitaria." },
+      "cups": { "title": "Xícaras em Gramas", "desc": "Pesos confiáveis para 216 ingredientes de confeitaria." },
       "oven": { "title": "Temperatura do Forno", "desc": "Converta °C, °F, Gas Mark e forno turbo (−20°C)." },
       "pan": { "title": "Escala de Formas", "desc": "Fator exato entre formas redondas, quadradas, retangulares e Bundt." },
       "bakers": { "title": "% de Padeiro", "desc": "Calculadora de hidratação ancorada em 100% de farinha." }
@@ -114,7 +114,7 @@
   },
   "ingredientPage": {
     "hubTitle": "Tabela Xícaras em Gramas",
-    "hubSubtitle": "Densidades testadas, métodos, sinônimos e substitutos para 47 ingredientes.",
+    "hubSubtitle": "Densidades testadas, métodos, sinônimos e substitutos para 216 ingredientes.",
     "searchPlaceholder": "Filtrar por nome ou sinônimo...",
     "converterHeading": "Conversor Interativo",
     "amountLabel": "Quantidade",

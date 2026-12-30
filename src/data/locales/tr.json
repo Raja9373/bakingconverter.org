@@ -36,7 +36,7 @@
     "switchTo": "Geç",
     "dismiss": "Kapat",
     "adLabel": "Reklam",
-    "ingredientsCount": "47 Malzeme",
+    "ingredientsCount": "216 Malzeme",
     "trendingTitle": "Popüler Dönüşümler",
     "trendingSubtitle": "En çok aranan bardak-gram tabloları ve araçlar.",
     "viewAllIngredients": "Tüm malzemeler",
@@ -64,7 +64,7 @@
   "home": {
     "heroEyebrow": "Hassas Pastacılık Araçları",
     "heroTitle": "Her ölçü, kalıp ve sıcaklığı doğru grama dönüştürün.",
-    "heroSubtitle": "Tarifleri yapıştırıp anında gram ağırlığına çevirin, 47 malzemenin yoğunluğunu görün, fırın ve kalıp boyutunu ayarlayın.",
+    "heroSubtitle": "Tarifleri yapıştırıp anında gram ağırlığına çevirin, 216 malzemenin yoğunluğunu görün, fırın ve kalıp boyutunu ayarlayın.",
     "primaryCta": "Tarif Yapıştır",
     "secondaryCta": "Cup→Gram Tablosu",
     "quickLookupPlaceholder": "Malzeme ara (ör. flour, butter, sugar, cocoa)...",
@@ -73,7 +73,7 @@
     "toolsSubheading": "Her seferinde aynı sonucu almak için tartıyla çalışın.",
     "toolCards": {
       "recipe": { "title": "Akıllı Tarif Dönüştürücü", "desc": "Kesirleri, aralıkları ve elenmiş/sıkıştırılmış notlarını otomatik algılar." },
-      "cups": { "title": "Cup→Gram Merkezi", "desc": "47 temel malzeme için güvenilir gram ağırlıkları ve ikameler." },
+      "cups": { "title": "Cup→Gram Merkezi", "desc": "216 temel malzeme için güvenilir gram ağırlıkları ve ikameler." },
       "oven": { "title": "Fırın Sıcaklık Dönüştürücü", "desc": "°C, °F, Gas Mark ve fanlı fırın (−20°C) arasında anında çevirin." },
       "pan": { "title": "Kalıp Ölçekleyici", "desc": "Yuvarlak, kare, baton ve Bundt kalıplar arası çarpanı hesaplayın." },
       "bakers": { "title": "Fırıncı Yüzdesi", "desc": "%100 un bazlı hidrasyon ve hamur ağırlığı hesaplayıcısı." }
@@ -114,7 +114,7 @@
   },
   "ingredientPage": {
     "hubTitle": "Cup→Gram Malzeme Rehberi",
-    "hubSubtitle": "47 malzeme için test edilmiş yoğunluklar, ölçüm yöntemleri ve ikameler.",
+    "hubSubtitle": "216 malzeme için test edilmiş yoğunluklar, ölçüm yöntemleri ve ikameler.",
     "searchPlaceholder": "İsim veya alternatif ad ara...",
     "converterHeading": "Etkileşimli Dönüştürücü",
     "amountLabel": "Miktar",

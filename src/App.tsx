@@ -1,15 +1,27 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { INGREDIENTS } from './data';
+import { findIngredient, INGREDIENTS, PROGRAMMATIC_CONFIG } from './data';
 import { buildLocalePath, detectBrowserLocale, LOCALES, parsePathname } from './i18n';
 import type { LocaleCode } from './types/baking';
 import { applySeoMeta } from './utils/seo';
+import { formatFraction, formatGrams, formatNumber, formatOunces } from './utils/conversions';
 import { Layout } from './components/Layout';
 import { HOME_FAQS, HomePage } from './pages/HomePage';
 import { RECIPE_CONVERTER_FAQS, RecipeConverterPage } from './pages/RecipeConverterPage';
 import { HUB_FAQS, IngredientHubPage } from './pages/IngredientHubPage';
 import { buildIngredientFaqs, IngredientDetailPage } from './pages/IngredientDetailPage';
+import { buildExactConvertFaqs, ExactConvertPage } from './pages/ExactConvertPage';
 import { OVEN_FAQS, OvenTempPage } from './pages/OvenTempPage';
+import {
+  buildOvenPairFaqs,
+  buildOvenPairHeading,
+  OvenTempPairPage,
+} from './pages/OvenTempPairPage';
 import { PAN_FAQS, PanConverterPage } from './pages/PanConverterPage';
+import {
+  buildPanCompareFaqs,
+  PanComparePage,
+  resolvePanComparison,
+} from './pages/PanComparePage';
 import { BAKERS_FAQS, BakersPercentagePage } from './pages/BakersPercentagePage';
 import { TrustPage } from './pages/TrustPage';
 
@@ -29,9 +41,7 @@ export default function App() {
   });
 
   useEffect(() => {
-    const onPopState = () => {
-      setPathname(window.location.pathname);
-    };
+    const onPopState = () => setPathname(window.location.pathname);
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
@@ -39,7 +49,6 @@ export default function App() {
   const route = useMemo(() => parsePathname(pathname), [pathname]);
   const t = LOCALES[route.locale];
 
-  // Non-blocking suggestion only on unprefixed "/" when browser language is non-English
   const suggestionLocale = useMemo<LocaleCode | null>(() => {
     if (bannerDismissed || route.hasLocalePrefix || route.pathWithoutLocale !== '/') return null;
     const detected = detectBrowserLocale();
@@ -60,8 +69,7 @@ export default function App() {
 
   const handleSelectLocale = useCallback(
     (code: LocaleCode) => {
-      const target = buildLocalePath(code, route.pathWithoutLocale);
-      navigate(target);
+      navigate(buildLocalePath(code, route.pathWithoutLocale));
       try {
         localStorage.setItem(DISMISS_KEY, '1');
       } catch {
@@ -81,13 +89,11 @@ export default function App() {
     }
   }, []);
 
-  // Apply html lang & dir (full RTL for Arabic)
   useEffect(() => {
     document.documentElement.lang = route.locale;
     document.documentElement.dir = t.dir;
   }, [route.locale, t.dir]);
 
-  // Apply dynamic SEO title, meta description, canonical, hreflang cluster, and JSON-LD
   useEffect(() => {
     const homeCrumb = { name: t.common.home, path: buildLocalePath(route.locale, '/') };
 
@@ -120,9 +126,8 @@ export default function App() {
       });
     } else if (route.page === 'cups-to-grams-hub') {
       applySeoMeta({
-        title: 'Cups to Grams Conversion Hub: 47 Baking Ingredients',
-        description:
-          'Look up accurate US cups to grams and ounces for 47 baking ingredients including flour, sugar, butter, ghee, cocoa, honey, and common substitutes.',
+        title: `Cups to Grams Hub: ${INGREDIENTS.length} Global Baking Ingredients`,
+        description: `Look up accurate US cups to grams and ounces for ${INGREDIENTS.length} global baking ingredients including flours, sugars, ghee, cocoa, syrups, and substitutes.`,
         canonicalPath: route.canonicalPath,
         locale: route.locale,
         altPathWithoutLocale: '/cups-to-grams',
@@ -134,7 +139,7 @@ export default function App() {
         webAppName: 'BakingConverter Ingredient Hub',
       });
     } else if (route.page === 'cups-to-grams-detail') {
-      const ing = INGREDIENTS.find((i) => i.slug === route.ingredientSlug) || INGREDIENTS[0];
+      const ing = findIngredient(route.ingredientSlug || '') || INGREDIENTS[0];
       const half = Math.round(ing.gramsPerCup * 0.5);
       applySeoMeta({
         title: `${ing.name}: Cups to Grams Chart (${ing.gramsPerCup}g/Cup)`,
@@ -149,6 +154,34 @@ export default function App() {
         ],
         faqs: buildIngredientFaqs(ing),
         webAppName: `${ing.name} Cups to Grams Converter`,
+      });
+    } else if (route.page === 'exact-convert' && route.exactConvert) {
+      const params = route.exactConvert;
+      const ing = findIngredient(params.ingredientSlug) || INGREDIENTS[0];
+      const isVol = params.mode === 'cups-to-grams';
+      const title = isVol
+        ? `${params.qtyLabel} ${params.qtyValue === 1 ? 'Cup' : 'Cups'} ${ing.name} in Grams | BakingConverter`
+        : `${params.qtyLabel}g ${ing.name} in Cups & Tbsp | BakingConverter`;
+      const description = isVol
+        ? `${params.qtyLabel} US ${params.qtyValue === 1 ? 'cup' : 'cups'} of ${ing.name.toLowerCase()} equals ${formatGrams(params.qtyValue * ing.gramsPerCup)} (${formatOunces((params.qtyValue * ing.gramsPerCup) / 28.3495)}). Adjust sifted, scooped, or packed methods instantly.`
+        : `${params.qtyLabel} grams of ${ing.name.toLowerCase()} equals ${formatFraction(params.qtyValue / ing.gramsPerCup)} US cup (${formatNumber((params.qtyValue / ing.gramsPerCup) * 16, 1)} tbsp). Free baking weight-to-cup calculator with substitutes.`;
+      applySeoMeta({
+        title,
+        description,
+        canonicalPath: route.canonicalPath,
+        locale: route.locale,
+        altPathWithoutLocale: route.pathWithoutLocale,
+        breadcrumbs: [
+          homeCrumb,
+          { name: t.nav.cupsToGrams, path: buildLocalePath(route.locale, '/cups-to-grams') },
+          { name: ing.name, path: buildLocalePath(route.locale, `/cups-to-grams/${ing.slug}`) },
+          {
+            name: isVol ? `${params.qtyLabel} cup` : `${params.qtyLabel}g`,
+            path: buildLocalePath(route.locale, route.pathWithoutLocale),
+          },
+        ],
+        faqs: buildExactConvertFaqs(ing, params),
+        webAppName: `${ing.name} Exact Converter`,
       });
     } else if (route.page === 'oven-temp') {
       applySeoMeta({
@@ -165,6 +198,24 @@ export default function App() {
         faqs: OVEN_FAQS,
         webAppName: 'BakingConverter Oven Temperature Tool',
       });
+    } else if (route.page === 'oven-temp-pair') {
+      const pair =
+        PROGRAMMATIC_CONFIG.ovenPairs.find((p) => p.slug === route.ovenPairSlug) ||
+        PROGRAMMATIC_CONFIG.ovenPairs[2];
+      applySeoMeta({
+        title: `${buildOvenPairHeading(pair)} Conversion Chart`,
+        description: `Convert ${pair.fromScale === 'Gas' ? `Gas Mark ${pair.fromValue}` : `${pair.fromValue}°${pair.fromScale}`} accurately: ${pair.c}°C conventional, ${pair.f}°F, ${pair.fanC}°C fan/convection, and Gas Mark ${pair.gas}. Ideal for ${pair.label.toLowerCase()}.`,
+        canonicalPath: route.canonicalPath,
+        locale: route.locale,
+        altPathWithoutLocale: `/oven-temp/${pair.slug}`,
+        breadcrumbs: [
+          homeCrumb,
+          { name: t.nav.ovenTemp, path: buildLocalePath(route.locale, '/oven-temp') },
+          { name: buildOvenPairHeading(pair), path: buildLocalePath(route.locale, `/oven-temp/${pair.slug}`) },
+        ],
+        faqs: buildOvenPairFaqs(pair),
+        webAppName: `${buildOvenPairHeading(pair)} Converter`,
+      });
     } else if (route.page === 'pan-converter') {
       applySeoMeta({
         title: 'Cake Pan Size Converter & Batter Scaler Calculator',
@@ -179,6 +230,23 @@ export default function App() {
         ],
         faqs: PAN_FAQS,
         webAppName: 'BakingConverter Pan Scaler',
+      });
+    } else if (route.page === 'pan-compare') {
+      const { config, fromPan, toPan } = resolvePanComparison(route.panCompareSlug || '');
+      const ratio = (toPan.surfaceAreaSqIn / fromPan.surfaceAreaSqIn).toFixed(2);
+      applySeoMeta({
+        title: `${fromPan.shortName} to ${toPan.shortName} Pan Converter (${ratio}x)`,
+        description: `Convert cake batter from a ${fromPan.shortName} pan to a ${toPan.shortName} pan using the ${ratio}x area scale factor, plus adjusted baking time and oven temperature guidance.`,
+        canonicalPath: route.canonicalPath,
+        locale: route.locale,
+        altPathWithoutLocale: `/pan-converter/${config.slug}`,
+        breadcrumbs: [
+          homeCrumb,
+          { name: t.nav.panConverter, path: buildLocalePath(route.locale, '/pan-converter') },
+          { name: config.label, path: buildLocalePath(route.locale, `/pan-converter/${config.slug}`) },
+        ],
+        faqs: buildPanCompareFaqs(fromPan, toPan),
+        webAppName: `${config.label} Pan Scaler`,
       });
     } else if (route.page === 'bakers-percentage') {
       applySeoMeta({
@@ -259,11 +327,35 @@ export default function App() {
           onNavigate={navigate}
         />
       )}
+      {route.page === 'exact-convert' && route.exactConvert && (
+        <ExactConvertPage
+          params={route.exactConvert}
+          locale={route.locale}
+          t={t}
+          onNavigate={navigate}
+        />
+      )}
       {route.page === 'oven-temp' && (
         <OvenTempPage locale={route.locale} t={t} onNavigate={navigate} />
       )}
+      {route.page === 'oven-temp-pair' && (
+        <OvenTempPairPage
+          pairSlug={route.ovenPairSlug || '350f-to-c'}
+          locale={route.locale}
+          t={t}
+          onNavigate={navigate}
+        />
+      )}
       {route.page === 'pan-converter' && (
         <PanConverterPage locale={route.locale} t={t} onNavigate={navigate} />
+      )}
+      {route.page === 'pan-compare' && (
+        <PanComparePage
+          compareSlug={route.panCompareSlug || '8-inch-round-to-9-inch-round'}
+          locale={route.locale}
+          t={t}
+          onNavigate={navigate}
+        />
       )}
       {route.page === 'bakers-percentage' && (
         <BakersPercentagePage locale={route.locale} t={t} onNavigate={navigate} />

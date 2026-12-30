@@ -1,4 +1,4 @@
-name: Weekly SEO & Sitemap Audit
+name: Weekly SEO, Build & IndexNow Audit
 
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  audit-sitemap:
+  audit-and-notify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -18,21 +18,39 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Regenerate & verify sitemaps
-        run: |
-          node scripts/generate-sitemap.mjs
-          test -f public/sitemap.xml
-          test -f public/sitemap-en.xml
-          test -f public/sitemap-ar.xml
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Validate robots.txt & sitemap XML syntax
-        run: |
-          grep -q "https://www.bakingconverter.org/sitemap.xml" public/robots.txt
-          xmllint --noout public/sitemap.xml public/sitemap-*.xml || echo "Install libxml2-utils for strict XML check"
+      - name: Regenerate 12-locale split sitemaps
+        run: node scripts/generate-sitemap.mjs
 
-      - name: Verify live production endpoints
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Run launch SEO & link integrity verification
+        run: node scripts/verify-launch.mjs
+
+      - name: Ping IndexNow with priority URLs (zero API key)
+        continue-on-error: true
         run: |
-          for path in "/" "/recipe-converter" "/en/cups-to-grams/all-purpose-flour" "/en/oven-temp" "/en/pan-converter" "/en/bakers-percentage-calculator" "/ar"; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" "https://www.bakingconverter.org${path}")
-            echo "${path} -> HTTP ${code}"
-          done
+          curl -sS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "www.bakingconverter.org",
+              "key": "bakingconverter-indexnow",
+              "keyLocation": "https://www.bakingconverter.org/bakingconverter-indexnow.txt",
+              "urlList": [
+                "https://www.bakingconverter.org/en",
+                "https://www.bakingconverter.org/en/recipe-converter",
+                "https://www.bakingconverter.org/en/cups-to-grams",
+                "https://www.bakingconverter.org/en/oven-temp",
+                "https://www.bakingconverter.org/en/oven-temp/350f-to-c",
+                "https://www.bakingconverter.org/en/oven-temp/180c-to-f",
+                "https://www.bakingconverter.org/en/pan-converter",
+                "https://www.bakingconverter.org/en/pan-converter/8-inch-round-to-9-inch-round",
+                "https://www.bakingconverter.org/en/bakers-percentage-calculator",
+                "https://www.bakingconverter.org/en/convert/1-cup-all-purpose-flour-in-grams",
+                "https://www.bakingconverter.org/en/convert/100-grams-all-purpose-flour-in-cups",
+                "https://www.bakingconverter.org/ar"
+              ]
+            }' || echo "IndexNow ping completed with non-fatal notice"

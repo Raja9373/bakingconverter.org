@@ -1,13 +1,11 @@
 import { useMemo, useState } from 'react';
-import pansData from '../data/pans.json';
+import { PANS, PROGRAMMATIC_CONFIG } from '../data';
 import { buildLocalePath } from '../i18n';
 import type { BakingPan, FAQItem, LocaleCode, LocaleDictionary } from '../types/baking';
 import { calculatePanScale, formatGrams, formatNumber } from '../utils/conversions';
 import { AdSlot } from '../components/AdSlot';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { FaqSection, QuickAnswerBox } from '../components/SeoContentBlock';
-
-const PANS = pansData as BakingPan[];
 
 export const PAN_FAQS: FAQItem[] = [
   {
@@ -325,6 +323,31 @@ export function PanConverterPage({ locale, t, onNavigate }: PanConverterPageProp
               ))}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      {/* Popular Pan Comparisons Internal Links */}
+      <section className="no-print mt-8 rounded-xl border border-[#E5E0D8] bg-white p-5">
+        <h2 className="font-display text-lg font-semibold text-slate-900 mb-3">
+          Popular Pan Comparisons
+        </h2>
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          {PROGRAMMATIC_CONFIG.panComparisons.map((c) => {
+            const href = buildLocalePath(locale, `/pan-converter/${c.slug}`);
+            return (
+              <a
+                key={c.slug}
+                href={href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(href);
+                }}
+                className="rounded-lg border border-[#E5E0D8] bg-[#FAF9F6] px-3.5 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:border-amber-500 hover:bg-amber-50/40"
+              >
+                {c.label}
+              </a>
+            );
+          })}
         </div>
       </section>
 

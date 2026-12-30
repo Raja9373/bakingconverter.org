@@ -10,7 +10,9 @@ import ko from '../data/locales/ko.json';
 import ar from '../data/locales/ar.json';
 import id from '../data/locales/id.json';
 import tr from '../data/locales/tr.json';
+import { PROGRAMMATIC_CONFIG } from '../data';
 import type { LocaleCode, LocaleDictionary } from '../types/baking';
+import type { ExactConvertParams } from '../pages/ExactConvertPage';
 
 export const LOCALES: Record<LocaleCode, LocaleDictionary> = {
   en: en as LocaleDictionary,
@@ -51,8 +53,11 @@ export interface ParsedRoute {
     | 'recipe-converter'
     | 'cups-to-grams-hub'
     | 'cups-to-grams-detail'
+    | 'exact-convert'
     | 'oven-temp'
+    | 'oven-temp-pair'
     | 'pan-converter'
+    | 'pan-compare'
     | 'bakers-percentage'
     | 'about'
     | 'contact'
@@ -60,12 +65,64 @@ export interface ParsedRoute {
     | 'privacy'
     | 'terms';
   ingredientSlug?: string;
-  pathWithoutLocale: string; // "/" or "/cups-to-grams/all-purpose-flour"
+  exactConvert?: ExactConvertParams;
+  ovenPairSlug?: string;
+  panCompareSlug?: string;
+  pathWithoutLocale: string;
   canonicalPath: string;
 }
 
+function parseExactConvertSlug(slug: string): ExactConvertParams | null {
+  // Volume -> Weight: e.g. "1-2-cup-all-purpose-flour-in-grams"
+  const volMatch = slug.match(/^([0-9]+(?:-[0-9]+)?)-cup-(.+)-in-grams$/);
+  if (volMatch) {
+    const qtySlug = volMatch[1];
+    const ingredientSlug = volMatch[2];
+    const preset = PROGRAMMATIC_CONFIG.cupQuantities.find((q) => q.slug === qtySlug);
+    if (preset) {
+      return {
+        mode: 'cups-to-grams',
+        ingredientSlug,
+        qtySlug,
+        qtyLabel: preset.label,
+        qtyValue: preset.value,
+      };
+    }
+    const parts = qtySlug.split('-');
+    const numericVal =
+      parts.length === 2 && Number(parts[1]) !== 0
+        ? Number(parts[0]) / Number(parts[1])
+        : Number(qtySlug);
+    if (Number.isFinite(numericVal) && numericVal > 0) {
+      return {
+        mode: 'cups-to-grams',
+        ingredientSlug,
+        qtySlug,
+        qtyLabel: parts.length === 2 ? `${parts[0]}/${parts[1]}` : qtySlug,
+        qtyValue: numericVal,
+      };
+    }
+  }
+
+  // Weight -> Volume: e.g. "100-grams-all-purpose-flour-in-cups"
+  const revMatch = slug.match(/^(\d+(?:\.\d+)?)-grams-(.+)-in-cups$/);
+  if (revMatch) {
+    const grams = Number(revMatch[1]);
+    if (Number.isFinite(grams) && grams > 0) {
+      return {
+        mode: 'grams-to-cups',
+        ingredientSlug: revMatch[2],
+        qtySlug: revMatch[1],
+        qtyLabel: revMatch[1],
+        qtyValue: grams,
+      };
+    }
+  }
+
+  return null;
+}
+
 export function parsePathname(rawPathname: string): ParsedRoute {
-  // Normalize trailing slash (keep "/" as "/")
   const normalized =
     rawPathname.length > 1 && rawPathname.endsWith('/')
       ? rawPathname.slice(0, -1)
@@ -103,6 +160,19 @@ export function parsePathname(rawPathname: string): ParsedRoute {
       canonicalPath: hasLocalePrefix ? `/${locale}/recipe-converter` : '/recipe-converter',
     };
   }
+  if (first === 'convert' && rest[1]) {
+    const parsed = parseExactConvertSlug(rest[1]);
+    if (parsed) {
+      return {
+        locale,
+        hasLocalePrefix,
+        page: 'exact-convert',
+        exactConvert: parsed,
+        pathWithoutLocale,
+        canonicalPath,
+      };
+    }
+  }
   if (first === 'cups-to-grams') {
     if (rest[1]) {
       return {
@@ -117,9 +187,29 @@ export function parsePathname(rawPathname: string): ParsedRoute {
     return { locale, hasLocalePrefix, page: 'cups-to-grams-hub', pathWithoutLocale, canonicalPath };
   }
   if (first === 'oven-temp') {
+    if (rest[1]) {
+      return {
+        locale,
+        hasLocalePrefix,
+        page: 'oven-temp-pair',
+        ovenPairSlug: rest[1],
+        pathWithoutLocale,
+        canonicalPath,
+      };
+    }
     return { locale, hasLocalePrefix, page: 'oven-temp', pathWithoutLocale, canonicalPath };
   }
   if (first === 'pan-converter') {
+    if (rest[1]) {
+      return {
+        locale,
+        hasLocalePrefix,
+        page: 'pan-compare',
+        panCompareSlug: rest[1],
+        pathWithoutLocale,
+        canonicalPath,
+      };
+    }
     return { locale, hasLocalePrefix, page: 'pan-converter', pathWithoutLocale, canonicalPath };
   }
   if (first === 'bakers-percentage-calculator') {
@@ -153,8 +243,13 @@ export function parsePathname(rawPathname: string): ParsedRoute {
     };
   }
 
-  // Fallback to home
-  return { locale, hasLocalePrefix, page: 'home', pathWithoutLocale: '/', canonicalPath: hasLocalePrefix ? `/${locale}` : '/' };
+  return {
+    locale,
+    hasLocalePrefix,
+    page: 'home',
+    pathWithoutLocale: '/',
+    canonicalPath: hasLocalePrefix ? `/${locale}` : '/',
+  };
 }
 
 export function buildLocalePath(locale: LocaleCode, pathWithoutLocale: string): string {

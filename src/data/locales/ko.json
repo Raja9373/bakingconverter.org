@@ -36,7 +36,7 @@
     "switchTo": "전환",
     "dismiss": "닫기",
     "adLabel": "광고",
-    "ingredientsCount": "47개 재료",
+    "ingredientsCount": "216개 재료",
     "trendingTitle": "인기 변환",
     "trendingSubtitle": "가장 많이 찾는 컵→그램 변환표와 계산기.",
     "viewAllIngredients": "전체 재료 보기",
@@ -64,7 +64,7 @@
   "home": {
     "heroEyebrow": "정밀 베이킹 도구",
     "heroTitle": "모든 컵, 팬, 온도를 정확한 그램으로 바꾸세요.",
-    "heroSubtitle": "레시피 전체를 붙여넣어 무게로 변환하고, 47개 재료의 밀도와 오븐 온도, 팬 크기를 간편하게 계산하세요.",
+    "heroSubtitle": "레시피 전체를 붙여넣어 무게로 변환하고, 216개 재료의 밀도와 오븐 온도, 팬 크기를 간편하게 계산하세요.",
     "primaryCta": "레시피 붙여넣기",
     "secondaryCta": "컵→그램 표 보기",
     "quickLookupPlaceholder": "재료 검색 (예: flour, butter, sugar, cocoa)...",
@@ -73,7 +73,7 @@
     "toolsSubheading": "일관된 베이킹 결과를 위해 설계된 무료 도구입니다.",
     "toolCards": {
       "recipe": { "title": "스마트 레시피 변환기", "desc": "분수, 범위, 체침/다짐 조건을 자동 인식하여 무게로 변환합니다." },
-      "cups": { "title": "컵→그램 허브", "desc": "47가지 핵심 베이킹 재료의 정확한 중량과 대체재." },
+      "cups": { "title": "컵→그램 허브", "desc": "216가지 핵심 베이킹 재료의 정확한 중량과 대체재." },
       "oven": { "title": "오븐 온도 변환기", "desc": "°C, °F, 가스 마크, 컨벡션(−20°C) 실시간 변환." },
       "pan": { "title": "팬 크기 배합 계산기", "desc": "원형, 사각, 식빵틀, 번트 팬 간 정확한 배수 계산." },
       "bakers": { "title": "베이커스% 계산기", "desc": "밀가루 100% 기준 수분율 및 반죽 무게 계산." }
@@ -114,7 +114,7 @@
   },
   "ingredientPage": {
     "hubTitle": "컵→그램 재료 가이드",
-    "hubSubtitle": "47개 베이킹 재료의 측정법별 무게, 별칭, 대체 재료 안내.",
+    "hubSubtitle": "216개 베이킹 재료의 측정법별 무게, 별칭, 대체 재료 안내.",
     "searchPlaceholder": "재료명 또는 별칭 검색...",
     "converterHeading": "미니 변환기",
     "amountLabel": "수량",

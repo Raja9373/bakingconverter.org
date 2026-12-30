@@ -36,7 +36,7 @@
     "switchTo": "Wechseln",
     "dismiss": "Schließen",
     "adLabel": "Anzeige",
-    "ingredientsCount": "47 Zutaten",
+    "ingredientsCount": "216 Zutaten",
     "trendingTitle": "Beliebte Umrechnungen",
     "trendingSubtitle": "Häufig gesuchte Cup-zu-Gramm-Tabellen und Rechner.",
     "viewAllIngredients": "Alle Zutaten ansehen",
@@ -64,7 +64,7 @@
   "home": {
     "heroEyebrow": "Präzisions-Backwerkzeug",
     "heroTitle": "Wandle jede Tasse, Form und Temperatur in exakte Gramm um.",
-    "heroSubtitle": "Füge ganze Rezepte ein, schlage Dichten für 47 Backzutaten nach, konvertiere Umluft-Temperaturen und skaliere Backformen.",
+    "heroSubtitle": "Füge ganze Rezepte ein, schlage Dichten für 216 Backzutaten nach, konvertiere Umluft-Temperaturen und skaliere Backformen.",
     "primaryCta": "Rezept einfügen",
     "secondaryCta": "Cups in Gramm",
     "quickLookupPlaceholder": "Zutat suchen (z. B. Mehl, Type 550, Butter, Zucker)...",
@@ -73,7 +73,7 @@
     "toolsSubheading": "Entwickelt für zuverlässige Ergebnisse mit der Küchenwaage.",
     "toolCards": {
       "recipe": { "title": "Rezept-Konverter", "desc": "Erkennt Brüche, Bereiche und Angaben wie gesiebt oder festgedrückt." },
-      "cups": { "title": "Cups in Gramm", "desc": "Genaue Gewichte für 47 wichtige Backzutaten." },
+      "cups": { "title": "Cups in Gramm", "desc": "Genaue Gewichte für 216 wichtige Backzutaten." },
       "oven": { "title": "Ofentemperatur", "desc": "°C, °F, Gas Mark und Umluft (−20°C Regel) sofort umrechnen." },
       "pan": { "title": "Backform-Skalierer", "desc": "Flächen- und Volumenfaktor zwischen runden, eckigen und Bundt-Formen." },
       "bakers": { "title": "Bäckerprozente", "desc": "Hydrationsrechner auf Basis von 100% Mehlgewicht." }
@@ -114,7 +114,7 @@
   },
   "ingredientPage": {
     "hubTitle": "Cups in Gramm Datenbank",
-    "hubSubtitle": "Erprobte Gewichte, Messmethoden, Synonyme und Alternativen für 47 Zutaten.",
+    "hubSubtitle": "Erprobte Gewichte, Messmethoden, Synonyme und Alternativen für 216 Zutaten.",
     "searchPlaceholder": "Nach Name oder Alias filtern...",
     "converterHeading": "Interaktiver Rechner",
     "amountLabel": "Menge",

@@ -36,7 +36,7 @@
     "switchTo": "Switch",
     "dismiss": "Dismiss",
     "adLabel": "Advertisement",
-    "ingredientsCount": "47 Ingredients",
+    "ingredientsCount": "216 Ingredients",
     "trendingTitle": "Trending Conversions",
     "trendingSubtitle": "Most searched cups-to-grams ingredient tables and calculators.",
     "viewAllIngredients": "Browse all ingredients",
@@ -64,7 +64,7 @@
   "home": {
     "heroEyebrow": "Precision Baking Toolkit",
     "heroTitle": "Convert every cup, pan, and temperature to reliable grams.",
-    "heroSubtitle": "Paste an entire recipe for instant weight scaling, look up exact densities for 47 baking ingredients, adjust oven heat, and resize cake tins with confidence.",
+    "heroSubtitle": "Paste an entire recipe for instant weight scaling, look up exact densities for 216 baking ingredients, adjust oven heat, and resize cake tins with confidence.",
     "primaryCta": "Paste a Recipe",
     "secondaryCta": "Browse Cups to Grams",
     "quickLookupPlaceholder": "Search an ingredient (e.g., maida, brown sugar, ghee, cocoa)...",
@@ -78,7 +78,7 @@
       },
       "cups": {
         "title": "Cups to Grams Hub",
-        "desc": "Exact spoon-and-level, sifted, and scooped weights for 47 essential baking ingredients."
+        "desc": "Exact spoon-and-level, sifted, and scooped weights for 216 essential baking ingredients."
       },
       "oven": {
         "title": "Oven Temp Converter",
@@ -129,7 +129,7 @@
   },
   "ingredientPage": {
     "hubTitle": "Cups to Grams Ingredient Hub",
-    "hubSubtitle": "Explore kitchen-tested weights, packing modifiers, regional aliases, and reliable substitutes across 47 baking staples.",
+    "hubSubtitle": "Explore kitchen-tested weights, packing modifiers, regional aliases, and reliable substitutes across 216 baking staples.",
     "searchPlaceholder": "Filter by name or alias (e.g., maida, caster sugar, atta)...",
     "converterHeading": "Interactive Converter",
     "amountLabel": "Amount",

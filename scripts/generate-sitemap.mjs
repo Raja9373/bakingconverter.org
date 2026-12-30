@@ -10,8 +10,12 @@ const SITE_URL = 'https://www.bakingconverter.org';
 
 const LOCALES = ['en', 'es', 'fr', 'de', 'pt', 'it', 'hi', 'ja', 'ko', 'ar', 'id', 'tr'];
 
-const ingredientsPath = path.join(ROOT, 'src', 'data', 'ingredients.json');
-const ingredients = JSON.parse(fs.readFileSync(ingredientsPath, 'utf8'));
+const ingredients = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'src', 'data', 'ingredients.json'), 'utf8')
+);
+const config = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'src', 'data', 'programmaticConfig.json'), 'utf8')
+);
 
 const STATIC_ROUTES = [
   { suffix: '', priority: '1.0', changefreq: 'weekly' },
@@ -38,6 +42,61 @@ function escapeXml(str) {
     .replaceAll("'", '&apos;');
 }
 
+function buildAllSuffixes() {
+  const entries = [...STATIC_ROUTES];
+
+  // Phase 1 + 2: Ingredient detail pages (216)
+  for (const ing of ingredients) {
+    entries.push({
+      suffix: `/cups-to-grams/${ing.slug}`,
+      priority: ing.trending ? '0.85' : '0.75',
+      changefreq: 'monthly',
+    });
+  }
+
+  // Phase 2: Exact volume -> grams (30 * 7 = 210)
+  for (const ingSlug of config.topVolumeIngredients) {
+    for (const q of config.cupQuantities) {
+      entries.push({
+        suffix: `/convert/${q.slug}-cup-${ingSlug}-in-grams`,
+        priority: '0.8',
+        changefreq: 'monthly',
+      });
+    }
+  }
+
+  // Phase 2: Exact reverse grams -> cups (20 * 6 = 120)
+  for (const ingSlug of config.topReverseIngredients) {
+    for (const g of config.gramQuantities) {
+      entries.push({
+        suffix: `/convert/${g}-grams-${ingSlug}-in-cups`,
+        priority: '0.8',
+        changefreq: 'monthly',
+      });
+    }
+  }
+
+  // Phase 2: Oven temp pair pages (14)
+  for (const pair of config.ovenPairs) {
+    entries.push({
+      suffix: `/oven-temp/${pair.slug}`,
+      priority: '0.85',
+      changefreq: 'monthly',
+    });
+  }
+
+  // Phase 2: Pan comparison pages (12)
+  for (const panComp of config.panComparisons) {
+    entries.push({
+      suffix: `/pan-converter/${panComp.slug}`,
+      priority: '0.8',
+      changefreq: 'monthly',
+    });
+  }
+
+  return entries;
+}
+
 function buildHreflangBlock(suffix) {
   const lines = LOCALES.map(
     (loc) =>
@@ -49,34 +108,21 @@ function buildHreflangBlock(suffix) {
   return lines.join('\n');
 }
 
-function generateLocaleSitemap(locale) {
-  const allEntries = [
-    ...STATIC_ROUTES.map((r) => ({
-      suffix: r.suffix,
-      priority: r.priority,
-      changefreq: r.changefreq,
-    })),
-    ...ingredients.map((ing) => ({
-      suffix: `/cups-to-grams/${ing.slug}`,
-      priority: ing.trending ? '0.85' : '0.75',
-      changefreq: 'monthly',
-    })),
-  ];
+const ALL_ENTRIES = buildAllSuffixes();
 
-  const urls = allEntries
-    .map((entry) => {
-      const locUrl = `${SITE_URL}/${locale}${entry.suffix}`;
-      return [
-        '  <url>',
-        `    <loc>${escapeXml(locUrl)}</loc>`,
-        `    <lastmod>${lastmod}</lastmod>`,
-        `    <changefreq>${entry.changefreq}</changefreq>`,
-        `    <priority>${entry.priority}</priority>`,
-        buildHreflangBlock(entry.suffix),
-        '  </url>',
-      ].join('\n');
-    })
-    .join('\n');
+function generateLocaleSitemap(locale) {
+  const urls = ALL_ENTRIES.map((entry) => {
+    const locUrl = `${SITE_URL}/${locale}${entry.suffix}`;
+    return [
+      '  <url>',
+      `    <loc>${escapeXml(locUrl)}</loc>`,
+      `    <lastmod>${lastmod}</lastmod>`,
+      `    <changefreq>${entry.changefreq}</changefreq>`,
+      `    <priority>${entry.priority}</priority>`,
+      buildHreflangBlock(entry.suffix),
+      '  </url>',
+    ].join('\n');
+  }).join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -85,9 +131,8 @@ ${urls}
 </urlset>
 `;
 
-  const outPath = path.join(PUBLIC_DIR, `sitemap-${locale}.xml`);
-  fs.writeFileSync(outPath, xml, 'utf8');
-  return allEntries.length;
+  fs.writeFileSync(path.join(PUBLIC_DIR, `sitemap-${locale}.xml`), xml, 'utf8');
+  return ALL_ENTRIES.length;
 }
 
 function generateSitemapIndex() {
@@ -114,5 +159,5 @@ for (const locale of LOCALES) {
 }
 generateSitemapIndex();
 console.log(
-  `Generated sitemap.xml index + ${LOCALES.length} locale sitemaps (${totalUrls} total URLs, ${ingredients.length} ingredients).`
+  `Generated sitemap.xml index + ${LOCALES.length} locale sitemaps (${ALL_ENTRIES.length} routes/locale, ${totalUrls} total URLs, ${ingredients.length} ingredients).`
 );

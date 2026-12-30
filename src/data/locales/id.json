@@ -36,7 +36,7 @@
     "switchTo": "Ganti",
     "dismiss": "Tutup",
     "adLabel": "Iklan",
-    "ingredientsCount": "47 Bahan",
+    "ingredientsCount": "216 Bahan",
     "trendingTitle": "Konversi Populer",
     "trendingSubtitle": "Tabel cup ke gram dan kalkulator paling banyak dicari.",
     "viewAllIngredients": "Lihat semua bahan",
@@ -64,7 +64,7 @@
   "home": {
     "heroEyebrow": "Alat Baking Presisi",
     "heroTitle": "Ubah setiap cup, loyang, dan suhu menjadi gram akurat.",
-    "heroSubtitle": "Tempel seluruh resep untuk konversi cepat, cek berat 47 bahan kue, sesuaikan suhu oven, dan hitung ukuran loyang.",
+    "heroSubtitle": "Tempel seluruh resep untuk konversi cepat, cek berat 216 bahan kue, sesuaikan suhu oven, dan hitung ukuran loyang.",
     "primaryCta": "Tempel Resep",
     "secondaryCta": "Tabel Cup ke Gram",
     "quickLookupPlaceholder": "Cari bahan (mis. flour, sugar, butter, cocoa)...",
@@ -73,7 +73,7 @@
     "toolsSubheading": "Membantu pembuat kue mendapatkan hasil konsisten dengan timbangan.",
     "toolCards": {
       "recipe": { "title": "Konverter Resep Pintar", "desc": "Membaca pecahan, rentang, dan catatan seperti diayak atau dipadatkan." },
-      "cups": { "title": "Cup ke Gram", "desc": "Berat akurat untuk 47 bahan baking populer dan penggantinya." },
+      "cups": { "title": "Cup ke Gram", "desc": "Berat akurat untuk 216 bahan baking populer dan penggantinya." },
       "oven": { "title": "Konverter Suhu Oven", "desc": "Ubah °C, °F, Gas Mark, dan oven kipas (−20°C)." },
       "pan": { "title": "Kalkulator Loyang", "desc": "Hitung rasio adonan antar loyang bulat, kotak, loaf, dan tulban." },
       "bakers": { "title": "Persentase Baker", "desc": "Kalkulator hidrasi roti berbasis 100% berat tepung." }
@@ -114,7 +114,7 @@
   },
   "ingredientPage": {
     "hubTitle": "Panduan Cup ke Gram",
-    "hubSubtitle": "Berat teruji, metode ukur, alias, dan pengganti untuk 47 bahan.",
+    "hubSubtitle": "Berat teruji, metode ukur, alias, dan pengganti untuk 216 bahan.",
     "searchPlaceholder": "Cari nama atau alias...",
     "converterHeading": "Konverter Interaktif",
     "amountLabel": "Jumlah",
