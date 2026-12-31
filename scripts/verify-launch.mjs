@@ -395,5 +395,36 @@ if (trustSrc.includes('Last verified:') && trustSrc.includes('NIST Handbook 44')
   fail('TrustPage missing E-E-A-T verification date or source references');
 }
 
+// 8. Favicons & Social Preview Image compatibility checks
+const requiredPublicAssets = [
+  'favicon.ico',
+  'favicon.svg',
+  'favicon-16x16.png',
+  'favicon-32x32.png',
+  'apple-touch-icon.png',
+  'android-chrome-192x192.png',
+  'android-chrome-512x512.png',
+  'site.webmanifest',
+  'og-image.jpg',
+  'og-image.png',
+  'pin-chart.png',
+];
+const missingAssets = requiredPublicAssets.filter((f) => !fs.existsSync(path.join(PUBLIC_DIR, f)));
+if (missingAssets.length === 0) {
+  pass(`All ${requiredPublicAssets.length} favicon, manifest, and social preview assets exist in public/`);
+} else {
+  fail(`Missing public assets: ${missingAssets.join(', ')}`);
+}
+if (
+  indexHtml.includes('rel="icon"') &&
+  indexHtml.includes('rel="apple-touch-icon"') &&
+  indexHtml.includes('og:image:secure_url') &&
+  indexHtml.includes('og-image.jpg')
+) {
+  pass('index.html declares favicon, apple-touch-icon, og:image:secure_url, and baseline JPEG og-image.jpg');
+} else {
+  fail('index.html missing favicon links or og-image.jpg / og:image:secure_url');
+}
+
 console.log(`\nVerification finished: ${errors} errors, ${warnings} warnings.`);
 if (errors > 0) process.exit(1);

@@ -168,7 +168,8 @@ export function applySeoMeta(config: SeoConfig) {
   const title = normalizeSeoTitle(config.title);
   const description = normalizeSeoDescription(config.description);
   const canonicalUrl = `${SITE_URL}${config.canonicalPath === '/' ? '/' : config.canonicalPath}`;
-  const ogImageUrl = `${SITE_URL}/og-image.png`;
+  const ogImageUrl = `${SITE_URL}/og-image.jpg?v=2`;
+  const orgLogoUrl = `${SITE_URL}/android-chrome-512x512.png`;
   const ogImageAlt = 'BakingConverter — Cups to Grams quick reference chart and baking calculators';
   const dateModified = config.dateModified || CONTENT_LAST_VERIFIED;
 
@@ -186,9 +187,10 @@ export function applySeoMeta(config: SeoConfig) {
   setOgLocaleAlternates(config.locale);
 
   setMetaTag('property', 'og:image', ogImageUrl);
+  setMetaTag('property', 'og:image:secure_url', ogImageUrl);
+  setMetaTag('property', 'og:image:type', 'image/jpeg');
   setMetaTag('property', 'og:image:width', '1200');
   setMetaTag('property', 'og:image:height', '630');
-  setMetaTag('property', 'og:image:type', 'image/png');
   setMetaTag('property', 'og:image:alt', ogImageAlt);
 
   setMetaTag('name', 'twitter:card', 'summary_large_image');
@@ -218,9 +220,9 @@ export function applySeoMeta(config: SeoConfig) {
       url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
-        url: ogImageUrl,
-        width: 1200,
-        height: 630,
+        url: orgLogoUrl,
+        width: 512,
+        height: 512,
       },
       contactPoint: {
         '@type': 'ContactPoint',
